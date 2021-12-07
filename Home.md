@@ -29,10 +29,10 @@ More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channel
 
 ### Download
 
-- ```Download selected``` - run downloading one or more selected users
+- ```Download selected``` - run downloading one or more selected users.
 - ```Download all``` - run downloading all of users you have added to the program. **ATTENTION! THIS BUTTON DON'T RESPECT VIEW MODES LIKE LABELS AND/OR GROUPS. DOWNLOAD WILL BE RUNNING FOR ALL USERS YOU HAVE IN EITHER CASE!**
-- ```Download video``` - download standalone video (Reddit and Twitter videos supported)
-- ```Stop``` - stop all downloading operations
+- ```Download video``` - download standalone video (Reddit and Twitter videos supported).
+- ```Stop``` - stop all downloading operations.
 
 ### View
 
