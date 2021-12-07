@@ -25,7 +25,7 @@ In ```Session``` view mode information list updates automatically.
 
 Channels form will be opened.
 
-More about channels here.
+More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channels).
 
 ### Download
 
@@ -68,18 +68,18 @@ By mouse double click on user icon, user's data folder will be opened.
 
 *In this form downloading not starting automatically*
 
-- ```Add``` - add one video to download
-- ```Add list``` - add one or more URLs to download
-- ```Delete``` - delete some URL
-- ```Download``` - download all video you have added
-- ```Open saving path``` - folder will be opened in which videos downloaded to
+- ```Add``` - add one video to download.
+- ```Add list``` - add one or more URLs to download.
+- ```Delete``` - delete some URL.
+- ```Download``` - download all video you have added.
+- ```Open saving path``` - folder will be opened in which videos downloaded to.
 
 ## Users list
 
 ### Context menu
 
-- ```Download data``` - download data of this user/collection
-- ```Edit user information``` - user editor will be opened by click on this button
+- ```Download data``` - download data of this user/collection.
+- ```Edit user information``` - user editor will be opened by click on this button.
 - ```Delete user/collection``` - delete one or more selected users and/or collections. You will notify to confirm before delete.
 - ```Change favorite``` - if user was marked as favorite then it becomes regular; otherwise, it becomes favorite.
 - ```Change temporary``` - the same behavior like ```Change favorite``` but for temporary parameter.
@@ -106,10 +106,10 @@ By the adding user in collection, new folder will be created in collection folde
 #### Collections example
 
 You have two users: SomeUserName1 (of Reddit) and SomeUserName1 (of Twitter).
-1. Creating collection "First collection"
-2. In the collections folder (you set it up in the program settings) will be created folder "First collection"
-3. Folder SomeUserName1 (of Reddit) will be moved into "First collection" folder and renamed to "Reddit_SomeUserName1"
-4. Folder SomeUserName1 (of Twitter) will be moved into "First collection" folder and renamed to "Twitter_SomeUserName1"
+1. Creating collection "First collection".
+2. In the collections folder (you set it up in the program settings) will be created folder "First collection".
+3. Folder SomeUserName1 (of Reddit) will be moved into "First collection" folder and renamed to "Reddit_SomeUserName1".
+4. Folder SomeUserName1 (of Twitter) will be moved into "First collection" folder and renamed to "Twitter_SomeUserName1".
 
 If you want to merge collection.
 
