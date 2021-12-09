@@ -14,7 +14,7 @@ Press ```Add``` button in the main window to open user creation form.
 - ```Reddit/Twitter``` - site pointers.
 - ```Temporary``` - user will be shown at ```Temporary``` group.
 - ```Favorite``` - user will be shown at ```Favorite``` group.
-- ```Ready for download``` - this means when you press button ```Download All``` (in the main window) this user will be downloaded. **Still not implemented. I'll add it in the future releases!**.
+- ```Ready for download``` - this means when you press button ```Download All``` (in the main window) this user will be downloaded.
 - ```Get user media only``` - this is twitter option only. It means will be downloaded only data which posted by user itself (all retwits will be skipped).
 - ```Add by list``` - add users' profiles by the list (new line as separator (```Shift``` + ```Enter``` for insert new line)).
   - If you are adding users by the URLs, you must check ```Auto detect site```;
