@@ -78,7 +78,8 @@ By mouse double click on user icon, user's data folder will be opened.
 
 ### Context menu
 
-- ```Download data``` - download data of this user/collection.
+- ```Download data``` - download the data of this user/collection.
+- ```Download data limited``` - download the data of this user/collection only the specified number of posts.
 - ```Edit user information``` - user editor will be opened by click on this button.
 - ```Delete user/collection``` - delete one or more selected users and/or collections. You will notify to confirm before delete.
 - ```Change favorite``` - if user was marked as favorite then it becomes regular; otherwise, it becomes favorite.
