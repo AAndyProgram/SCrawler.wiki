@@ -8,6 +8,11 @@
 - ```Temporary default``` - this parameter indicates how users will be created by default in the user creation form.
 - ```Collections folder``` - just a collections folder name.
 - ```Channels rows/columns``` - how many rows and columns will be shown in the channels form. For example: rows = 2; columns = 5. In this case on one page will be placed 10 images on two rows by 5 columns. **Please don't set up too high value.**
+- ```Download limit for channel user``` - the amount of media will be downloaded if the user added from the channel.
+- ```Copy channel user image``` - the image posted by user in the channel will be copied to the user folder when user will be created.
+- ```Check new version at start```
+- ```Maximum download tasks of users``` - the number of simultaneously downloading profiles.
+- ```Maximum download tasks of channels``` - the number of simultaneously downloading channels.
 
 ## Reddit settings
 
