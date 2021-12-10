@@ -6,6 +6,7 @@
 - ```Large/Small image size``` - size of users' icons.
 - ```Separate video folder``` - this means video files will be placed in standalone folder in the user folder for keep video files apart of pictures.
 - ```Temporary default``` - this parameter indicates how users will be created by default in the user creation form.
+- ```Download images/videos``` - defaults for creating new users
 - ```Collections folder``` - just a collections folder name.
 - ```Channels rows/columns``` - how many rows and columns will be shown in the channels form. For example: rows = 2; columns = 5. In this case on one page will be placed 10 images on two rows by 5 columns. **Please don't set up too high value.**
 - ```Download limit for channel user``` - the amount of media will be downloaded if the user added from the channel.
@@ -13,6 +14,14 @@
 - ```Check new version at start```
 - ```Maximum download tasks of users``` - the number of simultaneously downloading profiles.
 - ```Maximum download tasks of channels``` - the number of simultaneously downloading channels.
+- ```Change file names``` - name files by name (not by original names)
+  - Options:
+    - ```Replace file name by date``` - the file name will be replaced with the date of the file was posted
+    - ```Add date/time to file name``` - the date will be appended to file name
+  - Parameters:
+    - ```Date``` - append date to file name
+    - ```Time``` - append time to file name
+    - Date positions ```Start/End``` - date and/or time will be appended to the end or beginning of the filename
 
 ## Reddit settings
 
