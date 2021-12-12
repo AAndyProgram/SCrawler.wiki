@@ -84,6 +84,7 @@ By mouse double click on user icon, user's data folder will be opened.
 - ```Delete user/collection``` - delete one or more selected users and/or collections. You will notify to confirm before delete.
 - ```Change favorite``` - if user was marked as favorite then it becomes regular; otherwise, it becomes favorite.
 - ```Change temporary``` - the same behavior like ```Change favorite``` but for temporary parameter.
+- ```Ready for download``` - this means when you press button ```Download All``` (in the main window) this user will be downloaded.
 - ```Change labels``` - change user labels
 - ```Add to collection``` - add user to collection
 - ```Merge collection files``` - move files into the root collection folder.
