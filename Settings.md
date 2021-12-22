@@ -47,7 +47,7 @@ Reddit parser can parse data without cookies, but you can set it up if you want.
 
 ### How to find tokens
 
-1. Open Google Chrome.
+1. Open Google Chrome or FireFox.
 2. Press three-dots-button - More tools - Developer tools (or just press ```Ctrl``` + ```Shift``` + ```I```).
 3. Open any twitter post you want.
 4. In the opened window go to ```Network```.
