@@ -1,8 +1,8 @@
 # Creating user
 
-Press ```Add``` button in the main window to open user creation form.
+In the main window, click the ```Add``` button to open the user creation form.
 
-- ```User name``` - you can point username only or link by pattern:
+- ```User name``` - you can specify only a username or a link by pattern:
   - Twitter:
     - https://twitter.com/SomeUserName
 	- SomeUserName
@@ -10,28 +10,32 @@ Press ```Add``` button in the main window to open user creation form.
     - https://reddit.com/user/SomeUserName
 	- u/SomeUserName
 	- SomeUserName
-- ```Friendly name``` - if set up then this name will be shown in the users list instead username.
-- ```Reddit/Twitter``` - site pointers.
-- ```Channel``` - profile is subreddit
-- ```Temporary``` - user will be shown at ```Temporary``` group.
-- ```Favorite``` - user will be shown at ```Favorite``` group.
-- ```Download images/videos``` - for the created user only the selected media types will be downloaded
-- ```Ready for download``` - this means when you press button ```Download All``` (in the main window) this user will be downloaded.
-- ```Get user media only``` - this is twitter option only. It means will be downloaded only data which posted by user itself (all retwits will be skipped).
-- ```Add by list``` - add users' profiles by the list (new line as separator (```Shift``` + ```Enter``` for insert new line)).
-  - If you are adding users by the URLs, you must check ```Auto detect site```;
-  - If you are adding users by usernames, you must choose ```Reddit/Twitter``` site.
-- ```Auto detect site``` - for adding users by URLs list.
-- ```Description``` - some information whatever you want to store. If ```Add by list``` checked then you should write users list in this TextBox.
-- ```Labels``` - labels associated with this user (using for filter users in the main window).
+  - Instagram
+    - https://www.instagram.com/SomeUserName
+	- SomeUserName
+- ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username.
+- ```Special path``` - specify a path other than the default path for user data.
+- ```Reddit/Twitter/Instagram``` - site pointers.
+- ```Channel``` - profile is subreddit.
+- ```Temporary``` - mark user as ```Temporary```.
+- ```Favorite``` - mark user as ```Favorite```.
+- ```Download images/videos``` - for the created user, only the selected media types will be downloaded.
+- ```Ready for download``` - download this user in the operation ```Download all```.
+- ```Get user media only``` - this is an option for twitter only. Download all posts posted by this author.
+- ```Add by list``` - add users' profiles by list (new line as separator (```Shift``` + ```Enter``` to insert new line)).
+  - If you add users by the URLs, you must check the ```Auto detect site``` checkbox;
+  - If you are adding users by usernames, you must select the ```Reddit/Twitter/Instagram``` site.
+- ```Auto detect site``` - add users by the URLs.
+- ```Description``` - some information you want to keep. If the ```Add by list``` checkbox is checked, you must enter a list of users in this textbox.
+- ```Labels``` - labels associated with this user (used to filter users in the main window).
 
-If ```Temporary``` nor ```Favorite``` does not checked - user will be shown at regular site group.
+If neither ```Temporary``` nor ```Favorite``` is checked, the user will be displayed in the regular site group.
 
 # Labels
 
-In this form you can create labels and choose those for users.
+In this form, you can create labels and select them for users.
 
-Press ```+``` button for add a new one.
+Click the ```+``` button to add a new one.
 
 You can pick up one or more labels in this form.
 
