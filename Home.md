@@ -29,6 +29,8 @@ More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channel
 
 ### Saved posts
 
+**This function requires [cookies](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-set-up-cookies)**
+
 Go to Settings - Settings - Reddit. Enter your username in the "Saved posts user" textbox. Click OK. Go to the main window.
 
 This button looks like a bookmark. When you click on this button, the program will start downloading your saved Reddit posts. Saved posts are stored in the Reddit data path in the ```!Saved posts``` folder.
