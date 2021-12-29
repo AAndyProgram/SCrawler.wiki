@@ -8,6 +8,15 @@
   - ```Maximum download tasks of channels``` - the number of simultaneously downloading channels.
   - ```Check new version at start```
   - ```Imgur Client ID``` - Imgur client ID to Bypass NSFW protection and download galleries
+  - ```Change file names``` - name files by name (not by original names)
+    - Options:
+      - ```Replace file name by date``` - the file name will be replaced with the date of the file was posted
+      - ```Add date/time to file name``` - the date will be appended to the file name
+    - Parameters:
+      - ```Date``` - append date to file name
+      - ```Time``` - append time to file name
+      - Date positions ```Start/End``` - date and/or time will be appended to the end or beginning of the file name
+
 - Defaults
   - ```Separate video folder``` - this means that video files will be placed in a separate folder in the user's folder to store video files separately from images.
   - ```Temporary``` - this parameter specifies how users will be created by default in the user creation form.
@@ -17,14 +26,6 @@
   - ```Download limit for channel user``` - the amount of media will be downloaded if the user added from the channel.
   - ```Copy channel user image``` - the image posted by user in the channel will be copied to the user folder when user will be created.
   - ```Create temporary users``` - users will be created marked 'Temporary' when created from channel.
-  - ```Change file names``` - name files by name (not by original names)
-    - Options:
-      - ```Replace file name by date``` - the file name will be replaced with the date of the file was posted
-      - ```Add date/time to file name``` - the date will be appended to the file name
-    - Parameters:
-      - ```Date``` - append date to file name
-      - ```Time``` - append time to file name
-      - Date positions ```Start/End``` - date and/or time will be appended to the end or beginning of the file name
 - Reddit
   - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
   - ```Saved posts user``` - your personal Reddit username to download your saved posts (this feature requires cookies)
