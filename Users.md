@@ -8,10 +8,15 @@ In the main window, click the ```Add``` button to open the user creation form.
 	- SomeUserName
   - Reddit:
     - https://reddit.com/user/SomeUserName
+	- https://reddit.com/r/SomeSubredditName
 	- u/SomeUserName
+	- r/SomeSubredditName
 	- SomeUserName
   - Instagram
     - https://www.instagram.com/SomeUserName
+	- SomeUserName
+  - RedGifs
+    - https://www.redgifs.com/users/SomeUserName
 	- SomeUserName
 - ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username.
 - ```Special path``` - specify a path other than the default path for user data.
@@ -26,7 +31,7 @@ In the main window, click the ```Add``` button to open the user creation form.
   - If you add users by the URLs, you must check the ```Auto detect site``` checkbox;
   - If you are adding users by usernames, you must select the ```Reddit/Twitter/Instagram``` site.
 - ```Auto detect site``` - add users by the URLs.
-- ```Description``` - some information you want to keep. If the ```Add by list``` checkbox is checked, you must enter a list of users in this textbox.
+- ```Description``` - some information you want to keep. If the ```Add by list``` checkbox is checked, you must enter a list of users in this textbox (```Shift``` + ```Enter``` to insert new line);
 - ```Labels``` - labels associated with this user (used to filter users in the main window).
 
 If neither ```Temporary``` nor ```Favorite``` is checked, the user will be displayed in the regular site group.
