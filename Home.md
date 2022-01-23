@@ -18,6 +18,7 @@ Double-click on the data line will open the content folder.
   - ```Session``` - show downloaded results for this session only;
   - ```All``` - show downloaded results for all users, sorted by last downloaded date.
 - ```Refresh``` - update information list. You don't need to press this button. Added just in case...
+- ```Clear``` - clear the information list of the current download session.
 
 In the ```Session``` view, the list is updated automatically.
 
@@ -31,9 +32,11 @@ More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channel
 
 **This function requires [cookies](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-set-up-cookies)**
 
-Go to Settings - Settings - Reddit. Enter your username in the "Saved posts user" textbox. Click OK. Go to the main window.
+**[Hash 2](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-find-instagram-hash-2) and cookies required to download saved Instagram posts**
 
-This button looks like a bookmark. When you click on this button, the program will start downloading your saved Reddit posts. Saved posts are stored in the Reddit data path in the ```!Saved posts``` folder.
+Go to Settings - Settings - Reddit/Instagram. Enter your username in the "Saved posts user" textbox. Click OK. Go to the main window.
+
+This button looks like a bookmark. When you click on this button, a form for downloading saved posts will open. Saved posts are stored in the Reddit/Instagram data path in the ```!Saved posts``` folder.
 
 ### Download
 
@@ -95,10 +98,11 @@ Double-click the user to open the content folder.
 - ```Delete user/collection``` - delete one or more selected users/collections.
 - ```Change favorite``` - if the user was marked as favorite, he becomes a regular; otherwise, he becomes the favorite.
 - ```Change temporary``` - if the user was marked as temporary, he becomes a regular; otherwise, he becomes the temporary.
-- ```Ready for download``` - download this user in the operation ```Download all```.
+- ```Change ready for download``` - download this user in the operation ```Download all```.
 - ```Change labels``` - change user labels.
 - ```Add to collection``` - add user to collection.
 - ```Merge collection files``` - move files to collection root folder.
+- ```Change folder``` - change user data folder
 - ```Change image``` - change user icon.
 - ```Open contains folder``` - open selected user/collection folder.
 - ```Open site``` - open user profile.
