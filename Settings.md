@@ -63,7 +63,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 2. Press three-dots-button - More tools - Developer tools (or just press ```Ctrl``` + ```Shift``` + ```I```).
 3. Open any twitter post you want.
 4. In the opened window, go to ```Network```.
-5. In the list on the left, find a query that starts with ```TwitterDetails?```... and click on it
+5. In the list on the left, find a query that starts with ```TwitterDetail?```... and click on it
 6. Scroll down to ```Request Headers``` then find the fields below:
     - ```authorization: Bearer .......``` - this is the authorization token. You need to copy the text from starting with the word ```Bearer``` to the end of the line and paste it into the ```Authorization``` field on the Twitter settings form.
     - ```x-csrf-token: ...............``` - this is csrf token. You need to copy all the text after the words ```x-csrf-token:``` and paste it into the ```Token``` field on the Twitter settings form
