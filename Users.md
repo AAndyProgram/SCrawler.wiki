@@ -2,6 +2,8 @@
 
 In the main window, click the ```Add``` button to open the user creation form.
 
+![Add user](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/CreateUserClear.png)
+
 - ```User name``` - you can specify only a username or a link by pattern:
   - Twitter:
     - https://twitter.com/SomeUserName
@@ -20,8 +22,9 @@ In the main window, click the ```Add``` button to open the user creation form.
 	- SomeUserName
 - ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username.
 - ```Special path``` - specify a path other than the default path for user data.
-- ```Reddit/Twitter/Instagram``` - site pointers.
+- ```Sites combo box``` - site pointers.
 - ```Channel``` - profile is subreddit.
+- ```Options``` - additional user options
 - ```Temporary``` - mark user as ```Temporary```.
 - ```Favorite``` - mark user as ```Favorite```.
 - ```Download images/videos``` - for the created user, only the selected media types will be downloaded.
@@ -43,6 +46,8 @@ In this form, you can create labels and select them for users.
 Click the ```+``` button to add a new one.
 
 You can pick up one or more labels in this form.
+
+![Labels Form](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/Labels.png)
 
 # Hot keys
 
