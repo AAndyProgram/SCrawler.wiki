@@ -1,1 +1,1 @@
-**[How to support the program](HowToSupport.md)**
+**[How to support the program](https://github.com/AAndyProgram/SCrawler/blob/main/HowToSupport.md)**
