@@ -115,6 +115,7 @@ Double-click the user to open the content folder.
 
 - ```Download data``` - download this user/collection data.
 - ```Download data limited``` - download this user/collection data only the specified number of posts.
+- ```Download data to the date``` - download this user/collection data up to selected date.
 - ```Edit user information``` - open a form to change user parameters.
 - ```Delete user/collection``` - delete one or more selected users/collections.
 - ```Change favorite``` - if the user was marked as favorite, he becomes a regular; otherwise, he becomes the favorite.
