@@ -55,7 +55,11 @@ This button looks like a bookmark. When you click on this button, a form for dow
 ### Download
 
 - ```Download selected``` - start downloading one or more selected users.
-- ```Download all``` - run the download for all users you added to the program who are marked as ```Ready for download```. **ATTENTION! THIS BUTTON DOESN'T RESPECT VIEW MODES LIKE LABELS AND/OR GROUPS. THE DOWNLOAD WILL IN ANY CASE BE STARTED FOR ALL YOUR USERS WHO HAVE MARKED "READY FOR DOWNLOAD"!**
+- ```Download all```: **ATTENTION! THE BUTTONS IN THIS MENU DO NOT RESPECT VIEW MODES (SUCH AS LABELS AND/OR GROUPS), FILTERS, AND OTHER OPTIONS.!**
+  - ```Download all``` - Download all users marked ```Ready for download``` from all sites.
+  - ```Download all site users``` - Download all users marked ```Ready for download``` from specific sites.
+  - ```Download all FULL``` - Download all users from all sites. **The ```Ready for download``` option will be ignored.**
+  - ```Download all site users FULL``` - Download all users from specific sites. **The ```Ready for download``` option will be ignored.**
 - ```Download video``` - download a separate video (Reddit and Twitter videos supported) or Instagram post (photo and video).
 - ```Stop``` - stop all download operations.
 
