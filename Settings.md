@@ -54,6 +54,13 @@ The Reddit parser can parse data without cookies, but you can add it if you like
   - ```Saved posts user``` - your personal Reddit username to download your saved posts (this feature requires cookies)
 
     ![Reddit settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsReddit.png)
+	
+## Reddit user settings
+
+  - ```View``` - works the same as Reddit view modes (```new```, ```hot```, ```top```)
+  - ```Period``` - only works with ```Top``` view mode and the same as Reddit periods
+
+    ![Reddit user settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsRedditView.png)
 
 ## Twitter
   - ```Path``` - where Twitter users' data will be placed.
