@@ -140,8 +140,8 @@ interface ISiteSettings
     void BeforeStartDownload(object User, Download What);
     void AfterDownload(object User, Download What);
     void DownloadDone(Download What);
-	void Update();
-	void Reset();
+    void Update();
+    void Reset();
     void OpenSettingsForm();
     void UserOptions(ref object Options, bool OpenForm);
 }
