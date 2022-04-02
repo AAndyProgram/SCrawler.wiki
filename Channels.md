@@ -20,6 +20,7 @@ To add a user to the temporary list, you just need to mark the post in the posts
 - ```Curved arrows``` - update channels list.
 - ```+``` - add a new channel.
 - ```X``` - delete channel.
+- ```Edit``` - change channel options.
 - ```i``` - info button. The statistics of the selected channel will be shown.
     ![One channel info](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/ChannelsStats2.png)
 - ```Hide exists users``` - users who are already in the program will be skipped.
