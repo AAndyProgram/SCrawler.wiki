@@ -21,7 +21,10 @@ To add a user to the temporary list, you just need to mark the post in the posts
 - ```+``` - add a new channel.
 - ```X``` - delete channel.
 - ```Edit``` - change channel options.
+
+    ![Channel options](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsRedditView.png)
 - ```i``` - info button. The statistics of the selected channel will be shown.
+
     ![One channel info](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/ChannelsStats2.png)
 - ```Hide exists users``` - users who are already in the program will be skipped.
 - ```Info``` - The statistics of all channels will be shown. You can also delete channels in this form. The information will be shown according to the template: **[```ChannelName```]: Users: ```n1``` (avg: ```n2```; s: ```n3```); Posts: ```n4``` (s: ```n5```); My users: ```n6```**
