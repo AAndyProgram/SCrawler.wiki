@@ -119,7 +119,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 1. Open browser developer tools
 1. Go to ```Network```
 1. If this tab contain any data, clear it.
-1. Open your saved Instagram tagged photos.
+1. Open profile tagged photos.
 1. Click ```Ctrl``` + ```F``` and find the text ```x-ig-app-id``` and ```x-ig-www-claim```.
 1. Copy the values and paste them into the corresponding fields on the Instagram settings form.
 
