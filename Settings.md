@@ -21,6 +21,8 @@
   - ```Show notifications``` - show notifications when download is complete
   - ```Fast profiles loading``` - fast loading profiles in the main window. **Be careful with this setting. Fast loading leads to the highest CPU usage.**
   - ```Folder cmd``` - the [command](#folder-command) to open a folder
+  - ```Delete data to recycle bin``` - delete data to recycle bin or permanent
+  - ```Script``` - script to be executed after the user download is complete. If the checkbox is checked, new users will be created with the ```Use script``` option.
 
     ![Basis settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsBasis.png)
 
