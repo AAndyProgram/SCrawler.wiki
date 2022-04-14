@@ -126,6 +126,7 @@ Double-click the user to open the content folder.
 - ```Change temporary``` - if the user was marked as temporary, he becomes a regular; otherwise, he becomes the temporary.
 - ```Change ready for download``` - download this user in the operation ```Download all```.
 - ```Change labels``` - change user labels.
+- ```Change script usage``` - change script usage for selected users.
 - ```Add to collection``` - add user to collection.
 - ```Merge collection files``` - move files to collection root folder.
 - ```Change folder``` - change user data folder
@@ -134,7 +135,7 @@ Double-click the user to open the content folder.
 - ```Open site``` - open user profile.
 - ```Information``` - some user information.
 
-![Context menu](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainContext2.png)
+![Context menu](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainContext.png)
 
 ## Collections
 
