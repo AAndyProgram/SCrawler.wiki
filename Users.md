@@ -36,7 +36,7 @@ In the main window, click the ```Add``` button to open the user creation form.
 - ```Auto detect site``` - add users by the URLs.
 - ```Description``` - some information you want to keep. If the ```Add by list``` checkbox is checked, you must enter a list of users in this textbox (```Shift``` + ```Enter``` to insert new line);
 - ```Labels``` - labels associated with this user (used to filter users in the main window).
-- ```Script``` - If the checkbox is checked, script to be executed after the user download is complete. If the text is empty, the script from the global settings will be executed.
+- ```Script``` - If the checkbox is checked, script to be executed after the user download is complete. If the text is empty, the script from the global settings will be executed. [How to use the script](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-use-the-script).
 
 If neither ```Temporary``` nor ```Favorite``` is checked, the user will be displayed in the regular site group.
 
