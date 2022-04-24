@@ -79,9 +79,11 @@ This button looks like a bookmark. When you click on this button, a form for dow
 	- ```Favorite``` - only show users marked as favorite.
 	- ```Deleted``` - only show users whose profiles have been deleted
 	- ```Suspended``` - only show users whose profiles have been suspended
-	- ```Labels``` - show users labeled with one or more selected label (click ```Select labels``` to select labels).
-	- ```No Labels``` - only show users without a label.
-  - ```Select labels``` - select one or more labels to display.
+	- ```Labels``` - show users labeled with one or more selected label
+	- ```No Labels``` - only show users without a label
+	- ```Excluded labels``` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
+	- ```Ignore excluded labels``` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
+	- ```Show groups instead of labels``` - show sites groups instead of labels (when filtering users by labels)
   - ```Limit dates``` - set lowest date to filter out users who have not been downloaded since that date
 
   ![Main window context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindow2.png)
