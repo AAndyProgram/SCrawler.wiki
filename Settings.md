@@ -163,6 +163,8 @@ This command can be a batch command or any script file (bat, ps1 or whatever you
 1. Paste the copied cookies text into the opened window and click the ```OK``` button.
 1. Close the cookies editor.
 
+**Lines containing a cookie value in curly braces should simply be removed (for example, `{"i_p":0000000000000,"i_l":1}`).**
+
 # How to find Imgur client ID
 
 1. Open browser developer tools
