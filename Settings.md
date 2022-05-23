@@ -20,7 +20,11 @@
 - ```Show notifications``` - show notifications when download is complete
 - ```Fast profiles loading``` - fast loading profiles in the main window. **Be careful with this setting. Fast loading leads to the highest CPU usage.**
 - ```Delete data to recycle bin``` - delete data to recycle bin or permanent
+- ```Open the Info form when the download start```
+- ```Open the Progress form when the download start```
+- ```Don't open again``` - Do not automatically open the corresponding form if it was once closed
 - ```Folder cmd``` - the [command](#folder-command) to open a folder
+- ```Close cmd``` - this [command](#scrawler-script-text-examples) will be executed when SCrawler is closed
 
   ![Basis settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalBehavior.png)
 
@@ -42,6 +46,7 @@
     - ```Time``` - append time to file name
     - Date positions ```Start/End``` - date and/or time will be appended to the end or beginning of the file name
 - ```Script``` - [script](#how-to-use-the-script) to be executed after the user download is complete. If the checkbox is checked, new users will be created with the ```Use script``` option.
+- ```After download cmd``` - this [command](#scrawler-script-text-examples) will be executed after all downloads are completed
 
   ![Default settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalDownloading.png)
 
@@ -107,6 +112,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
   - Authorization
     - ```Hash``` - in this field you need to put the hash of the Instagram session. Just add cookies and click on the curved arrows.
     - ```Hash 2``` - **\[For saved Instagram posts only\]** in this field you need to put the [hash of the Instagram session for saved posts](#how-to-find-instagram-hash-2).
+	- ```x-csrftoken``` - **\[For Stories and Tagged data only\]** read [here](#how-to-find-instagram-stories-authorization-headers) how to find them
     - ```x-ig-app-id```, ```ix-ig-www-claim``` - **\[For Stories and Tagged data only\]** read [here](#how-to-find-instagram-stories-authorization-headers) how to find them
     - ```Saved posts user``` - your personal Instagram username to download your saved posts (this feature requires cookies and **InstaHash 2**)
   - Other parameters
@@ -138,7 +144,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 
 ### Instagram limits
 
-Instagram API is requests limited. For one request, the program receive only 50 posts. Before catching error 429, the program can process 200 requests. I reduced this to 195 requests and set a timer to wait for the next request after.
+Instagram API is requests limited. For one request, the program receive only 50 posts. Before catching error 429, the program can process 200 requests. I reduced this to 195 requests and set a timer to wait for the next request after. This was added to bypass error 429 and prevent account ban.
     
 ## RedGifs
 
@@ -203,11 +209,11 @@ New-Item -Path "$p\TestDir" -ItemType Directory
 
 SCrawler Batch command:
 ```
-D:\MyPrograms\SocialCrawler\Script.ps1 "{0}"
+D:\MyPrograms\SocialCrawler\Script.bat "{0}"
 ```
 SCrawler Batch command 2:
 ```
-D:\MyPrograms\SocialCrawler\Script.ps1
+D:\MyPrograms\SocialCrawler\Script.bat
 ```
 SCrawler PowerShell command:
 ```

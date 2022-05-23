@@ -46,9 +46,9 @@ More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channel
 
 **[Hash 2](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-find-instagram-hash-2) and cookies required to download saved Instagram posts**
 
-Go to Settings - Settings - Reddit/Instagram. Enter your username in the "Saved posts user" textbox. Click OK. Go to the main window.
+Go to Settings - Settings - Reddit/Instagram/Twitter. Enter your username in the "Saved posts user" textbox. Click OK. Go to the main window.
 
-This button looks like a bookmark. When you click on this button, a form for downloading saved posts will open. Saved posts are stored in the Reddit/Instagram data path in the ```!Saved posts``` folder.
+This button looks like a bookmark. When you click on this button, a form for downloading saved posts will open. Saved posts are stored in the Reddit/Instagram/Twitter data path in the ```!Saved posts``` folder.
 
 ![Saved posts window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SavedPosts.png)
 
@@ -60,8 +60,11 @@ This button looks like a bookmark. When you click on this button, a form for dow
   - ```Download all site users``` - Download all users marked ```Ready for download``` from specific sites.
   - ```Download all FULL``` - Download all users from all sites. **The ```Ready for download``` option will be ignored.**
   - ```Download all site users FULL``` - Download all users from specific sites. **The ```Ready for download``` option will be ignored.**
+  - ```Add a new download group``` - 
 - ```Download video``` - download a separate video (Reddit and Twitter videos supported) or Instagram post (photo and video).
 - ```Stop``` - stop all download operations.
+
+![Saved posts window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindowGroups.png)
 
 ### View
 
@@ -173,6 +176,30 @@ You have two users: SomeUserName1 (from Reddit) and SomeUserName1 (from Twitter)
 If you want to merge the collection.
 
 Files from the "Reddit_SomeUserName1" and "Twitter_SomeUserName1" folders will be moved to the "First collection" folder.
+
+# Download groups
+
+In many cases, you may need to download some users. You can group these users and make it easier to download them without having to select them every time.
+
+It is very easy to create a new group. Just click the ```Add a new download group``` button (main window - ```Download all``` menu) to create a new one.
+- ```Name``` - group name
+- ```Temporary``` - users marked as temporary (indeterminate state to not use this option) will be downloaded
+- ```Favorite``` - users marked as favorite (indeterminate state to not use this option) will be downloaded
+- ```Ready for download``` - users marked as ```Ready for download``` will be downloaded
+- ```Ignore ready for download``` - this option tells the program to ignore the ```Ready for download``` user option and download the user anyway
+- ```Labels``` - You can select labels. Only users who have one or more of these labels will be downloaded.
+
+**Only those users who match all of these parameters (logical operator ```AND```) will be downloaded.**
+
+![Group creator](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/GroupCreating.png)
+
+For each group, SCrawler creates a new menu, which is placed in the ```Download all``` menu of the main window. If a group has a number on the left (1-9), that group can be downloaded using ```Ctrl```+```Number```. Each group also has several options:
+- ```Edit``` - edit group
+- ```Delete``` - delete group
+- ```Download``` - download with the options you have set
+- ```Download FULL``` - Download with the options you have set. ```Ready for download``` option will be ignored.
+
+![Groups context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindowGroups.png)
 
 # Black list
 
