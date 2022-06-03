@@ -245,10 +245,12 @@ Called from the settings root when the settings ```EndUpdate``` function is call
 
 ### Available
 
-```Function Available(ByVal What As Download) As Boolean```
+```Function Available(ByVal What As Download, ByVal Silent As Boolean) As Boolean```
 
 If your plugin needs to be checked for availability (you can see an example in the [```API.Reddit.SiteSettings```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Reddit/SiteSettings.vb)), place the check code here. Otherwise, this function **MUST** return ```true```.
 If this function returns ```false```, users of your plugin site will not be downloaded.
+
+```Silent``` stands for show notification or not.
 
 ### ReadyToDownload
 
