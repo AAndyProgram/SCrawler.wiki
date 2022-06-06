@@ -62,6 +62,7 @@ This button looks like a bookmark. When you click on this button, a form for dow
   - ```Download all site users FULL``` - Download all users from specific sites. **The ```Ready for download``` option will be ignored.**
   - ```Add a new download group``` - Create a new download group (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#download-groups))
   - ```Automation``` - Automatic download settings (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#automation)
+  - ```Pause automation``` - Pause the automation process. This allows you to pause the automation for a while. The pause will remain in effect until you press this button again or restart SCrawler.
 - ```Download video``` - download a separate video (Reddit and Twitter videos supported) or Instagram post (photo and video).
 - ```Stop``` - stop all download operations.
 
