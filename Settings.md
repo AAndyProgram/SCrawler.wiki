@@ -200,6 +200,8 @@ For each group, SCrawler creates a new menu, which is placed in the ```Download 
 
 You can set up automatic downloads. You can find these settings in ```Settings-Automation``` or by clicking the ```Automation``` button in the ```Download all``` drop-down list in the main window.
 
+![Groups context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindowGroups.png)
+
 - ```Disable``` - Disable automatic downloads
 - ```All``` - Download all existing user profiles (```Ready for download``` is not respected)
 - ```Default``` - Download all existing user profiles marked ```Ready for download``` (equivalent  to ```Download all```)
