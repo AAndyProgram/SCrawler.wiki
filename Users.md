@@ -20,6 +20,9 @@ In the main window, click the ```Add``` button to open the user creation form.
   - RedGifs
     - https://www.redgifs.com/users/SomeUserName
 	- SomeUserName
+  - XVIDEOS
+    - https://www.xvideos.com/Account-Type/SomeUserName
+	- Account-Type/SomeUserName
 - ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username.
 - ```Special path``` - specify a path other than the default path for user data.
 - ```Sites combo box``` - site pointers.

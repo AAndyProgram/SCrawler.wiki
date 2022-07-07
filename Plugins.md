@@ -482,6 +482,8 @@ Options:
 - ```AllowNull``` - If ```false```, then the settings form will display an error message when trying to save the property value if the property value is ```null```. Default: ```true```.
 - ```LeftOffset``` - Just a design option. This is just a control offset from the left border of the form (just for beauty).
 - ```IsAuth``` - Default: ```false```. If at least one property has a ```PropertyOption``` with this parameter, then the controls in the settings form will be divided into two blocks: ```Authorization``` and ```Other```. Just a design option.
+- ```IsInformationLabel``` - Just a design option. Specifies that this property is just information.
+- ```LabelTextAlign``` - The alignment of the control (label) text, if ```IsInformationLabel```.
 
 ## PXML
 
