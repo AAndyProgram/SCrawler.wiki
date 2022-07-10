@@ -51,10 +51,6 @@
 
   ![Default settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalDownloading.png)
 
-## Automation settings
-
-**Read more [here](#automation)**
-
 ## Channels
 - ```Channels rows/columns``` - how many rows and columns will be displayed in the channels form. For example: rows = 2; columns = 5. In this case, 10 images will be placed on one page in two rows of 5 columns. **Please don't set too high value.**
 - ```Download limit for channel user``` - the amount of media will be downloaded if the user added from the channel.
@@ -216,7 +212,7 @@ You can set up automatic downloads. You can find these settings in ```Settings-A
 - ```All``` - Download all existing user profiles (```Ready for download``` is not respected)
 - ```Default``` - Download all existing user profiles marked ```Ready for download``` (equivalent  to ```Download all```)
 - ```Specified``` - Specify custom download options (read more [here](#download-groups))
-- ```Groups``` - Automatic downloading of one or more existing groups (read more here)
+- ```Groups``` - Automatic downloading of one or more existing groups (read more [here](#download-groups))
 - ```Show notifications``` - Show notification when there is new downloaded data
 - ```Timer``` - Download timer (in minutes)
 - ```Delay``` - Plan launch delay when SCrawler starts
