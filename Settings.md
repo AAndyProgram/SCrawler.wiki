@@ -214,6 +214,8 @@ You can set up automatic downloads. You can find these settings in ```Settings-A
 - ```Specified``` - Specify custom download options (read more [here](#download-groups))
 - ```Groups``` - Automatic downloading of one or more existing groups (read more [here](#download-groups))
 - ```Show notifications``` - Show notification when there is new downloaded data
+- ```Show downloaded picture``` - Show downloaded image in notification
+- ```Show user picture``` - Show user icon in notification
 - ```Timer``` - Download timer (in minutes)
 - ```Delay``` - Plan launch delay when SCrawler starts
 
@@ -234,7 +236,10 @@ This command can be a batch command or any script file (bat, ps1 or whatever you
 1. In the opened window, go to ```Application``` - ```Storage``` - ```Cookies```.
 1. Copy all text **with mouse**.
 1. If you see a cookie value in curly braces (**\{, \}**), you need to remove that line.
-1. In the program, in the cookie editor, click the button ```From Google Chrome```.
+1. Open the settings of the site you want to configure (for example, ```Main window``` - ```Settings``` - ```Instagram```).
+1. Find the ```Cookies``` field.
+1. Click on the ```Pencil``` button.
+1. In the cookies editor that opens, click the ```From Google Chrome``` button.
 1. Paste the copied cookies text into the opened window and click the ```OK``` button.
 1. Close the cookies editor.
 
