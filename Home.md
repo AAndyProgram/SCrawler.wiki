@@ -7,6 +7,7 @@ This window contains all data management tools.
 - ```Add/Edit/Delete``` - actions with users.
 - ```Refresh``` - refresh the user list. You do not need to press this button. Added just in case...
 - ```Info``` - show downloaded users and what exactly and how many were downloaded.
+- ```Feed``` - show recently downloaded data
 
 ## Buttons
 
@@ -14,7 +15,9 @@ This window contains all data management tools.
 
 This form will show downloaded items (sorted by latest download date). Each line of data contains information about how many images and videos have been downloaded for the user. If no media is downloaded, the user will not appear in this form.
 
-Double-click on the data line will open the content folder.
+*Right-clicking on this button opens the 'Missing posts' window.*
+
+Double-clicking on the data line will open the content folder.
 
 - ```View``` - view modes:
   - ```Session``` - show downloaded results for this session only;
@@ -33,6 +36,60 @@ Hot keys:
 - ```F5``` - Refresh
 
 ![Info window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/DownloadInfo.png)
+
+### Feed
+
+This form will show the recently downloaded data (images and videos). Each image/video contains download information (tooltip), file address, user information, etc.
+
+Double-clicking on an image will open the original image in an external viewer.
+
+Buttons:
+- ```Refresh``` - the feed will be updated to receive new downloaded items and/or remove missing items
+- ```Clear``` - clear list of recent downloads
+- ```Delete selected``` - delete marked items from the disk
+
+Context menu:
+- ```Open picture/video``` - open picture/video in external viewer
+- ```Open user``` (with folder image) - open user folder
+- ```Open user``` (with globe) - open user site
+- ```Open post``` - open post in browser
+- ```Find user``` - find user in the main window
+- ```Information``` - show post information
+- ```Delete picture/video``` - delete picture/video
+
+Hot keys
+- ```F5``` - ```Refresh```
+- ```F3``` - Previous page
+- ```F4``` - Next page
+
+You can read about the settings [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed).
+
+![Feed window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/FeedWindow.png)
+
+### Missing posts
+
+**Still under development**
+
+This form shows posts that have not been downloaded. This form is opened by right-clicking on the '[Info](#info)' button in the main window
+
+Buttons:
+- ```Delete``` - delete selected posts
+- ```Update``` - check the missing posts again and refill the list
+- ```Download ALL``` - download all missing posts (not working, in development)
+- ```Info``` - show post information
+
+Context menu:
+- ```Download``` - download selected post
+- ```Open post``` - open post in browser
+- ```Open user folder``` - open user folder
+- ```Show post information``` - show post information
+- ```Find user``` - find user in the main window
+- ```Delete post``` - delete selected post
+
+Hot keys:
+- ```F1``` - ```Update```
+
+![Missing posts window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MissingPosts.png)
 
 ### Channels
 

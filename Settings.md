@@ -58,6 +58,13 @@
 - ```Create temporary users``` - users will be created marked 'Temporary' when created from channel.
 
   ![Channels settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalChannels.png)
+  
+## Feed
+
+- ```Feed rows/columns``` - how many rows and columns will be displayed in the feed form
+- ```Endless feed``` - go to the next page when you reach the end
+
+  ![Feed settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalFeed.png)
 
 # Site settings
 
@@ -208,16 +215,17 @@ You can set up automatic downloads. You can find these settings in ```Settings-A
 ![Scheduler](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsScheduler.png)
 
 **Plan**:
-- ```Disable``` - Disable automatic downloads
-- ```All``` - Download all existing user profiles (```Ready for download``` is not respected)
-- ```Default``` - Download all existing user profiles marked ```Ready for download``` (equivalent  to ```Download all```)
-- ```Specified``` - Specify custom download options (read more [here](#download-groups))
-- ```Groups``` - Automatic downloading of one or more existing groups (read more [here](#download-groups))
-- ```Show notifications``` - Show notification when there is new downloaded data
-- ```Show downloaded picture``` - Show downloaded image in notification
-- ```Show user picture``` - Show user icon in notification
-- ```Timer``` - Download timer (in minutes)
-- ```Delay``` - Plan launch delay when SCrawler starts
+- ```Disable``` - Disable automatic downloads.
+- ```All``` - Download all existing user profiles (```Ready for download``` is not respected).
+- ```Default``` - Download all existing user profiles marked ```Ready for download``` (equivalent  to ```Download all```).
+- ```Specified``` - Specify custom download options (read more [here](#download-groups)).
+- ```Groups``` - Automatic downloading of one or more existing groups (read more [here](#download-groups)).
+- ```Show notifications``` - Show notification when there is new downloaded data.
+- ```Simple``` - Show a simple notification instead of a user notification. This means that if any user data has been downloaded with the plan, a simple notification will be shown with the number of users downloaded. The 'Image' and 'User icon' parameters will be ignored.
+- ```Image``` - Show downloaded image in notification.
+- ```User icon``` - Show user icon in notification.
+- ```Timer``` - Download timer (in minutes).
+- ```Delay``` - Plan launch delay when SCrawler starts.
 
 ![Automation settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsAutoDownloader.png)
 

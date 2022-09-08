@@ -144,6 +144,7 @@ interface ISiteSettings
     void Reset();
     void OpenSettingsForm();
     void UserOptions(ref object Options, bool OpenForm);
+	string GetUserPostUrl(string UserID, string PostID);
 }
 ```
 
@@ -220,6 +221,12 @@ The ```What``` argument indicates who called this function.
   - ```Channel``` - an instance of a channel (main window).
 
 You must return an initialized instance of the ```IPluginContentProvider``` object.
+
+### GetUserPostUrl
+
+```Function GetUserPostUrl(ByVal UserID As String, ByVal PostID As String) As String```
+
+Return post URL based on user ID and post ID.
 
 ### Load
 
