@@ -128,25 +128,27 @@ This button looks like a bookmark. When you click on this button, a form for dow
 ### View
 
 - ```View``` - users view modes.
-  - The first block specifies **how** users will be displayed on the form.
+  - The first block specifies **how** users will be displayed in the form.
     - ```Large/Small images``` - with icons.
     - ```List``` / ```Details``` - simple, without icons.
-  - The second block specifies the **sites** of the users that will be displayed on the form.
+  - The second block specifies the user **sites** that will be displayed in the form.
     - ```All``` - default
-	- ```Specific sites``` - select sites to be displayed
-  - The third block specifies **what** users will be displayed on the form.
+    - ```Specific sites``` - select sites to be displayed
+  - The third block specifies **which ** users will be displayed in the form.
     - ```All``` - default.
     - ```Regular``` - only show users who are not marked as ```Favorite``` or ```Temporary```.
-	- ```Temporary``` - only show users marked as temporary.
-	- ```Favorite``` - only show users marked as favorite.
-	- ```Deleted``` - only show users whose profiles have been deleted
-	- ```Suspended``` - only show users whose profiles have been suspended
-	- ```Labels``` - show users labeled with one or more selected label
-	- ```No Labels``` - only show users without a label
-	- ```Excluded labels``` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
-	- ```Ignore excluded labels``` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
-	- ```Show groups instead of labels``` - show sites groups instead of labels (when filtering users by labels)
-  - ```Limit dates``` - set lowest date to filter out users who have not been downloaded since that date
+    - ```Temporary``` - only show users marked as temporary.
+    - ```Favorite``` - only show users marked as favorite.
+    - ```Deleted``` - only show users whose profiles have been deleted
+    - ```Suspended``` - only show users whose profiles have been suspended
+    - ```Labels``` - show users labeled with one or more selected label
+    - ```No Labels``` - only show users without a label
+    - ```Excluded labels``` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
+    - ```Ignore excluded labels``` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
+    - ```Show groups instead of labels``` - show sites groups instead of labels (when filtering users by labels)
+  - The fourth block specifies the date range of the last download, whose users will be displayed in the form.
+    - ```Limit dates (not in range)``` - filter users whose last download date is not in the selected date range
+    - ```Limit dates (in range)``` - filter users whose last download date is in the selected date range
 
   ![Main window context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindow2.png)
   

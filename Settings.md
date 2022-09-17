@@ -75,6 +75,7 @@ You need to configure Reddit path where Reddit users' data will be placed. Defau
 The Reddit parser can parse data without cookies, but you can add it if you like.
 
   - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
+  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
   - ```Get user media only``` - the default for creating new users
   - ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path.
   - ```Saved posts user``` - your personal Reddit username to download your saved posts (this feature requires cookies)
@@ -93,6 +94,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
   - ```Path``` - where Twitter users' data will be placed.
   - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
   - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
+  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
   - ```Get user media only``` - the default for creating new users
   - ```Authorization``` - Bearer token. Must start with ```Bearer ``` word followed by a space.
   - ```Token``` - in this field you need to put ```x-csrf-token```.
@@ -118,6 +120,8 @@ The Reddit parser can parse data without cookies, but you can add it if you like
   - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
   - ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path.
   - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
+  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
+  - ```Get user media only``` - the default for creating new users
   - Authorization
     - ```Hash``` - **\[Required\]** in this field you need to put the hash of the Instagram session ([how to find](#how-to-find-instagram-hash)).
     - ```Hash 2``` - **\[For saved Instagram posts only\]** in this field you need to put the [hash of the Instagram session for saved posts](#how-to-find-instagram-hash).

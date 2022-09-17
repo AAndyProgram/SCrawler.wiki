@@ -144,7 +144,41 @@ interface ISiteSettings
     void Reset();
     void OpenSettingsForm();
     void UserOptions(ref object Options, bool OpenForm);
-	string GetUserPostUrl(string UserID, string PostID);
+    string GetUserPostUrl(string UserID, string PostID);
+}
+```
+
+``` CSharp
+interface IPluginContentProvider : IDisposable
+{
+    delegate void ProgressChangedEventHandler(int Count);
+    event ProgressChangedEventHandler ProgressChanged;
+    delegate void TotalCountChangedEventHandler(int Count);
+    event TotalCountChangedEventHandler TotalCountChanged;
+    IThrower Thrower {get; set;};
+    ILogProvider LogProvider {get; set;};
+    ISiteSettings Settings {get; set;};
+    string Name {get; set;};
+    string ID {get; set;};
+    bool ParseUserMediaOnly {get; set;};
+    string UserDescription {get; set;};
+    List<PluginUserMedia> ExistingContentList {get; set;};
+    List<string> TempPostsList {get; set;};
+    List<PluginUserMedia> TempMediaList {get; set;};
+    bool UserExists {get; set;};
+    bool UserSuspended {get; set;};
+    bool IsSavedPosts {get; set;};
+    bool SeparateVideoFolder {get; set;};
+    string DataPath {get; set;};
+    Nullable<int> PostsNumberLimit {get; set;};
+    Nullable<DateTime> DownloadDateFrom {get; set;};
+    Nullable<DateTime> DownloadDateTo {get; set;};
+    object ExchangeOptionsGet();
+    void ExchangeOptionsSet(object Obj);
+    void XmlFieldsSet(List<KeyValuePair<string, string>> Fields);
+    List<KeyValuePair<string, string>> XmlFieldsGet();
+    void GetMedia();
+    void Download();
 }
 ```
 
@@ -374,7 +408,7 @@ This object will be replaced by SCrawler with the active settings instance. **AT
   - ```SeparateVideoFolder``` - if true, the videos **must** be saved separately from the images folder
   - ```DataPath``` - download path
   - ```PostsNumberLimit``` - the **maximum** number of posts a user has requested to download! This is a **nullable** argument. So, if it's ```Nothing``` (or ```null``` in C#), then no limited download is requested!
-  - ```PostsDateLimit``` - the **lowest** date of posts a user has requested to download! This is a **nullable** argument. So, if it's ```Nothing``` (or ```null``` in C#), then no limited download is requested!
+  - ```DownloadDateFrom```, ```DownloadDateTo``` - the **lowest** and **highest** date of posts a user has requested to download! This is a **nullable** argument. So, if it's ```Nothing``` (or ```null``` in C#), then no limited download is requested!  
 
 ### ExchangeOptionsGet
 
