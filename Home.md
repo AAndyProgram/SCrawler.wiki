@@ -134,7 +134,7 @@ This button looks like a bookmark. When you click on this button, a form for dow
   - The second block specifies the user **sites** that will be displayed in the form.
     - ```All``` - default
     - ```Specific sites``` - select sites to be displayed
-  - The third block specifies **which ** users will be displayed in the form.
+  - The third block specifies **which** users will be displayed in the form.
     - ```All``` - default.
     - ```Regular``` - only show users who are not marked as ```Favorite``` or ```Temporary```.
     - ```Temporary``` - only show users marked as temporary.
