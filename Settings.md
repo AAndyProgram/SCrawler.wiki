@@ -184,7 +184,7 @@ When the number of tagged posts exceeds the tagged posts limit, you will be aske
 
 ## RedGifs
 
-    - ```Path``` - where RedGifs users' data will be placed.
+  - ```Path``` - where RedGifs users' data will be placed.
   - ```Saved posts path``` - *unused*
   - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
   - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
