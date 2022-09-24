@@ -188,6 +188,7 @@ Double-click the user to open the content folder.
 - ```Download data to the date``` - download this user/collection data up to selected date.
 - ```Edit user information``` - open a form to change user parameters.
 - ```Delete user/collection``` - delete one or more selected users/collections.
+- ```Copy data to another folder``` - allows you to copy user data to another folder.
 - ```Change favorite``` - if the user was marked as favorite, he becomes a regular; otherwise, he becomes the favorite.
 - ```Change temporary``` - if the user was marked as temporary, he becomes a regular; otherwise, he becomes the temporary.
 - ```Change ready for download``` - download this user in the operation ```Download all```.
