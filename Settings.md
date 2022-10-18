@@ -11,10 +11,9 @@
 - ```Show groups``` - Show user site groups
 - ```Use user grouping``` - Group users by groups and/or labels. If disabled, users will not be grouped by site or label.
 
-  ![Basis settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalBasis.png)
+![Basis settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalBasis.png)
 
 ## Behavior
-
 - ```Exit confirm``` - ask for confirmation before closing the program
 - ```Close to tray``` - close program to system tray
 - ```Show notifications``` - show notifications when download is complete
@@ -26,7 +25,17 @@
 - ```Folder cmd``` - the [command](#folder-command) to open a folder
 - ```Close cmd``` - this [command](#scrawler-script-text-examples) will be executed when SCrawler is closed
 
-  ![Basis settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalBehavior.png)
+![Behavior settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalBehavior.png)
+
+## Notifications
+- ```Silent mode``` - Temporarily disabling notifications. This setting is not stored in the settings file. It is valid until you turn it off or close the program.
+- ```Show notification``` - This is the base value of notifications. If you disable it, notifications will not appear at all.
+- ```Profiles``` - Show notifications when profiles download is complete.
+- ```AutoDownloader``` - Show AutoDownloader notifications.
+- ```Channels``` - Show notifications when channels download is complete.
+- ```Saved posts``` - Show notifications when saved posts download is complete.
+
+![Notifications settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalNotifications.png)
 
 ## Defaults
 - ```Separate video folder``` - this means that video files will be placed in a separate folder in the user's folder to store video files separately from images.
@@ -34,7 +43,7 @@
 - ```Download images/videos``` - defaults for creating new users
 - ```Download jpg instead of webp``` - save ```webp``` images as ```jpg```
 
-  ![Default settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalDefaults.png)
+![Default settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalDefaults.png)
 
 ## Downloading
 - ```Update user description every time``` - this means that the user description (if implemented) will be checked when the user is parsed. If the current user description does not contain a new description, then a new one will be added via a new line.
@@ -50,8 +59,9 @@
 - ```After download cmd``` - this [command](#scrawler-script-text-examples) will be executed after all downloads are completed
 - ```Add missing information to log``` - Text will be added to the log stating that the [missing posts](https://github.com/AAndyProgram/SCrawler/wiki/#missing-posts) exist.
 - ```Add missing errors to log``` - Each error that prevents SCrawler from downloading a file will be added to the log.
+- ```Trying to download missing posts using regular download``` - If missing posts exist, the missing posts will attempt to be downloaded via user download.
 
-  ![Default settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalDownloading.png)
+![Default settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalDownloading.png)
 
 ## Channels
 - ```Channels rows/columns``` - how many rows and columns will be displayed in the channels form. For example: rows = 2; columns = 5. In this case, 10 images will be placed on one page in two rows of 5 columns. **Please don't set too high value.**
@@ -59,59 +69,81 @@
 - ```Copy channel user image``` - the image posted by user in the channel will be copied to the user folder when user will be created.
 - ```Create temporary users``` - users will be created marked 'Temporary' when created from channel.
 
-  ![Channels settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalChannels.png)
+![Channels settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalChannels.png)
 
 ## Feed
-
 - ```Feed rows/columns``` - how many rows and columns will be displayed in the feed form
 - ```Endless feed``` - go to the next page when you reach the end
 - ```Add the session number to the post title``` - The session number will be displayed to the left of the post title. A session is every time when you (or [AutoDownloader](#automation)) download data.
 - ```Add the date to the post title``` - The download date and time will be displayed to the right of the post title.
+- ```Store session data``` - If checked, session data will be stored in an xml file.
 
-  ![Feed settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalFeed.png)
+![Feed settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsGlobalFeed.png)
 
 # Site settings
+
+## Sites requirements
+
+- [Reddit](#reddit-requirements)
+- [Twitter](#twitter-requirements)
+- [Instagram](#instagram-requirements)
+- [RedGifs](#reddit-requirements)
+- [TikTok](#tiktok-requirements)
+- [XVIDEOS](#xvideos-requirements)
+- [LPSG](#lpsg-requirements)
+
+## Site default fields
+- ```Path``` - where Reddit users' data will be placed.
+- ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path. Saved Twitter posts are posts that you have bookmarked.
+- ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
+- ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
+- ```Get user media only``` - the default for creating new users
+- ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
+
+## ffmpeg
+
+To download videos hosted on Reddit you need to download the ffmpeg.exe and place it in the SCrawler folder. It is also required for xvideos downloader. **You can download ffmpeg from the [official repo](https://github.com/GyanD/codexffmpeg/releases/tag/2021-01-12-git-ca21cb1e36) or [from my first release](https://github.com/AAndyProgram/SCrawler/releases/download/1.0.0.0/ffmpeg.zip)**
+
+**ffmpeg only works with the x64 version of the program.**
 
 ## Reddit
 
 The Reddit parser can parse data without cookies, but you can add it if you like.
 
-  - ```Path``` - where Reddit users' data will be placed.
-  - ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path. Saved Twitter posts are posts that you have bookmarked.
-  - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
-  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
-  - ```Get user media only``` - the default for creating new users
-  - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
-  - ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path.
-  - ```Saved posts user``` - your personal Reddit username to download your saved posts (this feature requires cookies)
-  - ```Use M3U8``` - If you are using an x86 program, you will not be able to use the M3U8 download. In other cases, this setting controls how to download videos hosted on Reddit. There are two ways to download: the mp4 file as is, but without an audio track, and through an m3u8 playlist that contains an audio track.
+- ```Use M3U8``` - If you are using an x86 program, you will not be able to use the M3U8 download. In other cases, this setting controls how to download videos hosted on Reddit. There are two ways to download: the mp4 file as is, but without an audio track, and through an m3u8 playlist that contains an audio track.
+- ```Saved posts user``` - your personal Reddit username to download your saved posts (this feature requires cookies)
 
-    ![Reddit settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteReddit.png)
+![Reddit settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteReddit.png)
+
+### Reddit requirements
+- [Cookies](#how-to-set-up-cookies) for downloading saved posts
+- [ffmpeg](#ffmpeg) for downloading videos hosted on reddit (only for x64 program)
+- [Imgur clien ID](#how-to-find-imgur-client-id) to download Imgur content posted on reddit
+- [RedGifs credentials](#redgifs-requirements) to download RedGifs content posted on reddit
 
 ### Reddit user settings
+- ```View``` - works the same as Reddit view modes (```new```, ```hot```, ```top```)
+- ```Period``` - only works with ```Top``` view mode and the same as Reddit periods
 
-  - ```View``` - works the same as Reddit view modes (```new```, ```hot```, ```top```)
-  - ```Period``` - only works with ```Top``` view mode and the same as Reddit periods
-
-    ![Reddit user settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsRedditView.png)
+![Reddit user settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsRedditView.png)
 
 ## Twitter
-  - ```Path``` - where Twitter users' data will be placed.
-  - ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path. Saved Twitter posts are posts that you have bookmarked.
-  - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
-  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
-  - ```Get user media only``` - the default for creating new users
-  - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
-  - ```Authorization``` - Bearer token. Must start with ```Bearer ``` word followed by a space.
-  - ```Token``` - in this field you need to put ```x-csrf-token```.
+- [```Authorization```](#how-to-find-twitter-tokens) - Bearer token. Must start with ```Bearer ``` word followed by a space.
+- [```Token```](#how-to-find-twitter-tokens) - in this field you need to put ```x-csrf-token```.
+- ```Saved posts user``` - your personal Reddit username to download your saved posts (bookmarked).
 
-    ![Twitter settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteTwitter.png)
+![Twitter settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteTwitter.png)
+
+### Twitter requirements
+- [```Cookies```](#how-to-set-up-cookies)
+- [```Authorization```](#how-to-find-twitter-tokens)
+- [```Token```](#how-to-find-twitter-tokens)
+- ```Saved posts user``` for download saved posts (bookmarked)
 
 ### How to find Twitter tokens
-
 1. Open Google Chrome, Edge or FireFox.
 1. Go to https://twitter.com
-1. Press three-dots-button - More tools - Developer tools (or just press ```Ctrl``` + ```Shift``` + ```I```).
+1. Press three-dots-button - More tools - Developer tools (or just press ```Ctrl+Shift+I```).
 1. Go to the network tab
 1. In the window where you have twitter open, click on first post you see (**CLICK ON THE POST DATE**)
 1. Then look at the dev tools and in the first lines you will see what you need! In the list on the left, find a query that starts with ```TweetDetail?```... and click on it
@@ -121,48 +153,71 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 
 
 ## Instagram
+- Authorization
+  - ```Hash``` - in this field you need to put the hash of the Instagram session ([how to find](#how-to-find-instagram-hash)).
+  - ```Hash 2``` - in this field you need to put the [hash of the Instagram session for saved posts](#how-to-find-instagram-hash).
+  - ```x-csrftoken``` - [how to find](#how-to-find-instagram-authorization-headers)
+  - ```x-ig-app-id```, ```ix-ig-www-claim``` - [how to find](#how-to-find-instagram-authorization-headers)
+  - ```Saved posts user``` - your personal Instagram username to download your saved posts
+- Other parameters
+  - ```Request timer``` - this is the time value (in milliseconds) the program will wait before processing the next ```Request time counter``` request (**it is highly recommended not to change this default value**)
+  - ```Request time counter``` - how many requests will be sent to Instagram before the program waits ```Request timer``` milliseconds (**it is highly recommended not to change this default value**)
+  - ```Post limit timer``` - this is the time value (in milliseconds) the program will wait before processing the next request after 195 requests (**it is highly recommended not to change this default value**)
+- ```Get stories```
+- ```Get tagged photos```
+- ```Tagged notify limit``` - Limit of new tagged posts when you receive a notification (read more [here](#instagram-tagged-posts-limit))
 
-  - ```Path``` - where Instagram users' data will be placed.
-  - ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path.
-  - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
-  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
-  - ```Get user media only``` - the default for creating new users
-  - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
-  - Authorization
-    - ```Hash``` - **\[Required\]** in this field you need to put the hash of the Instagram session ([how to find](#how-to-find-instagram-hash)).
-    - ```Hash 2``` - **\[For saved Instagram posts only\]** in this field you need to put the [hash of the Instagram session for saved posts](#how-to-find-instagram-hash).
-    - ```x-csrftoken``` - **\[Required\]**  read [here](#how-to-find-instagram-authorization-headers) how to find them
-    - ```x-ig-app-id```, ```ix-ig-www-claim``` - **\[Required\]**  read [here](#how-to-find-instagram-authorization-headers) how to find them
-    - ```Saved posts user``` - your personal Instagram username to download your saved posts (this feature requires cookies and **InstaHash 2**)
-  - Other parameters
-    - ```Request timer``` - this is the time value (in milliseconds) the program will wait before processing the next ```Request time counter``` request (**it is highly recommended not to change this default value**)
-    - ```Request time counter``` - how many requests will be sent to Instagram before the program waits ```Request timer``` milliseconds (**it is highly recommended not to change this default value**)
-    - ```Post limit timer``` - this is the time value (in milliseconds) the program will wait before processing the next request after 195 requests (**it is highly recommended not to change this default value**)
-    - ```Get stories```
-    - ```Get tagged photos```
-    - ```Tagged notify limit``` - Limit of new tagged posts when you receive a notification (read more [here](#instagram-tagged-posts-limit))
+![Instagram settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteInstagram.png)
 
-    ![Instagram settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteInstagram.png)
+- Other settings
+  - Download Timeline
+  - Download Stories and Tagged data
+  - Download saved posts
+
+**ATTENTION!**
+
+**These settings are not for configuration! Sometimes SCrawler determines some of the error codes as expired credentials. In order to protect your Instagram account from being banned, SCrawler temporarily disables the download module where an error occurred. In this case, a notification will be added to the log. If you have verified your credentials and there are no changes, you can simply re-enable the module manually.**
+
+**When you change credentials, SCrawler changes these values depending on the required fields.**
+
+![Instagram additional settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteInstagramAdditional.png)
+
+### Instagram requirements
+
+**[COOKIES](#how-to-set-up-cookies) ARE REQUIRED ANYWAY**
+
+- To download timeline, stories and tagged posts
+  - [```Cookies```](#how-to-set-up-cookies)
+  - [```Hash```](#how-to-find-instagram-hash)
+  - [```x-csrftoken```](#how-to-find-instagram-authorization-headers)
+  - [```x-ig-app-id```](#how-to-find-instagram-authorization-headers)
+  - [```ix-ig-www-claim```](#how-to-find-instagram-authorization-headers)
+- To download saved posts
+  - [```Cookies```](#how-to-set-up-cookies)
+  - [```Hash 2```](#how-to-find-instagram-hash)
+  - [```x-csrftoken```](#how-to-find-instagram-authorization-headers)
+  - [```x-ig-app-id```](#how-to-find-instagram-authorization-headers)
+  - [```ix-ig-www-claim```](#how-to-find-instagram-authorization-headers)
+  - ```Saved posts user```
+
 
 ### How to find Instagram Hash
-
 1. Open browser developer tools
 1. Go to ```Network```
 1. If this tab contain any data, clear it.
 1. Open any profile for ```Hash``` or your saved Instagram posts for ```Hash 2```.
 1. Click ```Ctrl+F``` and find the text ```query_hash=```. The  alphanumeric value after the equal sign is the required hash.
     - You can find two different hashes. The first is good, the second is wrong.
-	  - https://www.instagram.com/graphql/query/?query_hash=abcde12345abcde12345abcde12345ab&variables={"id":"123456789","first":12}
-	  - https://www.instagram.com/graphql/query/?query_hash=54321edcba54321edcba54321edcba54&variables={"user_id":"123456789","include_chaining":true,"include_reel":false,"include_suggested_users":false,"include_logged_out_extras":false,"include_highlight_reels":true,"include_live_status":true}
+      - https://www.instagram.com/graphql/query/?query_hash=abcde12345abcde12345abcde12345ab&variables={"id":"123456789","first":12}
+      - https://www.instagram.com/graphql/query/?query_hash=54321edcba54321edcba54321edcba54&variables={"user_id":"123456789","include_chaining":true,"include_reel":false,"include_suggested_users":false,"include_logged_out_extras":false,"include_highlight_reels":true,"include_live_status":true}
 1. Copy this and paste it into the  corresponding (```Hash```, ```Hash 2```) field on the Instagram settings form.
 
 ### How to find Instagram authorization headers
-
 1. Open browser developer tools
 1. Go to ```Network```
 1. If this tab contain any data, clear it.
 1. Open profile tagged photos.
-1. Click ```Ctrl``` + ```F``` and find the text ```x-ig-app-id``` and ```x-ig-www-claim```.
+1. Click ```Ctrl+F``` and find the text ```x-ig-app-id``` and ```x-ig-www-claim```.
 1. Copy the values and paste them into the corresponding fields on the Instagram settings form.
 
 ### Instagram limits
@@ -186,15 +241,48 @@ When the number of tagged posts exceeds the tagged posts limit, you will be aske
 - ```Cancel``` - Cancel tagged posts download operation
 
 ## RedGifs
+- ```Token``` - "Bearer" token ([how to find](#how-to-find-redgifs-token))
 
-  - ```Path``` - where RedGifs users' data will be placed.
-  - ```Saved posts path``` - *unused*
-  - ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
-  - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
-  - ```Get user media only``` - the default for creating new users
-  - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.
+![RedGifs settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteRedGifs.png)
 
-    ![RedGifs settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteRedGifs.png)
+### RedGifs requirements
+- [```Cookies```](#how-to-set-up-cookies)
+- [```Token```](#how-to-find-redgifs-token)
+
+### How to find RedGifs token
+1. Open browser developer tools
+1. Go to ```Network```
+1. If this tab contain any data, clear it.
+1. Open any RedGifs profile.
+1. Click ```Ctrl+F``` and find the text ```Bearer```.
+1. Copy the value and paste it into the ```Token``` field on the RedGifs settings form.
+
+## TikTok
+
+![TikTok settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteTikTok.png)
+
+### TikTok requirements
+- [```Cookies```](#how-to-set-up-cookies)
+  
+### TikTok limits
+
+Unfortunately, I didn't understand how to use the 'Cursor' option to get the JSON response. In this case, I can only parse an HTML page that only provides the latest 30 videos. **If you know how to use the cursor option to get a JSON response, you might create an issue with your suggestion.**
+
+## XVIDEOS
+- ```Download UHD``` - Download UHD (4K) content
+
+![XVIDEOS settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteXvideos.png)
+
+### XVIDEOS requirements
+
+Nothing is needed to download xvideos content, not even cookies.
+
+## LPSG
+
+![LPSG settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteLPSG.png)
+
+### LPSG requirements
+- [```Cookies```](#how-to-set-up-cookies)
 
 # Download groups
 
@@ -258,7 +346,6 @@ You can specify a command to open a folder in a special program. Pattern: ```Com
 This command can be a batch command or any script file (bat, ps1 or whatever you want) with the incoming argument as a folder path.
 
 # How to set up cookies
-
 1. Open Google Chrome, Microsoft Edge or FireFox.
 1. Press three-dots-button - More tools - Developer tools (or just press ```Ctrl``` + ```Shift``` + ```I```).
 1. In the opened window, go to ```Application``` - ```Storage``` - ```Cookies```.
@@ -274,11 +361,13 @@ This command can be a batch command or any script file (bat, ps1 or whatever you
 **Lines containing a cookie value in curly braces should simply be removed (for example, `{"i_p":0000000000000,"i_l":1}`).**
 
 # How to find Imgur client ID
-
 1. Open browser developer tools
 1. Go to ```Network```
+1. Go to https://imgur.com/
 1. In the list on the left, find a query that contains ```client_id``` and click on it
 1. Copy the client id from the ```Request URL```
+1. Open settings
+1. Paste the copied value into the ```Imgur Clien ID``` field
 
 # How to use the script
 

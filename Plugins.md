@@ -128,7 +128,7 @@ interface ISiteSettings
     string GetUserUrl(string UserName,bool Channel);
     ExchangeOptions IsMyUser(string UserURL);
     ExchangeOptions IsMyImageVideo(string URL);
-    IEnumerable<PluginUserMedia> GetSpecialData(string URL);
+    IEnumerable GetSpecialData(string URL);
     IPluginContentProvider GetInstance(Download What);
     void Load(IEnumerable<KeyValuePair<string, string>> XMLValues);
     IEnumerable<KeyValuePair<string, string>> XMLFields();
@@ -140,6 +140,8 @@ interface ISiteSettings
     void BeforeStartDownload(object User, Download What);
     void AfterDownload(object User, Download What);
     void DownloadDone(Download What);
+    void BeginEdit();
+    void EndEdit();
     void Update();
     void Reset();
     void OpenSettingsForm();
@@ -229,7 +231,7 @@ Must return the same as the [```IsMyUser```](#ismyuser), but ```UserName``` can 
 
 ### GetSpecialData
 
-```Function GetSpecialData(ByVal URL As String) As IEnumerable(Of PluginUserMedia)```
+```Function GetSpecialData(ByVal URL As String) As IEnumerable```
 
 After ```IsMyImageVideo```, if this is your plugin's media file, this function will be called.
 
@@ -275,6 +277,13 @@ Called at the start of host initialization.
 ### EndInit
 
 Called at the end of host initialization.
+### BeginEdit
+
+Called when opening the settings form in SCawler
+
+### EndEdit
+
+Called when closing the settings form in SCawler
 
 ### BeginUpdate
 
