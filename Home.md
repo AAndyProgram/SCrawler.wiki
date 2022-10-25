@@ -229,10 +229,10 @@ Double-click the user to open the content folder.
 ## Users list
 
 ### User colors
-- Users whose profile has been deleted are marked in red.
-- Users whose profile has been suspended are marked in yellow.
-- Collections in which all profiles have been deleted are marked in red.
-- Collections that contain active profiles and deleted profiles are marked in blue.
+- Users whose profile has been **deleted** are marked in **red**.
+- Users whose profile has been **suspended** are marked in **yellow**.
+- Collections in which all profiles have been deleted are marked in **red**.
+- Collections that contain active profiles and deleted profiles are marked in **blue*.
 
 ### Context menu
 - ```Download data``` - download this user/collection data.
