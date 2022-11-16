@@ -88,6 +88,8 @@
 - [Instagram](#instagram-requirements)
 - [RedGifs](#reddit-requirements)
 - [TikTok](#tiktok-requirements)
+- [PornHub](#pornhub-requirements)
+- [XHamster](#xhamster-requirements)
 - [XVIDEOS](#xvideos-requirements)
 - [LPSG](#lpsg-requirements)
 
@@ -199,6 +201,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
   - [```ix-ig-www-claim```](#how-to-find-instagram-authorization-headers)
   - ```Saved posts user```
 
+*Both Hash and Hash2 are user hashes. I have never seen them change.*
 
 ### How to find Instagram Hash
 1. Open browser developer tools
@@ -210,6 +213,12 @@ The Reddit parser can parse data without cookies, but you can add it if you like
       - https://www.instagram.com/graphql/query/?query_hash=abcde12345abcde12345abcde12345ab&variables={"id":"123456789","first":12}
       - https://www.instagram.com/graphql/query/?query_hash=54321edcba54321edcba54321edcba54&variables={"user_id":"123456789","include_chaining":true,"include_reel":false,"include_suggested_users":false,"include_logged_out_extras":false,"include_highlight_reels":true,"include_live_status":true}
 1. Copy this and paste it into the  corresponding (```Hash```, ```Hash 2```) field on the Instagram settings form.
+
+**If you don't see the required hash:**
+
+**Refresh the page several times or go to the main page and return to the profile until you see the hash you need.**
+
+**NEVER use wrong credentials! I specially wrote there that there are two different credentials. Using the wrong credentials may result in your account being banned!**
 
 ### How to find Instagram authorization headers
 1. Open browser developer tools
@@ -264,15 +273,46 @@ When the number of tagged posts exceeds the tagged posts limit, you will be aske
   
 ### TikTok limits
 
-Unfortunately, I didn't understand how to use the 'Cursor' option to get the JSON response. In this case, I can only parse an HTML page that only provides the latest 30 videos. **If you know how to use the cursor option to get a JSON response, you might create an issue with your suggestion.**
+Unfortunately, I didn't understand how to use the 'Cursor' option to get the JSON response. In this case, I can only parse an HTML page that only provides the latest 30 videos. **If you know how to use the cursor option to get a JSON response, you can post with your suggestion [here](https://github.com/AAndyProgram/SCrawler/issues/75).**
+
+## PornHub
+- ```Download GIF``` - default for new users.
+- ```Download GIFs as mp4``` - download gifs in 'mp4' format instead of native 'webm'.
+- ```Photo ModelHub only``` - download photo only from ModelHub. Prornstar photos hosted on PornHub itself will not be downloaded. **Attention! Downloading photos hosted on PornHub is a very heavy job.**
+- ```Saved posts user``` - personal profile username (to download saved posts)
+
+![PornHub settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSitePornHub.png)
+
+### PornHub requirements
+- [ffmpeg](#ffmpeg) is required anyway (only for x64 program)
+- [```Cookies```](#how-to-set-up-cookies) for downloading private videos and saved posts
+- ```Saved posts user``` for downloading saved posts
+
+### PornHub additional information
+
+About videos. PornHub has at last three page views (as I've seen). If you find that videos from the account you want to download aren't downloading, you can create a new issue with that account address.
+
+About photos. Photo download problems have the lowest priority. You can still create an issue including the account address where photos are not downloading, but I can't tell you when I will have time to fix it.
+
+## XHamster
+- ```Download UHD``` - Download UHD (4K) content
+
+![XHamster settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteXHamster.png)
+
+### XHamster requirements
+- [ffmpeg](#ffmpeg) is required anyway (only for x64 program)
+- [```Cookies```](#how-to-set-up-cookies) for downloading saved posts
 
 ## XVIDEOS
-- ```Download UHD``` - Download UHD (4K) content
+- ```Download UHD``` - Download UHD (4K) content.
+- ```Playlist of saved videos``` - Your personal videos playlist to download as 'saved posts'. This playlist must be private (Visibility = ```Only me```). It also required cookies. This playlist must be entered by pattern: ```https://www.xvideos.com/favorite/01234567/playlistname```.
 
 ![XVIDEOS settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteXvideos.png)
 
 ### XVIDEOS requirements
-- [ffmpeg](#ffmpeg) for downloading videos hosted on reddit (only for x64 program)
+- [ffmpeg](#ffmpeg) is required anyway (only for x64 program)
+- [```Cookies```](#how-to-set-up-cookies) for downloading private videos and saved posts
+- ```Playlist of saved videos``` for downloading saved posts
 
 ## LPSG
 

@@ -8,9 +8,8 @@ In the main window, click the ```Add``` button to open the user creation form.
     - https://twitter.com/SomeUserName
   - Reddit:
     - https://reddit.com/user/SomeUserName
+	- https://reddit.com/u/SomeUserName
     - https://reddit.com/r/SomeSubredditName
-    - u/SomeUserName
-    - r/SomeSubredditName
   - Instagram
     - https://www.instagram.com/SomeUserName
   - RedGifs
@@ -18,6 +17,10 @@ In the main window, click the ```Add``` button to open the user creation form.
   - XVIDEOS
     - https://www.xvideos.com/Account-Type/SomeUserName
     - Account-Type/SomeUserName
+  - PornHub
+    - https://www.pornhub.com/users/UserName
+  - XHamster
+    - https://xhamster.com/users/UserName
 - ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username.
 - ```Special path``` - specify a path other than the default path for user data.
 - ```Sites combo box``` - site pointers.
@@ -36,6 +39,8 @@ In the main window, click the ```Add``` button to open the user creation form.
 - ```Labels``` - labels associated with this user (used to filter users in the main window).
 - ```Script``` - If the checkbox is checked, script to be executed after the user download is complete. If the text is empty, the script from the global settings will be executed. [How to use the script](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-use-the-script).
 If neither ```Temporary``` nor ```Favorite``` is checked, the user will be displayed in the regular site group.
+
+**In collection editing mode checkboxes have three states. When loaded, an indeterminate state means that profiles have different values for this option. When you save, checkboxes that are in indeterminate state will not be applied.**
 
 # Labels
 

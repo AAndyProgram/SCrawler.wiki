@@ -125,7 +125,7 @@ interface ISiteSettings
     Icon Icon {get;};
     Image Image {get;};
     string Site {get;};
-    string GetUserUrl(string UserName,bool Channel);
+    string GetUserUrl(IPluginContentProvider User, bool Channel);
     ExchangeOptions IsMyUser(string UserURL);
     ExchangeOptions IsMyImageVideo(string URL);
     IEnumerable GetSpecialData(string URL);
@@ -146,7 +146,7 @@ interface ISiteSettings
     void Reset();
     void OpenSettingsForm();
     void UserOptions(ref object Options, bool OpenForm);
-    string GetUserPostUrl(string UserID, string PostID);
+    string GetUserPostUrl(IPluginContentProvider User, IUserMedia Media);
 }
 ```
 
@@ -164,9 +164,9 @@ interface IPluginContentProvider : IDisposable
     string ID {get; set;};
     bool ParseUserMediaOnly {get; set;};
     string UserDescription {get; set;};
-    List<PluginUserMedia> ExistingContentList {get; set;};
+    List<IUserMedia> ExistingContentList {get; set;};
     List<string> TempPostsList {get; set;};
-    List<PluginUserMedia> TempMediaList {get; set;};
+    List<IUserMedia> TempMediaList {get; set;};
     bool UserExists {get; set;};
     bool UserSuspended {get; set;};
     bool IsSavedPosts {get; set;};
@@ -260,9 +260,9 @@ You must return an initialized instance of the ```IPluginContentProvider``` obje
 
 ### GetUserPostUrl
 
-```Function GetUserPostUrl(ByVal UserID As String, ByVal PostID As String) As String```
+```Function GetUserPostUrl(ByVal UserID As IPluginContentProvider, ByVal Media As IUserMedia) As String```
 
-Return post URL based on user ID and post ID.
+Return post URL based on user and media.
 
 ### Load
 
@@ -589,6 +589,10 @@ If your plugin needs to run on a separate thread add the ```SeparatedTasks``` cl
 ## TaskCounter
 
 If you want users to be able to control the number of download tasks in a thread, use this attribute. Only works with [```SeparatedTasks```](#separatedtasks)
+
+## TaskGroup
+
+Group this plugin into a specific download group. Look at the code to see how to use this attribute.
 
 ## SavedPosts
 

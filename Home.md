@@ -264,6 +264,8 @@ To add a user to the collection, click ```Add to collection``` in the context me
 
 When you add a user to a collection, the user's data will be moved to the collection folder with the name you specified.
 
+You can select multiple users and a collection to add users to this collection.
+
 ### Merging collection files
 
 When you add a user to the collection, a new folder will be created in the collection folder named by pattern ```Site```_```UserName```. That is, each profile in the collection is stored separately. When you merge, all files in the profiles' folders are moved to the root of the collection.
@@ -286,6 +288,22 @@ You have two users: SomeUserName1 (from Reddit) and SomeUserName1 (from Twitter)
 If you want to merge the collection.
 
 Files from the "Reddit_SomeUserName1" and "Twitter_SomeUserName1" folders will be moved to the "First collection" folder.
+
+### Virtual mode
+
+You can create a virtual collection. This means that this collection will only exist in SCrawler. The collection folder will not be created. The user files of users included in this type of collection, will not be moved.
+
+You can also virtually add a user to a real collection. In this case, the user's files will not be moved to the collection folder.
+
+You can only add a user to a virtual collection in virtual mode.
+
+# Import users
+
+```Settings-Import users```
+
+You can import users that are not in SCrawler from the specific folder. You can also scan existing SCrawler directories to find missing users.
+
+**This feature is not for importing users from the site. It's more like searching for missing users.**
 
 # Black list
 
