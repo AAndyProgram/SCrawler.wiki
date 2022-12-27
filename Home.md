@@ -68,7 +68,7 @@ Hot keys:
 
 ### Feed
 
-This form will show the recently downloaded data (images and videos). Each image/video contains download information (tooltip), file address, user information, etc.
+This form will show the recently downloaded data (images and videos). Each image/video contains download information, file address, user information, etc.
 
 Double-clicking on an image will open the original image in an external viewer.
 
