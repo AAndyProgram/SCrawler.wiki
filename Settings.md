@@ -94,9 +94,9 @@
 - [LPSG](#lpsg-requirements)
 
 ## Site default fields
-- ```Path``` - where Reddit users' data will be placed.
-- ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path. Saved Twitter posts are posts that you have bookmarked.
-- ```Cookies``` add cookies from your browser (click the pencil button to open the cookies editor).
+- ```Path``` - where users' data will be placed.
+- ```Saved posts path``` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path. *Saved Twitter posts are posts that you have bookmarked.*
+- ```Cookies``` add [cookies](#how-to-set-up-cookies) from your browser (click the pencil button to open the cookies editor).
 - ```Download site data``` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
 - ```Get user media only``` - the default for creating new users
 - ```Temporary```, ```Download images/videos``` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the ```Defaults``` tab. If the checkbox is in an intermediate state, then the same name setting of the ```Defaults``` tab will be used instead. Otherwise, this setting will be applied.

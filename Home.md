@@ -175,7 +175,7 @@ This allows you to pause the automation for a while. The pause will remain in ef
     - ```Excluded labels``` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
     - ```Ignore excluded labels``` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
     - ```Show groups instead of labels``` - show sites groups instead of labels (when filtering users by labels)
-  - The fourth block specifies the date range of the last download, whose users will be displayed in the form.
+  - The fourth block specifies the **date range** of the last download, whose users will be displayed in the form.
     - ```Limit dates (not in range)``` - filter users whose last download date is not in the selected date range
     - ```Limit dates (in range)``` - filter users whose last download date is in the selected date range
 
@@ -183,7 +183,7 @@ This allows you to pause the automation for a while. The pause will remain in ef
 
 ### LOG
 
-The error log will be opened by clicking on this button. The log contains program and download errors. The log is saved automatically when you close the program, but you still can save, copy, or clear it (using the special buttons on the log form) if you want...
+The error log will be opened by clicking on this button. The log contains program and download errors. The log is saved automatically when you close the program, but you still can save, copy, or clear it (using the special buttons on the log form) if you want.
 
 ## Hot keys
 - ```F1``` - program information and checking for a new version
@@ -213,6 +213,7 @@ Double-click the user to open the content folder.
 ## Tray
 - ```Silent mode``` - Temporarily disabling notifications.
 - ```Pause automation``` - [Pause the automation process](#pause-automation).
+- [```Channels```](https://github.com/AAndyProgram/SCrawler/wiki/Channels)
 - [```Feed```](#feed)
 - ```Show/Hide``` - show/hide SCrawler
 - ```Close``` - close the program
