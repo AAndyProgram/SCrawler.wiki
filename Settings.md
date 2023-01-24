@@ -106,7 +106,7 @@
 ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, etc. **It is included in the SCrawler release, but you can download ffmpeg from:**
 
 - x64 version - [release](https://github.com/GyanD/codexffmpeg/releases/tag/2021-01-12-git-ca21cb1e36); [zip](https://github.com/AAndyProgram/SCrawler/releases/download/1.0.0.0/ffmpeg.zip)
-- x86 version - [release](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2022-12-26-12-51); [zip](https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2022-12-26-12-51/ffmpeg-N-109457-geeb280f351-win32-gpl.zip)
+- x86 version - [release](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2022-11-30-12-57); [zip](https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2022-11-30-12-57/ffmpeg-N-109274-gd7a5f068c2-win32-gpl.zip)
 
 ## Reddit
 
