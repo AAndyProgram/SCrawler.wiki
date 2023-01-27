@@ -133,6 +133,9 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - [```Authorization```](#how-to-find-twitter-tokens) - Bearer token. Must start with ```Bearer ``` word followed by a space.
 - [```Token```](#how-to-find-twitter-tokens) - in this field you need to put ```x-csrf-token```.
 - ```Saved posts user``` - your personal Reddit username to download your saved posts (bookmarked).
+- ```Download GIFs``` - *(default for new users)*
+- ```GIFs special folder``` - *(default for new users)* Put the GIFs in a special folder. **This is a folder name, not an absolute path** (examples: ```SomeFolderName```, ```SomeFolderName\SomeFolderName2```). This folder(s) will be created relative to the user's root folder.
+- ```GIF prefix``` - *(default for new users)* This prefix will be added to the beginning of the filename.
 
 ![Twitter settings](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SettingsSiteTwitter.png)
 

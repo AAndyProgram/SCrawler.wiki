@@ -150,40 +150,6 @@ interface ISiteSettings
 }
 ```
 
-``` CSharp
-interface IPluginContentProvider : IDisposable
-{
-    delegate void ProgressChangedEventHandler(int Count);
-    event ProgressChangedEventHandler ProgressChanged;
-    delegate void TotalCountChangedEventHandler(int Count);
-    event TotalCountChangedEventHandler TotalCountChanged;
-    IThrower Thrower {get; set;};
-    ILogProvider LogProvider {get; set;};
-    ISiteSettings Settings {get; set;};
-    string Name {get; set;};
-    string ID {get; set;};
-    bool ParseUserMediaOnly {get; set;};
-    string UserDescription {get; set;};
-    List<IUserMedia> ExistingContentList {get; set;};
-    List<string> TempPostsList {get; set;};
-    List<IUserMedia> TempMediaList {get; set;};
-    bool UserExists {get; set;};
-    bool UserSuspended {get; set;};
-    bool IsSavedPosts {get; set;};
-    bool SeparateVideoFolder {get; set;};
-    string DataPath {get; set;};
-    Nullable<int> PostsNumberLimit {get; set;};
-    Nullable<DateTime> DownloadDateFrom {get; set;};
-    Nullable<DateTime> DownloadDateTo {get; set;};
-    object ExchangeOptionsGet();
-    void ExchangeOptionsSet(object Obj);
-    void XmlFieldsSet(List<KeyValuePair<string, string>> Fields);
-    List<KeyValuePair<string, string>> XmlFieldsGet();
-    void GetMedia();
-    void Download();
-}
-```
-
 ### Site
 
 Site name. This ReadOnly property must only provide the name of the site. For example: for instagram.com you should set the site name ```Instagram```. The first letter must be uppercase.
@@ -366,6 +332,40 @@ If the ```OpenForm``` argument = ```True```, your options form **must** be opene
 
 ## IPluginContentProvider
 
+``` CSharp
+interface IPluginContentProvider : IDisposable
+{
+    delegate void ProgressChangedEventHandler(int Count);
+    event ProgressChangedEventHandler ProgressChanged;
+    delegate void TotalCountChangedEventHandler(int Count);
+    event TotalCountChangedEventHandler TotalCountChanged;
+    IThrower Thrower {get; set;};
+    ILogProvider LogProvider {get; set;};
+    ISiteSettings Settings {get; set;};
+    string Name {get; set;};
+    string ID {get; set;};
+    bool ParseUserMediaOnly {get; set;};
+    string UserDescription {get; set;};
+    List<IUserMedia> ExistingContentList {get; set;};
+    List<string> TempPostsList {get; set;};
+    List<IUserMedia> TempMediaList {get; set;};
+    bool UserExists {get; set;};
+    bool UserSuspended {get; set;};
+    bool IsSavedPosts {get; set;};
+    bool SeparateVideoFolder {get; set;};
+    string DataPath {get; set;};
+    Nullable<int> PostsNumberLimit {get; set;};
+    Nullable<DateTime> DownloadDateFrom {get; set;};
+    Nullable<DateTime> DownloadDateTo {get; set;};
+    object ExchangeOptionsGet();
+    void ExchangeOptionsSet(object Obj);
+    void XmlFieldsSet(List<KeyValuePair<string, string>> Fields);
+    List<KeyValuePair<string, string>> XmlFieldsGet();
+    void GetMedia();
+    void Download();
+}
+```
+
 ### ProgressChanged
 
 ```Event ProgressChanged(ByVal Count As Integer)```
@@ -458,6 +458,19 @@ Parse site user data
 ### Download
 
 Download data using parsed information
+
+## IPropertyProvider
+
+``` CSharp
+interface IPropertyProvider : IFormatProvider
+{
+    string PropertyName {get; set;};
+}
+```
+
+### PropertyName
+
+The name of the property you are working with
 
 ## IThrower
 
@@ -561,6 +574,10 @@ I have developed a fully integrated plugin environment. This means that any of y
 **```SpecialForm(False)```**, for class settings. This means that the ```Options``` button will be enabled on the user creator form. In this case, you must develop an additional exchange class and form. This works with the ```UserOptions``` class function. This [function](#useroptions) has two arguments: ```Options``` (reference) and ```OpenForm```.
 
 ## Provider
+
+Options:
+- ```FieldsChecker``` - Read below for this option.
+- ```Interaction``` - If ```True```, the value in the text field will be changed via the provider when the text changes. The default value is ```False```.
 
 This attribute indicates that the property is a provider. The provider must be an ```IFormatProvider```.
 
