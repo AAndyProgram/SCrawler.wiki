@@ -21,7 +21,9 @@ In the main window, click the ```Add``` button to open the user creation form.
     - https://www.pornhub.com/users/UserName
   - XHamster
     - https://xhamster.com/users/UserName
-- ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username.
+  - Path
+    - `D:\Data\`
+- ```Friendly name``` - if configured, this name will be displayed in the user list instead of the username (if this field is green, it means that the user site name is shown). `F` button to set the friendly name you configured; `S` button to set site name.
 - ```Special path``` - specify a path other than the default path for user data.
 - ```Sites combo box``` - site pointers.
 - ```Channel``` - profile is subreddit.
