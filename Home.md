@@ -1,19 +1,19 @@
 # Main Window
 
-![Main window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindow.png)
+![Main window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindow.png)
 
 This window contains all data management tools.
 
-- ```Add/Edit/Delete``` - actions with users.
-- ```Refresh``` - refresh the user list. You do not need to press this button. Added just in case...
-- ```Info``` - [show](#info) downloaded users and what exactly and how many were downloaded.
-- ```Feed``` - [show](#feed) recently downloaded data
-- ```Channels``` - open [Channels](https://github.com/AAndyProgram/SCrawler/wiki/Channels) form
-- ```Saved posts``` - download [saved posts](#saved-posts)
-- ```Download``` - [download](#download) operations
-- ```Stop``` - stop downloading
-- ```View``` - [change](#view) view mode
-- ```LOG``` - program error log and information
+- `Add/Edit/Delete` - actions with users.
+- `Refresh` - refresh the user list. You do not need to press this button. Added just in case...
+- `Info` - [show](#info) downloaded users and what exactly and how many were downloaded.
+- `Feed` - [show](#feed) recently downloaded data
+- `Channels` - open [Channels](https://github.com/AAndyProgram/SCrawler/wiki/Channels) form
+- `Saved posts` - download [saved posts](#saved-posts)
+- `Download` - [download](#download) operations
+- `Stop` - stop downloading
+- `View` - [change](#view) view mode
+- `LOG` - program error log and information
 
 ## Buttons
 
@@ -25,46 +25,46 @@ This form will show downloaded items (sorted by latest download date). Each line
 
 Double-clicking on the data line will open the content folder.
 
-- ```View``` - view modes:
-  - ```Session``` - show downloaded results for this session only;
-  - ```All``` - show downloaded results for all users, sorted by last downloaded date.
-- ```Up / Down``` - list navigation buttons
-- ```Find``` - find the selected user in the main window
-- ```Refresh``` - update information list. You don't need to press this button. Added just in case...
-- ```Clear``` - clear the information list of the current download session.
+- `View` - view modes:
+  - `Session` - show downloaded results for this session only;
+  - `All` - show downloaded results for all users, sorted by last downloaded date.
+- `Up / Down` - list navigation buttons
+- `Find` - find the selected user in the main window
+- `Refresh` - update information list. You don't need to press this button. Added just in case...
+- `Clear` - clear the information list of the current download session.
 
-In the ```Session``` view, the list is updated automatically.
+In the `Session` view, the list is updated automatically.
 
 Hot keys:
-- ```F2``` - Down
-- ```F3``` - Up
-- ```F4``` - Find
-- ```F5``` - Refresh
+- `F2` - Down
+- `F3` - Up
+- `F4` - Find
+- `F5` - Refresh
 
-![Info window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/DownloadInfo.png)
+![Info window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/DownloadInfo.png)
 
 ### Missing posts
 
 This form shows posts that have not been downloaded. This form is opened by right-clicking on the '[Info](#info)' button in the main window
 
 Buttons:
-- ```Delete``` - delete selected posts
-- ```Update``` - check the missing posts again and refill the list
-- ```Download ALL``` - download all missing posts (not working, in development)
-- ```Info``` - show post information
+- `Delete` - delete selected posts
+- `Update` - check the missing posts again and refill the list
+- `Download ALL` - download all missing posts (not working, in development)
+- `Info` - show post information
 
 Context menu:
-- ```Download``` - download selected post
-- ```Open post``` - open post in browser
-- ```Open user folder``` - open user folder
-- ```Show post information``` - show post information
-- ```Find user``` - find user in the main window
-- ```Delete post``` - delete selected post
+- `Download` - download selected post
+- `Open post` - open post in browser
+- `Open user folder` - open user folder
+- `Show post information` - show post information
+- `Find user` - find user in the main window
+- `Delete post` - delete selected post
 
 Hot keys:
-- ```F1``` - ```Info```
+- `F1` - `Info`
 
-![Missing posts window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MissingPosts.png)
+![Missing posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MissingPosts.png)
 
 ### Feed
 
@@ -72,36 +72,36 @@ This form will show the recently downloaded data (images and videos). Each image
 
 Double-clicking on an image will open the original image in an external viewer.
 
-![Feed window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/FeedWindow.png)
+![Feed window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindow.png)
 
 Buttons:
-- ```Refresh``` - the feed will be updated to receive new downloaded items and/or remove missing items
-- ```Clear``` - clear list of recent downloads
-- ```Delete selected``` - delete marked items from the disk
+- `Refresh` - the feed will be updated to receive new downloaded items and/or remove missing items
+- `Clear` - clear list of recent downloads
+- `Delete selected` - delete marked items from the disk
 
 Context menu:
-- ```Open picture/video``` - open picture/video in external viewer
-- ```Open user``` (with folder image) - open user folder
-- ```Open user``` (with globe) - open user site
-- ```Open post``` - open post in browser
-- ```Find user``` - find user in the main window
-- ```Information``` - show post information
-- ```Delete picture/video``` - delete picture/video
+- `Open picture/video` - open picture/video in external viewer
+- `Open user` (with folder image) - open user folder
+- `Open user` (with globe) - open user site
+- `Open post` - open post in browser
+- `Find user` - find user in the main window
+- `Information` - show post information
+- `Delete picture/video` - delete picture/video
 
-![Feed context menu](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/FeedWindowItemContext.png)
+![Feed context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindowItemContext.png)
 
 Load sessions:
-- ```Load last session``` - load last saved session data
-- ```Select loading session``` - Load the data of the session you have chosen (the session selection form will open)
+- `Load last session` - load last saved session data
+- `Select loading session` - Load the data of the session you have chosen (the session selection form will open)
 
-*The buttons are only displayed if the ```Store session data``` option is [enabled](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed)*
+*The buttons are only displayed if the `Store session data` option is [enabled](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed)*
 
-![Feed session context menu](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/FeedWindowSessionContext.png)
+![Feed session context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindowSessionContext.png)
 
 Hot keys
-- ```F5``` - ```Refresh```
-- ```F3``` - Previous page
-- ```F4``` - Next page
+- `F5` - `Refresh`
+- `F3` - Previous page
+- `F4` - Next page
 
 You can read about the settings [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed).
 
@@ -115,119 +115,159 @@ More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channel
 
 **[SITES REQUIREMENTS](https://github.com/AAndyProgram/SCrawler/wiki/Settings#sites-requirements)**
 
-Go to Settings - Settings - Reddit/Instagram/Twitter/... Enter your username in the ```Saved posts user``` textbox. Click OK. Go to the main window.
+Go to Settings - Settings - Reddit/Instagram/Twitter/... Enter your username in the `Saved posts user` textbox. Click OK. Go to the main window.
 
-This button looks like a bookmark. When you click on this button, a form for downloading saved posts will open. Saved posts are stored in the Reddit/Instagram/Twitter data path in the ```!Saved posts``` folder.
+This button looks like a bookmark. When you click on this button, a form for downloading saved posts will open. Saved posts are stored in the Reddit/Instagram/Twitter data path in the `!Saved posts` folder.
 
-![Saved posts window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SavedPosts.png)
+![Saved posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SavedPosts.png)
 
 ### Download
-- ```Download selected (F5)``` - start downloading one or more selected users.
-- ```Download all```: **ATTENTION! THE BUTTONS IN THIS MENU DO NOT RESPECT VIEW MODES (SUCH AS LABELS AND/OR GROUPS), FILTERS, AND OTHER VIEW OPTIONS.!**
-  - ```Download all (F6)``` - Download all users marked ```Ready for download``` from all sites.
-  - ```Download all site users``` - Download all users marked ```Ready for download``` from specific sites.
-  - ```Download all FULL``` - Download all users from all sites. **The ```Ready for download``` option will be ignored.**
-  - ```Download all site users FULL``` - Download all users from specific sites. **The ```Ready for download``` option will be ignored.**
-- ```Standalone downloader``` - Just a [downloader](#download-separate-video) for single videos.
-- ```Add a new download group``` - Create a new download group (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#download-groups)).
-- ```Silent mode``` - Temporarily disabling notifications.
-- ```Automation``` - Automatic download settings (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#automation)).
-- ```Pause automation``` - [Pause the automation process](#pause-automation).
-- ```Stop``` - stop all download operations.
+- `Download selected (F5)` - start downloading one or more selected users.
+- `Download all`: **ATTENTION! THE BUTTONS IN THIS MENU DO NOT RESPECT VIEW MODES (SUCH AS LABELS AND/OR GROUPS), FILTERS, AND OTHER VIEW OPTIONS.!**
+  - `Download all (F6)` - Download all users marked `Ready for download` from all sites.
+  - `Download all site users` - Download all users marked `Ready for download` from specific sites.
+  - `Download all FULL` - Download all users from all sites. **The `Ready for download` option will be ignored.**
+  - `Download all site users FULL` - Download all users from specific sites. **The `Ready for download` option will be ignored.**
+- `Standalone downloader` - Just a [downloader](#download-separate-video) for single videos.
+- `Add a new download group` - Create a new download group (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#download-groups)).
+- `Silent mode` - Temporarily disabling notifications.
+- `Automation` - Automatic download settings (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#automation)).
+- `Pause automation` - [Pause the automation process](#pause-automation).
+- `Stop` - stop all download operations.
 
 [HotKeys](#hot-keys)
 
-![Download context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindowGroups.png)
+![Download context](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindowGroups.png)
 
 #### Pause automation
 
 This allows you to pause the automation for a while. The pause will remain in effect until you press this button again or restart SCrawler.
 
-- ```1 hour``` - pause automation for 1 hour
-- ```2 hour``` - pause automation for 2 hours
-- ```3 hour``` - pause automation for 3 hours
-- ```4 hour``` - pause automation for 4 hours
-- ```6 hour``` - pause automation for 6 hours
-- ```12 hour``` - pause automation for 12 hours
-- ```Until``` - you will be prompted to enter the time you want to pause the task(s)
-- ```Unlimited``` - pause the task until you turn it off or close the program
-- ```Disable``` - disable pause
+- `1 hour` - pause automation for 1 hour
+- `2 hour` - pause automation for 2 hours
+- `3 hour` - pause automation for 3 hours
+- `4 hour` - pause automation for 4 hours
+- `6 hour` - pause automation for 6 hours
+- `12 hour` - pause automation for 12 hours
+- `Until` - you will be prompted to enter the time you want to pause the task(s)
+- `Unlimited` - pause the task until you turn it off or close the program
+- `Disable` - disable pause
 
-![Pause context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindowPause.png)
+![Pause context](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindowPause.png)
 
 ### View
-- ```View``` - users view modes.
+- `View` - users view modes.
   - The first block specifies **how** users will be displayed in the form.
-    - ```Large/Small images``` - with icons.
-    - ```List``` / ```Details``` - simple, without icons.
+    - `Large/Small images` - with icons.
+    - `List` / `Details` - simple, without icons.
   - The second block specifies the user **sites** that will be displayed in the form.
-    - ```All``` - default
-    - ```Specific sites``` - select sites to be displayed
+    - `All` - default
+    - `Specific sites` - select sites to be displayed
   - The third block specifies **which** users will be displayed in the form.
-    - ```All``` - default.
-    - ```Regular``` - only show users who are not marked as ```Favorite``` or ```Temporary```.
-    - ```Temporary``` - only show users marked as temporary.
-    - ```Favorite``` - only show users marked as favorite.
-    - ```Deleted``` - only show users whose profiles have been deleted
-    - ```Suspended``` - only show users whose profiles have been suspended
-    - ```Labels``` - show users labeled with one or more selected label
-    - ```No Labels``` - only show users without a label
-    - ```Excluded labels``` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
-    - ```Ignore excluded labels``` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
-    - ```Show groups instead of labels``` - show sites groups instead of labels (when filtering users by labels)
+    - `All` - default.
+    - `Regular` - only show users who are not marked as `Favorite` or `Temporary`.
+    - `Temporary` - only show users marked as temporary.
+    - `Favorite` - only show users marked as favorite.
+    - `Deleted` - only show users whose profiles have been deleted
+    - `Suspended` - only show users whose profiles have been suspended
+    - `Labels` - show users labeled with one or more selected label
+    - `No Labels` - only show users without a label
+    - `Excluded labels` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
+    - `Ignore excluded labels` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
+    - `Show groups instead of labels` - show sites groups instead of labels (when filtering users by labels)
   - The fourth block specifies the **date range** of the last download, whose users will be displayed in the form.
-    - ```Limit dates (not in range)``` - filter users whose last download date is not in the selected date range
-    - ```Limit dates (in range)``` - filter users whose last download date is in the selected date range
+    - `Limit dates (not in range)` - filter users whose last download date is not in the selected date range
+    - `Limit dates (in range)` - filter users whose last download date is in the selected date range
 
-![Main window view context](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainWindowView.png)
+![Main window view context](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindowView.png)
 
 ### LOG
 
 The error log will be opened by clicking on this button. The log contains program and download errors. The log is saved automatically when you close the program, but you still can save, copy, or clear it (using the special buttons on the log form) if you want.
 
 ## Hot keys
-- ```F1``` - program information and checking for a new version
-- ```Insert``` - add user
-- ```Del``` - delete one or more selected users
-- ```Enter``` - open user folder
-- ```F3``` - edit user
-- ```F5```, ```Ctrl+F5``` - start downloading one or more selected users (pressing with ```Ctrl``` excludes this data from the feed)
-- ```F6```, ```Ctrl+F6``` - start downloading all your users marked as ```Ready for download``` (pressing with ```Ctrl``` excludes this data from the feed)
-- ```Ctrl+F``` - open search form
-- ```Ctrl+NumericKey``` - download group with this number
+- `F1` - program information and checking for a new version
+- `Insert` - add user
+- `Del` - delete one or more selected users
+- `Enter` - open user folder
+- `F3` - edit user
+- `F5`, `Ctrl+F5` - start downloading one or more selected users (pressing with `Ctrl` excludes this data from the feed)
+- `F6`, `Ctrl+F6` - start downloading all your users marked as `Ready for download` (pressing with `Ctrl` excludes this data from the feed)
+- `Ctrl+F` - open search form
+- `Ctrl+NumericKey` - download group with this number
 
 Double-click the user to open the content folder.
 
 ## Download separate video
 
-*The download does not start automatically in this form*
+Read [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube%20downloader)
 
-- ```Add``` - add one video or Instagram post to download.
-- ```Add list``` - add one or more video URLs to download.
-- ```Delete``` - remove URL.
-- ```Download``` - download all videos you added.
-- ```Open saving path``` - a folder will open where the videos are downloaded to.
-
-![Separate video downloader window](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SeparateVideoDownloader.png)
+![Separate video downloader window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/AppYouTube.png)
 
 ## Tray
-- ```Silent mode``` - Temporarily disabling notifications.
-- ```Pause automation``` - [Pause the automation process](#pause-automation).
-- [```Channels```](https://github.com/AAndyProgram/SCrawler/wiki/Channels)
-- [```Feed```](#feed)
-- ```Show/Hide``` - show/hide SCrawler
-- ```Close``` - close the program
-- ```Close (no script)``` - close the program ignore the script (if you configured the script in the settings)
+- `Silent mode` - Temporarily disabling notifications.
+- `Pause automation` - [Pause the automation process](#pause-automation).
+- [`Channels`](https://github.com/AAndyProgram/SCrawler/wiki/Channels)
+- [`Feed`](#feed)
+- `Show/Hide` - show/hide SCrawler
+- `Close` - close the program
+- `Close (no script)` - close the program ignore the script (if you configured the script in the settings)
 
-![Tray context menu](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/TrayContextMenu.png)
+![Tray context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/TrayContextMenu.png)
 
 ## Search users
 
-```Ctrl+F``` to start searching
+`Ctrl+F` to start searching
 
-![Search form](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/SearchUsers.png)
+![Search form](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SearchUsers.png)
 
 ## Users list
+
+### Add user
+
+In the main window, click the `Add` button to open the user creation form.
+
+Paste the copied URL into the `User name` field. **Ignore if the username is set to something other than the actual `User name`.** For some sites, this is necessary for internal purposes. If the site is identified, don't change the `User name` manually.
+
+If you want to add a folder as a user, you need to use the following pattern: `D:\Data\`.
+
+![Add user](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/CreateUserClear.png)
+
+- `User name` - **Paste the user profile URL here.**
+- `Friendly name` - if configured, this name will be displayed in the user list instead of the username (if this field is green, it means that the user site name is shown). `F` button to set the friendly name you configured; `S` button to set site name.
+- `Special path` - specify a path other than the default path for user data. If you set an absolute path *(for example, `D:\Data\`)*, that path will be used as the user's path. If you set a relative path *(for example, `SomeFolder`, `SomeFolder\SomeFolder2`)*, then this path will be created relative to the root folder for this site (configured in the site settings).
+- `Options` - additional user options.
+- `Sites combo box` - site pointers.
+- `Temporary` - mark user as `Temporary`.
+- `Favorite` - mark user as `Favorite`.
+- `Download images/videos` - for the created user, only the selected media types will be downloaded.
+- `Ready for download` - download this user in the operation `Download all`.
+- `Get user media only` - this is an option for twitter only. Download all posts posted by this author.
+- `Add by list` - add users' profiles by list (new line as separator (`Shift+Enter` to insert new line)).
+  - If you add users by the URL, you must check the `Auto detect site` checkbox;
+  - If you are adding users by username, you must select the site in the combo box.
+- `Auto detect site` - add users by the URLs.
+- `Description` - some information you want to keep. If the `Add by list` checkbox is checked, you must enter a list of users in this textbox (`Shift+Enter` to insert new line);
+- `Labels` - labels associated with this user (used to filter users in the main window).
+- `Script` - If the checkbox is checked, script to be executed after the user download is complete. If the text is empty, the script from the global settings will be executed. [How to use the script](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-use-the-script).
+If neither `Temporary` nor `Favorite` is checked, the user will be displayed in the regular site group.
+
+**In collection editing mode checkboxes have three states. When loaded, an indeterminate state means that profiles have different values for this option. When you save, checkboxes that are in indeterminate state will not be applied.**
+
+#### Labels
+
+In this form, you can create labels and select them for users.
+
+Click the `+` button to add a new one.
+
+You can pick up one or more labels in this form.
+
+![Labels Form](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/Labels.png)
+
+#### Hot keys
+
+- `F2` - open advanced options
+- `F4` - open labels form for pick up a label
 
 ### User colors
 - Users whose profile has been **deleted** are marked in **red**.
@@ -236,32 +276,58 @@ Double-click the user to open the content folder.
 - Collections that contain active profiles and deleted profiles are marked in **blue**.
 
 ### Context menu
-- ```Download data``` - download this user/collection data.
-- ```Download data limited``` - download this user/collection data only the specified number of posts.
-- ```Download data to the date``` - download this user/collection data up to selected date.
-- ```Edit user information``` - open a form to change user parameters.
-- ```Delete user/collection``` - delete one or more selected users/collections.
-- ```Copy data to another folder``` - allows you to copy user data to another folder.
-- ```Change favorite``` - if the user was marked as favorite, he becomes a regular; otherwise, he becomes the favorite.
-- ```Change temporary``` - if the user was marked as temporary, he becomes a regular; otherwise, he becomes the temporary.
-- ```Change ready for download``` - download this user in the operation ```Download all```.
-- ```Change labels``` - change user labels.
-- ```Change script usage``` - change script usage for selected users.
-- ```Add to collection``` - add user to collection.
-- ```Merge collection files``` - move files to collection root folder.
-- ```Change folder``` - change user data folder
-- ```Change image``` - change user icon.
-- ```Open contains folder``` - open selected user/collection folder.
-- ```Open site``` - open user profile.
-- ```Information``` - some user information.
+- `Download data` - download this user/collection data.
+- `Download data limited` - download this user/collection data only the specified number of posts.
+- `Download data to the date` - download this user/collection data up to selected date.
+- `Edit user information` - open a form to change user parameters.
+- `Delete user/collection` - delete one or more selected users/collections.
+- `Copy data to another folder` - allows you to copy user data to another folder.
+- `Change favorite` - if the user was marked as favorite, he becomes a regular; otherwise, he becomes the favorite.
+- `Change temporary` - if the user was marked as temporary, he becomes a regular; otherwise, he becomes the temporary.
+- `Change ready for download` - download this user in the operation `Download all`.
+- `Change labels` - change user labels.
+- `Change script usage` - change script usage for selected users.
+- `Add to collection` - add user to collection.
+- `Merge collection files` - move files to collection root folder.
+- `Change folder` - change user data folder
+- `Change image` - change user icon.
+- `Open contains folder` - open selected user/collection folder.
+- `Open site` - open user profile.
+- `Information` - some user information.
+![Context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainContext.png)
 
-![Context menu](https://github.com/AAndyProgram/SCrawler/blob/main/ProgramScreenshots/MainContext.png)
+### Deleting a user
+
+SCrawler has advanced deletion options. It can delete a user/[collection](#Deleting%20a%20collection) with or without a ban, delete a user with his files, delete a user from SCrawler without deleting his files. The following diagram shows all available options.
+
+```mermaid
+graph TB
+style C fill:#f00,color:white,font-weight:bold
+subgraph Delete user
+A[Delete]
+A -->|With ban|A1[Enter ban reason]
+A -->|Without ban|B[Process]
+A -->|User only|Q[Delete user/collection from SCrawler]
+A1 --> B
+B -->|Is user| C(Delete files)
+C--> Q
+Q --> Z[Exit]
+end
+subgraph Delete collection
+B-->|Is collection| CC[Collection deletion confirmation message]
+CC-->|Delete| C
+CC-->|Split| E[Split collection]
+CC-->|Cancel| Z
+E-->EE[Extract users and add them to SCrawler as regular users]
+EE-->Q
+end
+```
 
 ## Collections
 
 I've developed collections for users with multiple profiles, but you can use them however you like.
 
-To add a user to the collection, click ```Add to collection``` in the context menu. Add a new one by clicking the ```+``` button, or select an existing one.
+To add a user to the collection, click `Add to collection` in the context menu. Add a new one by clicking the `+` button, or select an existing one.
 
 When you add a user to a collection, the user's data will be moved to the collection folder with the name you specified.
 
@@ -269,26 +335,29 @@ You can select multiple users and a collection to add users to this collection.
 
 ### Merging collection files
 
-When you add a user to the collection, a new folder will be created in the collection folder named by pattern ```Site```_```UserName```. That is, each profile in the collection is stored separately. When you merge, all files in the profiles' folders are moved to the root of the collection.
+When you add a user to the collection, a new folder will be created in the collection folder named by pattern `Site`_`UserName`. That is, each profile in the collection is stored separately. When you merge, all files in the profiles' folders are moved to the root of the collection.
 
 ### Deleting a collection
 1. Select the collection you want to delete.
-1. Click the ```Delete``` button or right-click on the collection and select ```Delete user / collection```.
-    - ```Delete``` - The collection and all its files will be permanently deleted.
-    - ```Split``` - The collection will be split: each user profile in the collection will be displayed as a separated profile (as is), and the collection will be deleted.
-    - ```Cancel``` - Cancel operation.
+1. Click the `Delete` button or right-click on the collection and select `Delete user / collection`.
+    - `Delete` - The collection and all its files will be permanently deleted.
+    - `Split` - The collection will be split: each user profile in the collection will be displayed as a separated profile (as is), and the collection will be deleted.
+    - `Cancel` - Cancel operation.
+
+Go to a [diagram](#Deleting%20a%20user) that illustrates all the available options.
+
 
 ### Collections example
 
-You have two users: ```SomeUserName1``` (from Reddit) and ```SomeUserName1``` (from Twitter).
-1. Creation of the ```First collection``` collection.
-1. The folder ```First collection``` will be created in the collections folder (you specify it in the program settings).
-1. The ```SomeUserName1``` (Reddit) folder will be moved to the ```First collection``` folder and renamed to ```Reddit_SomeUserName1```.
-1. The ```SomeUserName1``` (Twitter) folder will be moved to the ```First collection``` folder and renamed to ```Twitter_SomeUserName1```.
+You have two users: `SomeUserName1` (from Reddit) and `SomeUserName1` (from Twitter).
+1. Creation of the `First collection` collection.
+1. The folder `First collection` will be created in the collections folder (you specify it in the program settings).
+1. The `SomeUserName1` (Reddit) folder will be moved to the `First collection` folder and renamed to `Reddit_SomeUserName1`.
+1. The `SomeUserName1` (Twitter) folder will be moved to the `First collection` folder and renamed to `Twitter_SomeUserName1`.
 
 If you want to merge the collection.
 
-Files from the ```Reddit_SomeUserName1``` and ```Twitter_SomeUserName1``` folders will be moved to the ```First collection``` folder.
+Files from the `Reddit_SomeUserName1` and `Twitter_SomeUserName1` folders will be moved to the `First collection` folder.
 
 ### Virtual mode
 
@@ -300,7 +369,7 @@ Adding a user to a virtual collection is possible only in virtual mode.
 
 # Import users
 
-```Settings-Import users```
+`Settings-Import users`
 
 You can import users that are not in SCrawler from the specific folder. You can also scan existing SCrawler directories to find missing users.
 
@@ -308,7 +377,7 @@ You can import users that are not in SCrawler from the specific folder. You can 
 
 # Black list
 
-The program has the ```Black list```, which included users you have added to. It is only a blacklist of the program and no impact on the site!
+The program has the `Black list`, which included users you have added to. It is only a blacklist of the program and no impact on the site!
 
 Users in this list will be skipped when downloading channels. If you add a new user to the program and this user is already blacklisted, you will receive a notification about. The notification includes the username and the reason (if specified) for deletion.
 

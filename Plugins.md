@@ -1,10 +1,10 @@
 You can develop your plugin for any site you want. I created a plugin environment with full SCrawler integration. You can display any class properties in SCrawler's internal edit forms.
 
 The class that contains all the available objects is the Instagram settings:
-  - [```SiteSettings```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Instagram/SiteSettings.vb)
-  - [```UserData```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Instagram/UserData.vb)
-  - [```SavedPosts```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Instagram/ProfileSaved.vb)
-  - [```SiteSettingsBase```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Base/SiteSettingsBase.vb)
+  - [`SiteSettings`](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Instagram/SiteSettings.vb)
+  - [`UserData`](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Instagram/UserData.vb)
+  - [`SavedPosts`](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Instagram/ProfileSaved.vb)
+  - [`SiteSettingsBase`](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Base/SiteSettingsBase.vb)
 
 You can look at them as an example.
 
@@ -14,110 +14,139 @@ You can also use the following plugins as an example:
 
 **See how easy it is to create a plugin and make it for your site.**
 
-The ```SCrawler.PluginProvider.dll``` is fully compatible with the most popular language - CSharp.
+The `SCrawler.PluginProvider.dll` is fully compatible with the most popular language - CSharp.
 
 Net.Framework version is 4.6.1.
 
 # Plugins environment
 
-The plugin concept is based on two main interfaces. The first interface - [```ISiteSettings```](#isitesettings) -  is the major interface of the plugin. This class **must** provide all instances, validators, and other objects required by SCrawler. The second interface - [```IPluginContentProvider```](#iplugincontentprovider) - is an instance of UserData.
+The plugin concept is based on two main interfaces. The first interface - [`ISiteSettings`](#isitesettings) -  is the major interface of the plugin. This class **must** provide all instances, validators, and other objects required by SCrawler. The second interface - [`IPluginContentProvider`](#iplugincontentprovider) - is an instance of UserData.
 
 # How to make a plugin
 
 1. 
     1. Create a new Net.Framework library project.
-    1. Add a reference to ```SCrawler.PluginProvider.dll```
+    1. Add a reference to `SCrawler.PluginProvider.dll`
 1. 
-    1. Create a new settings class (e.g. ```SiteSettings```).
-    1. Implement the ```ISiteSettings``` interface.
-    1. Add the required ```Manifest``` [class attribute](#manifest).
-    1. Add optional attributes if you need: [```SeparatedTasks```](#separatedtasks), [```SavedPosts```](#savedposts), [```SpecialForm```](#specialform)
+    1. Create a new settings class (e.g. `SiteSettings`).
+    1. Implement the `ISiteSettings` interface.
+    1. Add the required [`Manifest`](#manifest) class attribute.
+    1. Add optional attributes if you need: [`SeparatedTasks`](#separatedtasks), [`SavedPosts`](#savedposts), [`SpecialForm`](#specialform)
 1.
-    - Set values for [Site](#site), [Icon](#icon), [Image](#image).
-    - ```Site``` is a required property (cannot be null)
-    - If your plugin doesn't have an ```Icon``` or ```Image```, these properties must return ```Nothing``` (```null``` in C#).
+    - Set values for `Site`, `Icon`, `Image`.
+    - `Site` is a required property (cannot be null)
+    - If your plugin doesn't have an `Icon` or `Image`, these properties must return `Nothing` (`null` in C#).
     - **Attention! Don't add any attributes to these properties!**
-1. Define your own properties if you need to. To allow users to change the property values of your class and interact with SCrawler, this property must be an AutoProperty and must be declared as ```PropertyValue``` [object](#propertyvalue).
+1. Define your own properties if you need to. To allow users to change the property values of your class and interact with SCrawler, this property must be an AutoProperty and must be declared as [`PropertyValue`](#propertyvalue) oblect.
 1. Write the code for the interface functions. **If a function has a return type, then that function MUST return a value!**
 1. 
-    - Develop a user instance of the ```IPluginContentProvider``` interface
-    - This instance must be returned by the [```GetInstance```](#getinstance) function
+    - Develop a user instance of the `IPluginContentProvider` interface
+    - This instance must be returned by the [`GetInstance`](#getinstance) function
 1. If you plugin has special options, develop an options exchange class and options editor form.
 1. It is done. Your plugin is ready to work. :blush:
 
 # How it works
 
-1. When launched, SCrawler loads plugins from the ```Plugins``` folder.
-1. A new [```SettingsHost```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/PluginsEnvironment/Hosts/SettingsHost.vb) is created for each plugin.
-    1. Get class attributes
-    1. Invoke [```BeginInit```](#begininit) function
-    1. Sending XML data to your plugin class using the [```Load```](#load) function.
-    1. Get class members
-    1. Create hosts for [```PropertyValue```](#propertyvalue)
-    1. Adding [property updaters](#propertyupdater) to the property host
-    1. Adding [property providers](#provider) to the property host
-    1. Adding [property data checkers](#propertiesdatachecker) to the property host
-    1. Invoke [```EndInit```](#begininit) function
-    1. Get property values stored in XML (and create new ones if they don't exist) and replace default values with XML values.
-1. Creating a list of users using the [```GetInstance```](#getinstance) function
-    - For each user functions [```XmlFieldsSet```](#xmlfieldsset) and [```XmlFieldsGet```](#xmlfieldsget) will be called
-1. When downloading
-    1. If [```Available(Main)```](#available) = ```false```, users of your plugin will not be downloaded.
-    1. Invoke [```DownloadStarted(Main)```](#downloadstarted)
-    1. Per downloading user
-        1. If [```ReadyToDownload(Main)```](#readytodownload) = ```true```
-        1. Invoke [```BeforeStartDownload(User, Main)```](#beforestartdownload)
-        1. Downloading data
-            1. Sending information to your instance:
-                - ```Settings``` = your settings instance
-                - ```Thrower```
-                - ```LogProvider```
-                - ```Name```
-                - ```ID```
-                - ```ParseUserMediaOnly```
-                - ```UserDescription```
-                - ```UserExists```
-                - ```UserSuspended```
-                - ```IsSavedPosts```
-                - ```SeparateVideoFolder```
-                - ```DataPath```
-                - ```PostsNumberLimit```
-                - ```ExistingContentList``` = list of existing content stored in user files
-                - ```TempPostsList``` = list of post IDs stored in user files
-            1. Invoke [```GetMedia```](#getmedia)
-            1. Get the ```TempPostsList``` list back
-            1. Get other parameters back
-                - ```Name```
-                - ```ID```
-                - ```UserDescription```
-                - ```UserExists```
-                - ```UserSuspended```
-            1. If the instance does not have [```UseInternalDownloader```](#useinternaldownloader) attribute, invoke [```Download```](#download) function
-        1. Invoke [```AfterDownload(User, Main)```](#afterdownload)
-    1. Invoke [```DownloadDone(Main)```](#downloaddone)
-1. When downloading saved posts
-    1. If [```ReadyToDownload(SavedPosts)```](#readytodownload) = ```true```
-    1. If [```Available(SavedPosts)```](#available) = ```true```
-    1. Invoke [```DownloadStarted(SavedPosts)```](#downloadstarted)
-    1. Get an instance with [```GetInstance(SavedPosts)```](#getinstance). The Instance must contain the UserName (```Name```)
-    1. Set ```IsSavedPosts``` = ```true```
-    1. Invoke [```BeforeStartDownload(User, SavedPosts)```](#beforestartdownload)
-    1. The same steps as in: ```When downloading``` - ```Per downloading user``` - ```Downloading data```
-    1. Invoke [```AfterDownload(User, SavedPosts)```](#afterdownload)
-    1. Invoke [```DownloadDone(SavedPosts)```](#downloaddone)
-1. When user creating / updating
-    1. If your class has special options ([```SpecialForm(False)```](#specialform)), the ```Options``` button will be enabled
-    1. [```UserOptions(OptionsArg, False)```](#useroptions) will be invoked. If ```OptionsArg``` is ```Nothing``` (```null``` in C#), you **MUST** create a new exchange object.
-    1. By clicking on the ```Options``` button, [```UserOptions(OptionsArg, True)```](#useroptions) will be invoked. If ```OptionsArg``` is ```Nothing``` (```null``` in C#), you **MUST** create a new exchange object. Then open the form to change the settings.
-    1. When updating a user, [```ExchangeOptionsGet```](#exchangeoptionsget) will be invoked. You **MUST** return a new exchange object with user-saved options. At the end of editing the user, [```ExchangeOptionsSet```](#exchangeoptionsset) will be invoked with your exchange object. You **MUST** apply the options of your exchange object to the user.
+## Download
+
+```mermaid
+stateDiagram
+classDef OK fill:#063,color:white,font-weight:bold
+classDef pluginInt fill:#ff9
+class Down OK
+class DownSet, GetMedia, ReconfList, GrabBack, Down2 pluginInt
+
+Start: User added to download
+HostAvailable: ISiteSettings.Available
+HostReady: ISiteSettings.ReadyToDownload
+HostBefore: ISiteSettings.BeforeStartDownload
+HostAfter: ISiteSettings.AfterDownload
+Down: Download
+Exit: Exit
+Skip: Skip downloading
+DownSet: Set class (IPluginContentProvider) parameters (1)
+GetMedia: Call IPluginContentProvider.GetMedia function (2)
+ReconfList: Reconfigure media list to send to downloader (4)
+GrabBack: Get back parameters(3)
+Down2: Call IPluginContentProvider.Download function
+
+
+[*]-->Start
+
+Start-->HostAvailable
+HostAvailable-->HostReady: True
+HostAvailable-->Exit: False
+
+HostReady-->Skip: False
+HostReady-->HostBefore: True
+Skip-->Exit
+
+HostBefore-->Down
+Down-->DownSet
+DownSet-->GetMedia
+GetMedia-->GrabBack
+GrabBack-->ReconfList
+ReconfList-->Down2
+Down2-->HostAfter
+HostAfter-->Exit
+
+Exit-->[*]
+```
+
+**Notes**:
+1. SCrawler sets all `IPluginContentProvider` properties.
+2. This is where you need to get the posts, their download URLs, and information about the posts (such as date, id, user, etc.).
+3. SCrawler gets back parameters `Name`, `ID`, `UserDescription`, `UserExists` and `UserSuspended`.
+4. All posts that are not requested by the user will be removed from the `TempMediaList` (eg images will be removed if the user only wants to download videos).
+
+## Create user
+
+```mermaid
+stateDiagram
+
+Start: User creating
+HostMyUser: ISiteSettings.IsMyUser
+HostOptions: ISiteSettings.UserOptions
+Exit
+note right of HostOptions
+	Open form if OpenForm is true
+end note
+
+[*]-->Start
+
+Start-->HostMyUser
+HostMyUser-->Exit: False
+HostMyUser-->HostOptions: True
+HostOptions-->Exit
+
+Exit-->[*]
+```
+
+## Edit site settings
+
+```mermaid
+stateDiagram
+
+Start: Call ISiteSettings.BeginEdit
+SaveBefore: Call ISiteSettings.BeginUpdate
+Save: Call ISiteSettings.Update
+SaveAfter: Call ISiteSettings.EndUpdate
+Exit: Call ISiteSettings.EndEdit
+
+[*]-->Start
+
+Start-->SaveBefore: Ok
+Start-->Exit: Cancel
+SaveBefore-->Save
+Save-->SaveAfter
+SaveAfter-->Exit
+
+Exit-->[*]
+```
 
 # Interfaces
 
 ## ISiteSettings
-
-**Don't duplicate the ```Temporary```, ```Favorite```, ```Path``` and ```SavedPostsPath``` properties in the settings class. These properties are basic host data.**
-
-C# explanation
 
 ``` CSharp
 interface ISiteSettings
@@ -125,10 +154,10 @@ interface ISiteSettings
     Icon Icon {get;};
     Image Image {get;};
     string Site {get;};
-    string GetUserUrl(IPluginContentProvider User, bool Channel);
+    ILogProvider Logger {get; set;};
+    string GetUserUrl(IPluginContentProvider User);
     ExchangeOptions IsMyUser(string UserURL);
     ExchangeOptions IsMyImageVideo(string URL);
-    IEnumerable GetSpecialData(string URL);
     IPluginContentProvider GetInstance(Download What);
     void Load(IEnumerable<KeyValuePair<string, string>> XMLValues);
     IEnumerable<KeyValuePair<string, string>> XMLFields();
@@ -142,6 +171,8 @@ interface ISiteSettings
     void DownloadDone(Download What);
     void BeginEdit();
     void EndEdit();
+    void BeginUpdate();
+    void EndUpdate();
     void Update();
     void Reset();
     void OpenSettingsForm();
@@ -150,185 +181,83 @@ interface ISiteSettings
 }
 ```
 
-### Site
+`Site`, `Icon` and `Image` are properties that provide the site name and site icon (in `Icon` and `Image` formats).
 
-Site name. This ReadOnly property must only provide the name of the site. For example: for instagram.com you should set the site name ```Instagram```. The first letter must be uppercase.
+`IsMyUser` and `IsMyImageVideo` are URLs validators. These functions should return a value (`ExchangeOptions` with `Exists` set to `true`) indicating whether the user or media belongs to your plugin.
 
-### Icon
+`GetInstance` must return an instance for downloading data. The `What` parameter specifies what type of instance is being requested.
 
-Site icon for forms and other objects (can be null).
+`BeginInit` and `EndInit` are functions that are called when the plugin is initializing and completed initialization.
 
-### Image
+`BeginEdit` and `EndEdit` are functions that are called when the plugin settings are being edited by the SCrawler site editor form.
 
-Site image for controls (such as buttons) and other objects.
+`BeginUpdate`, `EndUpdate` and `Update` are function that are called by the site editor form (when the plugin settings have changed and need to be saved) and by the settings class.
 
-### Logger
+`Available` function must return a value indicating that the site is available. If false is returned, users will not be downloaded. **Called when jobs the pool is created.**
 
-This is the SCrawler log provider. It is set automatically by SCrawler on initialization.
+`ReadyToDownload` function must return the same value as the `Available` function, but it is **called before particular user actually downloads**.
 
-### GetUserUrl
+`BeforeStartDownload` and `AfterDownload` are functions that are called before and after a particular user downloads.
 
-```Function GetUserUrl(ByVal UserName As String, ByVal Channel As Boolean) As String```
+The `DownloadDone` function is called after all jobs have completed.
 
-This function should return the user's URL based on the ```UserName``` argument. This function is called when the user clicks the ```Open site``` button in SCrawler.
+If your plugin has an additional settings form, then this form must be opened in `ShowDialog` mode when calling the `OpenSettingsForm` function.
 
-The ```Channel``` argument specifies that the user is the a channel.
+`UserOptions` is the function for exchanging additional user options when creating a user. If `OpenForm` argument is true, you must open a form (in `ShowDialog` mode) where the user can manage additional user options.
 
-### IsMyUser
+`GetUserPostUrl` must return the post url provided by the `Media` argument.
 
-```Function IsMyUser(ByVal UserURL As String) As ExchangeOptions```
+## IDownloadableMedia
 
-This function should validate the user URL (```UserURL``` argument) and return an [ExchangeOptions](#exchangeoptions) object if it is your plugin user; otherwise, return a new empty ```ExchangeOptions```
+``` CSharp
+interface IDownloadableMedia : IUserMedia, IDisposable
+{
+    event EventHandler CheckedChange;
+    event EventHandler ThumbnailChanged;
+    event EventHandler StateChanged;
+    Icon SiteIcon {get;};
+    string Site {get;};
+    string SiteKey {get;};
+    string ThumbnailUrl {get; set;};
+    string ThumbnailFile {get; set;};
+    string Title {get; set;};
+    int Size {get; set;};
+    TimeSpan Duration {get; set;};
+    object Progress {get; set;};
+    bool HasError {get;};
+    bool Exists {get;};
+    bool Checked {get; set;};
+    IPluginContentProvider Instance {get; set;};
+    void Download(bool UseCookies,Threading.CancellationToken Token);
+    void Delete(bool RemoveFiles);
+    void Load(string File);
+    void Save();
+    string ToString();
+    string ToString(bool ForMediaItem);
+}
+```
 
-If this is the user of your plugin, you must extract the UserName from the URL and return a new ```ExchangeOptions``` instance with the ```UserName``` and ```Site``` name.
+Raise the `CheckedChange` event when value `Checked` has changed.
+Raise the `ThumbnailChanged` event when value `ThumbnailUrl` or `ThumbnailFile` has changed.
+Raise the `StateChanged` event when value `DownloadState` has changed.
 
-If it is a channel, you must also set the ```IsChannel``` field (in ```ExchangeOptions```) to ```True```
+`Site` is the name of your plugin's site. `SiteKey` is the name of the plugin. `ThumbnailUrl`, `ThumbnailFile`, `Title`, `Size` and `Duration` are information about the media being downloaded.
 
-For your convenience, this structure provides two default initializers. Use them so you don't forget the fields.
+`Progress` is a class that manages a progress bar. **Don't set this property manually.** This property is necessary for the internal needs of SCrawler.
 
+`Exists` is a property indicating that media is parsed or loaded from a file. Should be true if the file downloaded and exists or not downloaded and the URL is OK.
 
-### IsMyImageVideo
+`Checked` is a value indicating the checked state on the form.
 
-```Function IsMyImageVideo(ByVal URL As String) As ExchangeOptions```
+`Instance` is an instance of `IPluginContentProvider`. **Don't set this property manually.** It will be set later during SCrawler's internal algorithms.
 
-Same as [```IsMyUser```](#ismyuser), but this function checks the ```URL``` argument to see if the ```URL``` is your site's media data. It is used for standalone video downloader.
+`Download` is a function that will be called when the user downloads a file.
 
-Must return the same as the [```IsMyUser```](#ismyuser), but ```UserName``` can be **any non-empty value**.
+`Delete` is the function that will be called when the user requests to remove a file from the list. `RemoveFiles` indicating that the user also wants to delete the downloaded file.
 
-### GetSpecialData
+`Load` is the function that will be called when the user opens the downloader form. `Save` is the function that will be called when the user downloads the file.
 
-```Function GetSpecialData(ByVal URL As String) As IEnumerable```
-
-After ```IsMyImageVideo```, if this is your plugin's media file, this function will be called.
-
-This function must return an IEnumerable ```PluginUserMedia``` object. This object must contain the data URL and the file name (with extension). Any other fields are optional.
-
-- ```URL``` - media URL
-- ```Path``` - last destination path
-- ```AskForPath``` - if ```true```, you need to ask the user to select a path
-
-**Only if the data is downloaded by your class:**
-- If the returned data does not exists and ```AskForPath``` = ```true```, you need to return a ```PluginUserMedia``` object with ```SpecialPath``` = selected path.
-- If the returned data exists, you need to replace ```PluginUserMedia.SpecialPath``` with the selected path.
-
-### GetInstance
-
-```Function GetInstance(ByVal What As Download) As IPluginContentProvider```
-
-**This is the required main function that returns a UserData instance!**
-
-The ```What``` argument indicates who called this function.
-  - ```Main``` - user instance
-  - ```SavedPosts``` - instance of saved posts
-  - ```Channel``` - an instance of a channel (main window).
-
-You must return an initialized instance of the ```IPluginContentProvider``` object.
-
-### GetUserPostUrl
-
-```Function GetUserPostUrl(ByVal UserID As IPluginContentProvider, ByVal Media As IUserMedia) As String```
-
-Return post URL based on user and media.
-
-### Load
-
-```Sub Load(ByVal XMLValues As IEnumerable(Of KeyValuePair(Of String, String)))```
-
-This function sends the XML fields of your site node to your settings class when the host is initialized.
-
-### BeginInit
-
-Called at the start of host initialization.
-
-### EndInit
-
-Called at the end of host initialization.
-### BeginEdit
-
-Called when opening the settings form in SCawler
-
-### EndEdit
-
-Called when closing the settings form in SCawler
-
-### BeginUpdate
-
-Called from the settings root when the settings ```BeginUpdate``` function is called.
-
-### EndUpdate
-
-Called from the settings root when the settings ```EndUpdate``` function is called.
-
-### Available
-
-```Function Available(ByVal What As Download, ByVal Silent As Boolean) As Boolean```
-
-If your plugin needs to be checked for availability (you can see an example in the [```API.Reddit.SiteSettings```](https://github.com/AAndyProgram/SCrawler/blob/main/SCrawler/API/Reddit/SiteSettings.vb)), place the check code here. Otherwise, this function **MUST** return ```true```.
-If this function returns ```false```, users of your plugin site will not be downloaded.
-
-```Silent``` stands for show notification or not.
-
-### ReadyToDownload
-
-```Function ReadyToDownload(ByVal What As Download) As Boolean```
-
-**It is not the same as ```Available```.**
-
-This function is an additional method for checking your class parameters. If your parameters don't need to be validated, just return true.
-
-With this function, you can check the main settings parameters that authorization depends on (for example) or anything else your parser requires.
-
-### DownloadStarted
-
-```Sub DownloadStarted(ByVal What As Download)```
-
-This function will be called when the parser **thread** is initialized. **Not for user parsing!**
-
-### BeforeStartDownload
-
-```Sub BeforeStartDownload(ByVal User As Object, ByVal What As Download)```
-
-This function will be called before the user starts downloading. Here you can set some of user options you need.
-
-### AfterDownload
-
-```Sub AfterDownload(ByVal User As Object, ByVal What As Download)```
-
-This function will be called after the user download is complete.
-
-### Update
-
-```Sub Update()```
-
-This function will be called when saving site settings on the site settings form. You don't need to update the ```PropertyValue``` properties (these properties are updated automatically).
-
-### Reset
-
-```Sub Reset()```
-
-Not used. Added just in case.
-
-### DownloadDone
-
-```Sub DownloadDone(ByVal What As Download)```
-
-This function will be called when the parser **thread** is closed.
-
-### OpenSettingsForm
-
-If your site settings have a special settings form, this function will be called by clicking on the button in the site settings form.
-
-**Your form must be opened with the ```ShowDialog``` method!**
-
-### UserOptions
-
-```Sub UserOptions(ByRef Options As Object, ByVal OpenForm As Boolean)```
-
-**If your site settings have special user options**, this function will be called by clicking on the ```Options``` button in the ```UserCreatorForm```.
-
-```Options``` is an object parameter (**reference**). **If it is null, you must create a new instance of your option exchange class.** SCrawler does not know what class you are using to exchange. So SCrawler will exchange this class (as an object) between your settings class and user instance! So **this class object cannot be null**!
-
-If the ```OpenForm``` argument = ```True```, your options form **must** be opened (using the ShowDialog method). This form must provide controls for change parameters obtained using the ```Options```.
+`ToString` is the function that should returns title of the media. `ForMediaItem` is an argument indicating that the title requesting a list media item.
 
 ## IPluginContentProvider
 
@@ -337,8 +266,8 @@ interface IPluginContentProvider : IDisposable
 {
     delegate void ProgressChangedEventHandler(int Count);
     event ProgressChangedEventHandler ProgressChanged;
-    delegate void TotalCountChangedEventHandler(int Count);
-    event TotalCountChangedEventHandler TotalCountChanged;
+    delegate void ProgressMaximumChangedEventHandler(int Value, bool Add);
+    event ProgressMaximumChangedEventHandler ProgressMaximumChanged;
     IThrower Thrower {get; set;};
     ILogProvider LogProvider {get; set;};
     ISiteSettings Settings {get; set;};
@@ -361,103 +290,35 @@ interface IPluginContentProvider : IDisposable
     void ExchangeOptionsSet(object Obj);
     void XmlFieldsSet(List<KeyValuePair<string, string>> Fields);
     List<KeyValuePair<string, string>> XmlFieldsGet();
-    void GetMedia();
-    void Download();
+    void GetMedia(Threading.CancellationToken Token);
+    void Download(Threading.CancellationToken Token);
 }
 ```
 
-### ProgressChanged
+Raise the `ProgressChanged` event when the file is downloaded.
+Raise the `ProgressMaximumChanged` event before downloading files. The `Value` argument specifies the number of media files to download.
 
-```Event ProgressChanged(ByVal Count As Integer)```
+See the [Thrower](#IThrower) , [LogProvider](#ILogProvider) and [Settings](#ISiteSettings) property environments in their respective chapters. **Don't set these properties manually.** They will be set by SCrawler.
 
-Event for performing progress. When this event is raised, SCrawler downloading progress will be performed for this number (```Count``` (default  = 1)).
+`Name` is the username returned from the settings class when a new user is created.
+`ID` is the user ID on the site.
+`UserDescription` is the user description.
+`UserExists` and `UserSuspended` are properties indicating that the user is exists/suspended on the site
 
-### TotalCountChanged
+`ExchangeOptionsGet` and `ExchangeOptionsSet` are the functions for exchanging additional user options when the user is being edited by the user.
 
-```Event TotalCountChanged(ByVal Count As Integer)```
+`XmlFieldsGet` and `XmlFieldsSet` are the functions for exchanging additional user options when the user is being loaded by the SCrawler (from an XML file).
 
-When you are starts downloading (before start), raise this event with the ```Count``` = total amount of media to download.
+`ParseUserMediaOnly`, `IsSavedPosts`, `PostsNumberLimit`, `DownloadDateFrom`, `DownloadDateTo` are properties that define what the user want to download.
 
-### Thrower
+`SeparateVideoFolder` is a property that specifies that the video content should be separated from other content (such as images).
 
-This is an exception thrower.
+`TempPostsList` is a list of all post IDs downloaded by the plugin.
+`ExistingContentList` is a list of posts downloaded by the plugin.
+`TempMediaList` is a temporary list of posts which should be downloaded by the plugin.
 
-While debugging, you can use any class you want, but **SCrawler will replace that instance with my thrower**.
-To work, you don't need to develop a special object of this interface.
-
-Read more [here](#ithrower)
-
-### LogProvider
-
-This is an interface for sending exceptions and messages to the program log.
-
-While debugging, you can use any class you want, but **SCrawler will replace that instance with my log provider**.
-To work, you don't need to develop a special object of this interface.
-
-Read more [here](#ilogprovider)
-
-### Settings
-
-This object will be replaced by SCrawler with the active settings instance. **ATTENTION! Don't instantiate settings!**
-
-### Other properties
-
-**All of these properties will be delivered using SCrawler!**
-
-  - ```Name``` - user name
-  - ```ID```
-  - ```ParseUserMediaOnly```
-  - ```UserDescription```
-  - ```ExistingContentList``` - collection of the existing downloaded data
-  - ```TempPostsList``` - collection of the existing downloaded post id
-  - ```TempMediaList``` - this is a list of new media to download. You **must** add data to this list!
-  - ```UserExists``` - indicates that the user exists on the site
-  - ```UserSuspended``` - indicates that the user's profile suspended (or blocked) on the site
-  - ```IsSavedPosts``` - this is the instance for downloading saved posts
-  - ```SeparateVideoFolder``` - if true, the videos **must** be saved separately from the images folder
-  - ```DataPath``` - download path
-  - ```PostsNumberLimit``` - the **maximum** number of posts a user has requested to download! This is a **nullable** argument. So, if it's ```Nothing``` (or ```null``` in C#), then no limited download is requested!
-  - ```DownloadDateFrom```, ```DownloadDateTo``` - the **lowest** and **highest** date of posts a user has requested to download! This is a **nullable** argument. So, if it's ```Nothing``` (or ```null``` in C#), then no limited download is requested!  
-
-### ExchangeOptionsGet
-
-```Function ExchangeOptionsGet() As Object```
-
-This function is called by the UserCreatorForm when **editing** an existing user (not when creating a new one).
-
-This function must return the ```ExchangeOptions``` (same as [```UserOptions```](#useroptions) function) with the values stored in this user instance.
-
-### ExchangeOptionsSet
-
-```Sub ExchangeOptionsSet(ByVal Obj As Object)```
-
-Set options in this instance with ```ExchangeOptions```. ```Obj``` is the same object as in [```UserOptions```](#useroptions) function.
-
-### XmlFieldsSet
-
-```Sub XmlFieldsSet(ByVal Fields As List(Of KeyValuePair(Of String, String)))```
-
-Delivery of XML fields stored in the user settings file, to the current instance.
-
-  - Key - XML field name
-  - Value - XML field value
-
-### XmlFieldsGet
-
-```Function XmlFieldsGet() As List(Of KeyValuePair(Of String, String))```
-
-You must return the XML fields that you want to store in the user settings file.
-
-  - Key - XML field name
-  - Value - XML field value
-
-### GetMedia
-
-Parse site user data
-
-### Download
-
-Download data using parsed information
+`GetMedia`: collect posts from the site and add then to the `TempMediaList` list.
+`Download`: download posts provided by the `TempMediaList` list.
 
 ## IPropertyProvider
 
@@ -468,17 +329,15 @@ interface IPropertyProvider : IFormatProvider
 }
 ```
 
-### PropertyName
-
-The name of the property you are working with
+If your `IFormatProvider` class implements this interface, the `PropertyName` property will be set to the currently editable property name by SCrawler's internal algorithms.
 
 ## IThrower
 
-This is an exception thrower. If the user requested to cancel operation or delete user instance, an exception will be thrown. Use the ```IThrower.ThrowAny``` method in your code to stop executing when it's requested!
+This is an exception thrower. If the user has requested to cancel the operation or delete the user instance, an exception will be thrown. Use the `IThrower.ThrowAny` method in your code to stop execution when requested!
 
 Exceptions:
-  - ```OperationCanceledException``` - when user requested to cancel operation
-  - ```ObjectDisposedException``` - when user deletes user instance
+  - ```OperationCanceledException``` - when user requested to cancel the operation
+  - ```ObjectDisposedException``` - when user deletes the user instance
 
 ## ILogProvider
 
@@ -527,8 +386,8 @@ Currently used in [```IsMyUser```](#ismyuser) and [```IsMyImageVideo```](#ismyim
 
 - ```UserName``` - user name or any other data (if specified in the method description)
 - ```SiteName``` - site name
-- ```HostKey``` - aet automatically via ```SettingsHost```
-- ```IsChannel``` - this user is a channel
+- ```HostKey``` - set automatically via ```SettingsHost```
+- `Exists`
 
 # Attributes
 
@@ -571,7 +430,7 @@ I have developed a fully integrated plugin environment. This means that any of y
 
 **```SpecialForm(True)```**, for class settings. This means that an additional button will be added to the site settings form to opening your settings form. In this case, it is necessary to develop an additional form that must be opened (using the ```ShowDialog``` method) by the ```OpenSettingsForm``` [class function](#opensettingsform).
 
-**```SpecialForm(False)```**, for class settings. This means that the ```Options``` button will be enabled on the user creator form. In this case, you must develop an additional exchange class and form. This works with the ```UserOptions``` class function. This [function](#useroptions) has two arguments: ```Options``` (reference) and ```OpenForm```.
+**```SpecialForm(False)```**, for user settings. This means that the ```Options``` button will be enabled on the user creator form. In this case, you must develop an additional exchange class and form. This works with the ```UserOptions``` class function. This [function](#useroptions) has two arguments: ```Options``` (reference) and ```OpenForm```.
 
 ## Provider
 
@@ -645,4 +504,3 @@ Assembly attribute. Not used yet, but in future versions will allow SCrawler to 
 | String | string | System.String |
 | Date | DateTime | System.DateTime |
 | TimeSpan | TimeSpan | System.TimeSpan |
-
