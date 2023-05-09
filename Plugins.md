@@ -268,6 +268,8 @@ interface IPluginContentProvider : IDisposable
     event ProgressChangedEventHandler ProgressChanged;
     delegate void ProgressMaximumChangedEventHandler(int Value, bool Add);
     event ProgressMaximumChangedEventHandler ProgressMaximumChanged;
+    event ProgressChangedEventHandler ProgressPreChanged;
+    event ProgressMaximumChangedEventHandler ProgressPreMaximumChanged;
     IThrower Thrower {get; set;};
     ILogProvider LogProvider {get; set;};
     ISiteSettings Settings {get; set;};
@@ -297,6 +299,9 @@ interface IPluginContentProvider : IDisposable
 
 Raise the `ProgressChanged` event when the file is downloaded.
 Raise the `ProgressMaximumChanged` event before downloading files. The `Value` argument specifies the number of media files to download.
+
+Raise the `ProgressPreChanged` event when parsing content.
+Raise the `ProgressPreMaximumChanged` event when the amount of parse content has changed. The `Value` argument specifies the amount of content to be parsed.
 
 See the [Thrower](#IThrower) , [LogProvider](#ILogProvider) and [Settings](#ISiteSettings) property environments in their respective chapters. **Don't set these properties manually.** They will be set by SCrawler.
 

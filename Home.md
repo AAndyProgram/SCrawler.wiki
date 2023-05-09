@@ -200,7 +200,7 @@ Double-click the user to open the content folder.
 
 ## Download separate video
 
-Read [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube%20downloader)
+Read [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader)
 
 ![Separate video downloader window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/AppYouTube.png)
 
@@ -298,7 +298,7 @@ You can pick up one or more labels in this form.
 
 ### Deleting a user
 
-SCrawler has advanced deletion options. It can delete a user/[collection](#Deleting%20a%20collection) with or without a ban, delete a user with his files, delete a user from SCrawler without deleting his files. The following diagram shows all available options.
+SCrawler has advanced deletion options. It can delete a user/[collection](#Deleting-a-collection) with or without a ban, delete a user with his files, delete a user from SCrawler without deleting his files. The following diagram shows all available options.
 
 ```mermaid
 graph TB
@@ -344,7 +344,7 @@ When you add a user to the collection, a new folder will be created in the colle
     - `Split` - The collection will be split: each user profile in the collection will be displayed as a separated profile (as is), and the collection will be deleted.
     - `Cancel` - Cancel operation.
 
-Go to a [diagram](#Deleting%20a%20user) that illustrates all the available options.
+Go to a [diagram](#Deleting-a-user) that illustrates all the available options.
 
 
 ### Collections example
