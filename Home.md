@@ -23,6 +23,8 @@ This form will show downloaded items (sorted by latest download date). Each line
 
 *Right-clicking on this button opens the '[Missing posts](#missing-posts)' window.*
 
+*`Ctrl+Shift+Click` on this button opens the '[User metrics](#user-metrics)' window.*
+
 Double-clicking on the data line will open the content folder.
 
 - `View` - view modes:
@@ -65,6 +67,18 @@ Hot keys:
 - `F1` - `Info`
 
 ![Missing posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MissingPosts.png)
+
+### User metrics
+
+You can open this form by pressing `Ctrl+Shift+Click` on the 'Info' button in the main window.
+
+Here you can get summary information for each user you have, such as: total size, number of files and their total size (by file type), last download date, etc.
+
+- `Calculate` - start calculation
+- `Cancel` - cancel calculation
+- `View`- view modes and options
+
+![User metrics window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/UserMetrics.png)
 
 ### Feed
 

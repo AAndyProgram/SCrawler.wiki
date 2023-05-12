@@ -426,6 +426,7 @@ See additional settings [here](https://github.com/AAndyProgram/SCrawler/wiki/You
 Unfortunately, I didn't understand how to use the 'Cursor' option to get the JSON response. In this case, I can only parse an HTML page that only provides the latest 30 videos. **If you know how to use the cursor option to get a JSON response, you can post with your suggestion [here](https://github.com/AAndyProgram/SCrawler/issues/75).**
 
 ## PornHub
+- `Download UHD` - download UHD (4K) content.
 - `Download GIF` - default for new users.
 - `Download GIFs as mp4` - download gifs in 'mp4' format instead of native 'webm'.
 - `Photo ModelHub only` - download photo only from ModelHub. Prornstar photos hosted on PornHub itself will not be downloaded. **Attention! Downloading photos hosted on PornHub is a very heavy job.**
