@@ -16,6 +16,7 @@ This is a standalone application. It works separately from SCrawler.
 
 # Hot keys
 
+- `F5` - start download
 - `Insert` - add to download
 - `Ctrl+Insert` - add to download (using cookies)
 
@@ -85,12 +86,16 @@ Here you can configure the default settings. I won't describe all the settings, 
 # Dependencies
 
 If you want to install the YouTube downloader in a separate directory, you can create a new folder and copy the following files there:
+- Microsoft.Threading.Tasks.dll
+- Microsoft.Threading.Tasks.Extensions.dll
+- Microsoft.Threading.Tasks.Extensions.Desktop.dll
 - Microsoft.Toolkit.Uwp.Notifications.dll
 - PersonalUtilities.dll
 - PersonalUtilities.Notifications.dll
 - SCrawler.PluginProvider.dll
 - SCrawler.YouTube.dll
 - System.ValueTuple.dll
+- YouTubeDownloader.exe
 - ffmpeg.exe
 - ffplay.exe
 - ffprobe.exe

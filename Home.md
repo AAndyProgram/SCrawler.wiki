@@ -223,6 +223,7 @@ Read [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader)
 - `Pause automation` - [Pause the automation process](#pause-automation).
 - [`Channels`](https://github.com/AAndyProgram/SCrawler/wiki/Channels)
 - [`Feed`](#feed)
+- [`Downloader`](#download-separate-video)
 - `Show/Hide` - show/hide SCrawler
 - `Close` - close the program
 - `Close (no script)` - close the program ignore the script (if you configured the script in the settings)
@@ -308,6 +309,7 @@ You can pick up one or more labels in this form.
 - `Open contains folder` - open selected user/collection folder.
 - `Open site` - open user profile.
 - `Information` - some user information.
+
 ![Context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainContext.png)
 
 ### Deleting a user

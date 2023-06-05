@@ -73,7 +73,8 @@
 
 ## Downloading
 - `Update user description every time` - this means that the user description (if implemented) will be checked when the user is parsed. If the current user description does not contain a new description, then a new one will be added via a new line.
-- `Update user site name every time` - this means that the user site name (if implemented) will be checked when the user is parsed.
+- `Update user site name every time` - this means that the user site name (if implemented) will be updated when the user is parsed.
+- `Update user icon and banner every time (where supported)` - this means that the user icon and banner (if implemented) will be downloaded when the user is parsed.
 - `Change file names` - name files by name (not by original names)
   - Options:
     - `Replace file name by date` - the file name will be replaced with the date of the file was posted
@@ -179,20 +180,27 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 ![Reddit user settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsRedditView.png)
 
 ## Twitter
-- [`Authorization`](#how-to-find-twitter-tokens) - Bearer token. Must start with `Bearer ` word followed by a space.
-- [`Token`](#how-to-find-twitter-tokens) - in this field you need to put `x-csrf-token`.
 - `Download GIFs` - *(default for new users) this can also be configured for a specific user.*
 - `GIFs special folder` - *(default for new users)* Put the GIFs in a special folder. **This is a folder name, not an absolute path** (examples: `SomeFolderName`, `SomeFolderName\SomeFolderName2`). This folder(s) will be created relative to the user's root folder. *This can also be configured for a specific user.*
 - `GIF prefix` - *(default for new users)* This prefix will be added to the beginning of the filename. *This can also be configured for a specific user.*
 - `Use MD5 comparison` - *(default for new users)* each image will be checked for existence using MD5 (this may be suitable for the users who post the same image many times). *This can also be configured for a specific user.*
+- `Concurrent downloads` - The number of concurrent downloads.
 
 ![Twitter settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteTwitter.png)
 
+<!---
+- [`Authorization`](#how-to-find-twitter-tokens) - Bearer token. Must start with `Bearer ` word followed by a space.
+- [`Token`](#how-to-find-twitter-tokens) - in this field you need to put `x-csrf-token`.
+--->
+
 ### Twitter requirements
 - [`Cookies`](#how-to-set-up-cookies)
+- [`gallery-dl`](#gallery-dl)
+
+<!---
 - [`Authorization`](#how-to-find-twitter-tokens)
 - [`Token`](#how-to-find-twitter-tokens)
-- [`yt-dlp`](#YT-DLP) for download saved posts (bookmarked)
+--->
 
 ### Twitter user settings
 - `Download GIFs` - *same as default twitter settings, but for this user*
@@ -244,7 +252,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - Authorization
   - `Hash` - in this field you need to put the hash of the Instagram session to download tagged posts ([how to find](#how-to-find-instagram-hash)).
   - `x-csrftoken` - [how to find](#how-to-find-instagram-authorization-headers)
-  - `x-ig-app-id`, `ix-ig-www-claim` - [how to find](#how-to-find-instagram-authorization-headers)
+  - `x-ig-app-id`, `ix-ig-www-claim`, `sec-ch-ua`, `sec-ch-ua-full-version-list`, `sec-ch-ua-platform-version`, `UserAgent` - [how to find](#how-to-find-instagram-authorization-headers)
   - `Saved posts user` - your personal Instagram username to download your saved posts
 - Other parameters
   - `Download timeline` - Download timeline *(with this setting, you can simply enable/disable the downloading of some Instagram blocks)*
