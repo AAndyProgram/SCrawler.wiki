@@ -140,12 +140,10 @@ If you see something like `Jobs <number>` in the progress bar, it means that SCr
 
 ## ffmpeg
 
-Version **5.1.2-full_build-www.gyan.dev**
-
 ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, etc. **It is included in the SCrawler release, but you can download ffmpeg from:**
 
-- x64 version - [release](https://github.com/GyanD/codexffmpeg/releases/tag/5.1.2); [zip](https://github.com/GyanD/codexffmpeg/releases/download/5.1.2/ffmpeg-5.1.2-full_build.zip)
-- x86 version - [release](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2022-11-30-12-57); [zip](https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2022-11-30-12-57/ffmpeg-N-109274-gd7a5f068c2-win32-gpl.zip)
+- x64 version - [release](https://github.com/GyanD/codexffmpeg/releases/tag/5.1.2); [zip](https://github.com/GyanD/codexffmpeg/releases/download/5.1.2/ffmpeg-5.1.2-full_build.zip); **version `5.1.2-full_build-www.gyan.dev`**
+- x86 version - [release](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2022-11-30-12-57); [zip](https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2022-11-30-12-57/ffmpeg-N-109274-gd7a5f068c2-win32-gpl.zip); **version `N-109457-geeb280f351-20221226`**
 
 ## Gallery-dl
 
@@ -443,6 +441,7 @@ Unfortunately, I didn't understand how to use the 'Cursor' option to get the JSO
 ![PornHub settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSitePornHub.png)
 
 ### PornHub requirements
+- cURL
 - [ffmpeg](#ffmpeg) is required anyway
 - [`Cookies`](#how-to-set-up-cookies) for downloading private videos and saved posts
 - `Saved posts user` for downloading saved posts
