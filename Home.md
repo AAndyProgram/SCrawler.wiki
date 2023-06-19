@@ -129,9 +129,11 @@ More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channel
 
 **[SITES REQUIREMENTS](https://github.com/AAndyProgram/SCrawler/wiki/Settings#sites-requirements)**
 
-Go to Settings - Settings - Reddit/Instagram/Twitter/... Enter your username in the `Saved posts user` textbox. Click OK. Go to the main window.
+Go to Settings - Settings - Reddit/Instagram/Twitter/... Enter your username in the `Saved posts user` textbox. Click OK. Go to the main window. *If this option is not displayed in the site settings, it doesn't need to be configured.*
 
 This button looks like a bookmark. When you click on this button, a form for downloading saved posts will open. Saved posts are stored in the Reddit/Instagram/Twitter data path in the `!Saved posts` folder.
+
+You may see a message like `Host [Site] is not ready` or `Host [Site] is unavailable`. This means that your credentials have expired, or some of your credentials are missing, or a saved posts for a particular site cannot be downloaded at this time.
 
 ![Saved posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SavedPosts.png)
 
@@ -257,7 +259,7 @@ If you want to add a folder as a user, you need to use the following pattern: `D
 - `Favorite` - mark user as `Favorite`.
 - `Download images/videos` - for the created user, only the selected media types will be downloaded.
 - `Ready for download` - download this user in the operation `Download all`.
-- `Get user media only` - this is an option for twitter only. Download all posts posted by this author.
+- `Get user media only` - download all posts posted by this author.
 - `Add by list` - add users' profiles by list (new line as separator (`Shift+Enter` to insert new line)).
   - If you add users by the URL, you must check the `Auto detect site` checkbox;
   - If you are adding users by username, you must select the site in the combo box.
