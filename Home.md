@@ -17,13 +17,11 @@ This window contains all data management tools.
 
 ## Buttons
 
-### Info
+### Info menu
+
+#### Info
 
 This form will show downloaded items (sorted by latest download date). Each line of data contains information about how many images and videos have been downloaded for the user. If no media is downloaded, the user will not appear in this form.
-
-*Right-clicking on this button opens the '[Missing posts](#missing-posts)' window.*
-
-*`Ctrl+Shift+Click` on this button opens the '[User metrics](#user-metrics)' window.*
 
 Double-clicking on the data line will open the content folder.
 
@@ -45,9 +43,17 @@ Hot keys:
 
 ![Info window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/DownloadInfo.png)
 
-### Missing posts
+#### Users download queue
 
-This form shows posts that have not been downloaded. This form is opened by right-clicking on the '[Info](#info)' button in the main window
+This is a visualization of users' download queue.
+
+Hot keys:
+`Del` - cancel the download of the selected user
+`Ctrl+F` - find the selected user in the main window
+
+#### Missing posts
+
+This form shows posts that have not been downloaded. This form is opened by clicking on the 'Missing posts' button in the '[Info](#info)' menu in the main window.
 
 Buttons:
 - `Delete` - delete selected posts
@@ -68,9 +74,9 @@ Hot keys:
 
 ![Missing posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MissingPosts.png)
 
-### User metrics
+#### User metrics
 
-You can open this form by pressing `Ctrl+Shift+Click` on the 'Info' button in the main window.
+You can open this form by clicking on the 'User metrics' button in the '[Info](#info)' menu in the main window.
 
 Here you can get summary information for each user you have, such as: total size, number of files and their total size (by file type), last download date, etc.
 
@@ -106,7 +112,15 @@ Context menu:
 
 Load sessions:
 - `Load last session` - load last saved session data
-- `Select loading session` - Load the data of the session you have chosen (the session selection form will open)
+- `Select loading session` - load the data of the session you have chosen (the session selection form will open)
+
+Change view:
+- `Downloads` - show downloaded regular users
+- `Subscriptions` - show downloaded [subscriptions](#subscriptions)
+
+Hot-keys:
+- `F5` - refresh
+- `Ctrl+G` - go to a specific page
 
 *The buttons are only displayed if the `Store session data` option is [enabled](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed)*
 
@@ -124,6 +138,10 @@ You can read about the settings [here](https://github.com/AAndyProgram/SCrawler/
 The channels form will open.
 
 More about channels [here](https://github.com/AAndyProgram/SCrawler/wiki/Channels).
+
+### Subscriptions
+
+You can add profiles in subscription mode (if available). This mode means that files will not be downloaded. Instead, a video preview (screenshot) will be loaded. You can choose what to download, open a post, etc. The download goes through a [standalone downloader](#download-separate-video). You can see downloaded subscriptions in the [feed](#feed).
 
 ### Saved posts
 
@@ -176,10 +194,13 @@ This allows you to pause the automation for a while. The pause will remain in ef
   - The first block specifies **how** users will be displayed in the form.
     - `Large/Small images` - with icons.
     - `List` / `Details` - simple, without icons.
-  - The second block specifies the user **sites** that will be displayed in the form.
+  - The second block specifies what **types of user** will be displayed in the form.
+    - `Show users` - show regular users in user list.
+    - `Show subscriptions` - show [subscriptions](#subscriptions) in user list.
+  - The third block specifies the user **sites** that will be displayed in the form.
     - `All` - default
     - `Specific sites` - select sites to be displayed
-  - The third block specifies **which** users will be displayed in the form.
+  - The fourth block specifies **which** users will be displayed in the form.
     - `All` - default.
     - `Regular` - only show users who are not marked as `Favorite` or `Temporary`.
     - `Temporary` - only show users marked as temporary.
@@ -191,7 +212,7 @@ This allows you to pause the automation for a while. The pause will remain in ef
     - `Excluded labels` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
     - `Ignore excluded labels` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
     - `Show groups instead of labels` - show sites groups instead of labels (when filtering users by labels)
-  - The fourth block specifies the **date range** of the last download, whose users will be displayed in the form.
+  - The fifth block specifies the **date range** of the last download, whose users will be displayed in the form.
     - `Limit dates (not in range)` - filter users whose last download date is not in the selected date range
     - `Limit dates (in range)` - filter users whose last download date is in the selected date range
 
@@ -200,6 +221,27 @@ This allows you to pause the automation for a while. The pause will remain in ef
 ### LOG
 
 The error log will be opened by clicking on this button. The log contains program and download errors. The log is saved automatically when you close the program, but you still can save, copy, or clear it (using the special buttons on the log form) if you want.
+
+## Bug report
+
+You can submit a bug report anonymously, or prepare it for GitHub or email. You can find it in the top right corner of the main window (message icon).
+
+**Fields:**
+- `Describe the bug or write your message` - a clear and concise description of what the bug is.
+- `Profile URL`
+- `Post URL`
+- `To Reproduce` - steps to reproduce the behavior: do something, see error.
+- `Expected behavior` - a clear and concise description of what you expected to happen.
+- `Log data`
+- `Files` - attach files to your message (only works with anonymous message).
+
+**Buttons:**
+- `Anon message` - send an anonymous message. The developer will not be able you contact you back. You can attach files (images, photos) to your message. If you would like a response from the developer, response, please add your contact details (email, Discord, etc.). You can also use this button to say something nice to the developer. :blush:
+- `email` - create a message to send via email.
+- `GitHub` - create a MarkDown message to post to GitHub.
+- `Copy` - create a message and copy to your clipboard.
+
+![Bug report window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/BugReport.png)
 
 ## Hot keys
 - `F1` - program information and checking for a new version
@@ -253,8 +295,9 @@ If you want to add a folder as a user, you need to use the following pattern: `D
 - `User name` - **Paste the user profile URL here.**
 - `Friendly name` - if configured, this name will be displayed in the user list instead of the username (if this field is green, it means that the user site name is shown). `F` button to set the friendly name you configured; `S` button to set site name.
 - `Special path` - specify a path other than the default path for user data. If you set an absolute path *(for example, `D:\Data\`)*, that path will be used as the user's path. If you set a relative path *(for example, `SomeFolder`, `SomeFolder\SomeFolder2`)*, then this path will be created relative to the root folder for this site (configured in the site settings).
-- `Options` - additional user options.
+- `Subscription` - read about subscriptions [here](#subscriptions)
 - `Sites combo box` - site pointers.
+- `Options` - additional user options.
 - `Temporary` - mark user as `Temporary`.
 - `Favorite` - mark user as `Favorite`.
 - `Download images/videos` - for the created user, only the selected media types will be downloaded.
@@ -266,6 +309,7 @@ If you want to add a folder as a user, you need to use the following pattern: `D
 - `Auto detect site` - add users by the URLs.
 - `Description` - some information you want to keep. If the `Add by list` checkbox is checked, you must enter a list of users in this textbox (`Shift+Enter` to insert new line);
 - `Labels` - labels associated with this user (used to filter users in the main window).
+- `Color` - you can select custom user highlighting in the main window and feed.
 - `Script` - If the checkbox is checked, script to be executed after the user download is complete. If the text is empty, the script from the global settings will be executed. [How to use the script](https://github.com/AAndyProgram/SCrawler/wiki/Settings#how-to-use-the-script).
 If neither `Temporary` nor `Favorite` is checked, the user will be displayed in the regular site group.
 
@@ -298,6 +342,7 @@ You can pick up one or more labels in this form.
 - `Download data to the date` - download this user/collection data up to selected date.
 - `Edit user information` - open a form to change user parameters.
 - `Delete user/collection` - delete one or more selected users/collections.
+- `Erase data` - delete all user data and/or download history
 - `Copy data to another folder` - allows you to copy user data to another folder.
 - `Change favorite` - if the user was marked as favorite, he becomes a regular; otherwise, he becomes the favorite.
 - `Change temporary` - if the user was marked as temporary, he becomes a regular; otherwise, he becomes the temporary.
@@ -306,7 +351,7 @@ You can pick up one or more labels in this form.
 - `Change script usage` - change script usage for selected users.
 - `Add to collection` - add user to collection.
 - `Merge collection files` - move files to collection root folder.
-- `Change folder` - change user data folder
+- `Change folder` - [change user data folder](#change-user-location)
 - `Change image` - change user icon.
 - `Open contains folder` - open selected user/collection folder.
 - `Open site` - open user profile.
@@ -314,15 +359,27 @@ You can pick up one or more labels in this form.
 
 ![Context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainContext.png)
 
-### Redownload user
+### Change user location
 
-Unfortunately, there is no way to simply redownload user.
+This window gives you the option to select the user's exact location.
+
+When you change the locations of a collection, the `Collection name` textbox also appears. You must select the location of the collection and set the collection name!
+
+If the `Global path` checkbox is checked, the selected location will be added to the global locations for quick selection in the future.
+
+![Locations changer](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/LocationsChanger.png)
+
+### Redownload user
 
 #### Method 1
 
-Delete the user and add it again.
+**Right-click on the user, then click `Erase data`. Then download this user again.**
 
 #### Method 2
+
+Delete the user and add it again.
+
+#### Method 3
 1. Open the user settings folder.
 1. Find the `....._Data.xml` and `....._Posts.txt` files.
 1. Delete these files.

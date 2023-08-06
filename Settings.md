@@ -7,10 +7,13 @@
 - `Maximum download tasks of users` - the number of simultaneously downloading profiles.
 - `Maximum download tasks of channels` - the number of simultaneously downloading channels.
 - `Check new version at start`
+- `Program title` - change the title of the main window if you need to.
+- `Program description` - add some additional info to the program info if you need.
 - `UserAgent` - default UserAgent to use in requests ([how to find](#how-to-find-useragent)). This is not a required field. Use it if you need to replace the UserAgent for all sites. A restart of SCrawler is required to take effect.
 - `Imgur Client ID` - Imgur client ID to Bypass NSFW protection and download galleries
 - `Userlist image` - customize the image that will be displayed at the background of the main window
 - `Userlist color` -  set the background color and font color of the main window (`F` button to select font color; `C` button to select background color)
+- `Subscriptions color` - set the background color and font color of subscriptions (`F` button to select font color; `C` button to select background color)
 - `Show groups` - show user site groups
 - `Use user grouping` - Group users by groups and/or labels. If disabled, users will not be grouped by site or label.
 
@@ -65,9 +68,14 @@
 - `Remove downloaded automatically` - remove downloaded item from the list when item downloading is complete.
 - `DoubleClick opens` - what do you want to open when you double click on an item.
 - `Create video thumbnail` - create video thumbnail for downloaded video.
+- `Keep video thumbnail with files` - save video thumbnail along with the file or in the cache (only works with `Create video thumbnail`).
+- `Leave the thumbnails cache` - if disabled, video thumbnails will be deleted after SCrawler closes. Only works with `Create video thumbnail` and `Keep video thumbnail with files`.
 - `Update the YouTube output path when you change the output path` - update YouTube output path every time you change file destination.
-- `Load downloaded YouTube videos to the form` - If checked, downloaded YouTube videos will be loaded to the form. Otherwise, all downloaded data will be loaded to the form except YouTube data.
-- `Clear YouTube videos when clearing the list` - If checked, YouTube videos will also be removed from the list. This action will also affect the standalone [`YouTubeDownloader`](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader) app.
+- `Load downloaded YouTube videos to the form` - if checked, downloaded YouTube videos will be loaded to the form. Otherwise, all downloaded data will be loaded to the form except YouTube data.
+- `Clear YouTube videos when clearing the list` - if checked, YouTube videos will also be removed from the list. This action will also affect the standalone [`YouTubeDownloader`](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader) app.
+- `Output path: ask for a name` - ask for a name when adding a new output path to the list.
+- `Output path: auto add` - add new paths to the list automatically.
+- `Reset download locations` - all saved download locations will be deleted.
 
 ![Downloader settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalDownloader.png)
 
@@ -107,12 +115,16 @@
 - `Add the session number to the post title` - The session number will be displayed to the left of the post title. A session is every time when you (or [AutoDownloader](#automation)) download data.
 - `Add the date to the post title` - The download date and time will be displayed to the right of the post title.
 - `Store session data` - If checked, session data will be stored in an xml file.
+- `Open last mode (users or subscriptions)` - if disabled, the user mode will be used when initializing the feed.
+- `Show friendly names instead of usernames`
 
 ![Feed settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalFeed.png)
 
 # Site settings
 
 If you see something like `Jobs <number>` in the progress bar, it means that SCrawler is still collecting information. In some cases, SCrawler takes some time to collect information for downloading files.
+
+Red highlight means that the field is required or you have entered an incorrect value. White highlight means the field is optional.
 
 ## Sites requirements
 
@@ -148,29 +160,57 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 
 ## Gallery-dl
 
-Version **1.25.2** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.25.2); [exe](https://github.com/GyanD/codexffmpeg/releases/download/5.1.2/ffmpeg-5.1.2-full_build.zip))
+Version **1.25.8** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.25.8); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.25.8/gallery-dl.exe))
 
 ## YT-DLP
 
-Version **2023.03.04** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2023.03.04))
+Version **2023.07.06** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2023.07.06))
 
-- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2023.03.04/yt-dlp.exe)
-- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2023.03.04/yt-dlp_x86.exe)
+- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2023.07.06/yt-dlp.exe)
+- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2023.07.06/yt-dlp_x86.exe)
+
+## User query options
+
+**Available for search queries only. Not used when creating users.**
+
+You can modify an existing query if you need to. This can be suitable when the site changes query parameters such as order, filters, etc. You can also change query completely, but I don't recommend doing that.
+
+![User query options](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/UserDefaultQueryOptions.png)
 
 ## Reddit
 
 The Reddit parser can parse data without cookies, but you can add it if you like.
 
-- `Use M3U8` - If you are using an x86 program, you will not be able to use the M3U8 download. In other cases, this setting controls how to download videos hosted on Reddit. There are two ways to download: the mp4 file as is, but without an audio track, and through an m3u8 playlist that contains an audio track.
-- `Saved posts user` - your personal Reddit username to download your saved posts (this feature requires cookies)
+**You don't need to set up [credentials](#how-to-get-credentials) like `Login`, `Password`, `Client ID`, `Client Secret` and `Bearer token`. The OAuth authorization ability has been added for future purposes. You can configure them if you want, but Reddit allows you to download without them. On the other hand, if you use cookies to download timelines, you need to set up credentials.**
+
+- Authorization
+  - `Login` - your authorization username ([how to get](#how-to-get-credentials))
+  - `Password` - your authorization password ([how to get](#how-to-get-credentials))
+  - `Client ID` - your registered app client ID ([how to get](#how-to-get-credentials))
+  - `Client Secret` - your registered app client secret ([how to get](#how-to-get-credentials))
+  - `Bearer token` - bearer token (`authorization` header) (can be null) ([how to find](#how-to-find-headers)). If you are using cookies to download the timeline, it is highly recommended that you add a token. You can find different tokens in the responses. **Make sure that bearer token belongs to Reddit and not RedGifs.** There is not need to add a token if you are not using cookies to download the timeline.
+  - `Token refresh interval` - interval (in minutes) to refresh the token
+  - `Use the token to download the timeline`
+  - `Use the token to download saved posts`
+  - `Use cookies to download the timeline`
+  - `Saved posts user` - your personal Reddit username to download your saved posts (this feature requires cookies)
+- Other parameters
+  - `Use M3U8` - If you are using an x86 program, you will not be able to use the M3U8 download. In other cases, this setting controls how to download videos hosted on Reddit. There are two ways to download: the mp4 file as is, but without an audio track, and through an m3u8 playlist that contains an audio track.
 
 ![Reddit settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteReddit.png)
 
 ### Reddit requirements
 - [Cookies](#how-to-set-up-cookies) for downloading saved posts
-- [ffmpeg](#ffmpeg) for downloading videos hosted on reddit
-- [Imgur client ID](#how-to-find-imgur-client-id) to download Imgur content posted on reddit
-- [RedGifs credentials](#redgifs-requirements) to download RedGifs content posted on reddit
+- [Token](#how-to-find-headers) for downloading the timeline if you use cookies.
+- [ffmpeg](#ffmpeg) for downloading videos hosted on Reddit
+- [Imgur client ID](#how-to-find-imgur-client-id) to download Imgur content posted on Reddit
+- [RedGifs credentials](#redgifs-requirements) to download RedGifs content posted on Reddit
+
+### How to get Reddit credentials
+1. Read this: https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example
+1. Create an app (script) here (use [this](https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example#first-steps) guide): https://www.reddit.com/prefs/apps
+1. When your app is created, you need to go to the following URL (replace the `<FIELD_NAME>` fields with the values from the app you registered) and click `Allow`: `https://www.reddit.com/api/v1/authorize?client_id=<CLIENT_ID>&response_type=code&state=SSS&redirect_uri=<REDIRECT_URL>&duration=permanent&scope=adsread,adsconversions,history`
+1. Add your credentials to SCrawler and click on the curved arrows in the `Token` field.
 
 ### Reddit user settings
 - `View` - works the same as Reddit view modes (`new`, `hot`, `top`)
@@ -179,27 +219,24 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 ![Reddit user settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsRedditView.png)
 
 ## Twitter
+- `Use the appropriate model` - Use the appropriate model for new users. If disabled, all download models will be used for the first download. Next, the appropriate download model will be automatically selected. Otherwise the appropriate download model will be selected right from the start.
+- `New endpoint: search` - use new endpoint argument (`-o search-endpoint=graphql`) for the search model.
+- `New endpoint: profiles` - use new endpoint argument (`-o search-endpoint=graphql`) for the profile models.
+- `Abort on limit` - abort twitter downloading when limit is reached.
+- `Download already parsed` - download already parsed content on abort.
+- `Media Model: allow non-user tweets` - allow downloading non-user tweets in the media-model.
 - `Download GIFs` - *(default for new users) this can also be configured for a specific user.*
 - `GIFs special folder` - *(default for new users)* Put the GIFs in a special folder. **This is a folder name, not an absolute path** (examples: `SomeFolderName`, `SomeFolderName\SomeFolderName2`). This folder(s) will be created relative to the user's root folder. *This can also be configured for a specific user.*
 - `GIF prefix` - *(default for new users)* This prefix will be added to the beginning of the filename. *This can also be configured for a specific user.*
 - `Use MD5 comparison` - *(default for new users)* each image will be checked for existence using MD5 (this may be suitable for the users who post the same image many times). *This can also be configured for a specific user.*
-- `Concurrent downloads` - The number of concurrent downloads.
+- `Concurrent downloads` - the number of concurrent downloads.
 
 ![Twitter settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteTwitter.png)
-
-<!---
-- [`Authorization`](#how-to-find-twitter-tokens) - Bearer token. Must start with `Bearer ` word followed by a space.
-- [`Token`](#how-to-find-twitter-tokens) - in this field you need to put `x-csrf-token`.
---->
 
 ### Twitter requirements
 - [`Cookies`](#how-to-set-up-cookies)
 - [`gallery-dl`](#gallery-dl)
 
-<!---
-- [`Authorization`](#how-to-find-twitter-tokens)
-- [`Token`](#how-to-find-twitter-tokens)
---->
 
 ### Twitter user settings
 - `Download GIFs` - *same as default twitter settings, but for this user*
@@ -207,15 +244,19 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - `GIF prefix` - *same as default twitter settings, but for this user*
 - `Use MD5 comparison` - *same as default twitter settings, but for this user*
 - `Remove existing duplicates` - Existing files will be checked for duplicates and duplicates removed. **Works only on the first activation 'Use MD5 comparison'.**
+- `Media Model: allow non-user tweets` - *same as default twitter settings, but for this user*
 - `Download model 'Media'` - Download the data using the `https://twitter.com/UserName/media` command.
 - `Download model 'Profile'` - Download the data using the `https://twitter.com/UserName` command.
 - `Download model 'Search'` - Download the data using the `https://twitter.com/search?q=from:UserName+include:nativeretweets` command.
+- `Force apply` - force overrides the default parameters (download model) for the first download (applies to first download only).
 
 **You don't need to change the `Download model` parameters. During the first download SCrawler will determine the optimal parameters. These are the command parameters for gallery-dl. Change them only if you know what you are doing.**
 
 ![Twitter user settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsTwitterUser.png)
 
 ## OnlyFans
+- `Download highlights` - download profile highlights if they exists
+- `Download chat` - download unlocked chat media
 - `user-id`, `x-bc`, `app-token`, `sec-sc-ua`, `UserAgent` - required headers ([how to find](#how-to-find-headers) (the request you need must start with `posts?limit=.....`))
 - `Use old authorization rules` - use old dynamic rules (from 'DATAHOARDERS') or new ones (from 'DIGITALCRIMINALS'). **Change this value only if you know what you are doing.**
 - `Dynamic rules update` - 'Dynamic rules' update interval (minutes). Default: `1440`.
@@ -269,6 +310,8 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - `Get stories` - default value for new users
 - `Get tagged photos` - default value for new users
 - `Tagged notify limit` - Limit of new tagged posts when you receive a notification (read more [here](#instagram-tagged-posts-limit))
+
+**If an error occurred and the log told you that you need to update your credentials, you also need to enable the disabled functions (`Download timeline`, `Download stories`) back.**
 
 	![Instagram settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteInstagram.png)
 
@@ -416,21 +459,34 @@ See additional settings [here](https://github.com/AAndyProgram/SCrawler/wiki/You
 
 ### Pinterest requirements
 - [`Cookies`](#how-to-set-up-cookies) for private data
-- [**gallery-dl**](#Gallery-dl)
+- [*gallery-dl*](#Gallery-dl)
 
 ## TikTok
+- `Remove tags from title` - if the title contains tags, they will be removed (only works with `Use native title`)
+- `Use native title` - use a user-created video title for the filename instead of the video ID
+- `Use native title in standalone downloader` - use a user-created video title for the filename instead of the video ID
+- `Add video ID to video title` - the video ID will be added to the file name
 
 ![TikTok settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteTikTok.png)
 
 ### TikTok requirements
-- [`Cookies`](#how-to-set-up-cookies)
-  
-### TikTok limits
+- **[yt-dlp](#YT-DLP)**
+- **[`yt-dlp-TTUser`](https://github.com/bashonly/yt-dlp-TTUser) plugin for yt-dlp**
 
-Unfortunately, I didn't understand how to use the 'Cursor' option to get the JSON response. In this case, I can only parse an HTML page that only provides the latest 30 videos. **If you know how to use the cursor option to get a JSON response, you can post with your suggestion [here](https://github.com/AAndyProgram/SCrawler/issues/75).**
+### How to install yt-dlp-TTUser plugin
+1. Go to https://github.com/bashonly/yt-dlp-TTUser
+1. Click on the `Code` button, then `download ZIP`
+1. Unzip it to the following folder: `C:\Users\User\AppData\Roaming\yt-dlp-plugins\`
+1. As a result, the plugin must be located in the following path: `C:\Users\User\AppData\Roaming\yt-dlp-plugins\yt-dlp-TTUser-master\yt_dlp_plugins\extractor\tt_user.py`.
+
+Read more in the official yt-dlp [plugin installation guide](https://github.com/yt-dlp/yt-dlp#installing-plugins).
 
 ## PornHub
 - `Download UHD` - download UHD (4K) content.
+- `Download uploaded` - download uploaded videos.
+- `Download tagged` - download tagged videos.
+- `Download private` - download private videos.
+- `Download favorite` - download favorite videos.
 - `Download GIF` - default for new users.
 - `Download GIFs as mp4` - download gifs in 'mp4' format instead of native 'webm'.
 - `Photo ModelHub only` - download photo only from ModelHub. Prornstar photos hosted on PornHub itself will not be downloaded. **Attention! Downloading photos hosted on PornHub is a very heavy job.**
@@ -473,6 +529,7 @@ About photos. Photo download problems have the lowest priority. You can still cr
 ## ThisVid
 - `Public videos` - download public videos.
 - `Private videos` - download private videos.
+- `Favourite videos` - download favourite videos.
 - `Different folders` - Use different folders to store video files. If `true`, then public videos will be stored in the `Public` folder, private - in the `Private` folder. If `false`, all videos will be stored in the `Video` folder.
 
 ![ThisVid settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteThisVid.png)
@@ -499,6 +556,9 @@ It is very easy to create a new group. Just click the `Add a new download group`
 - `Favorite` - users marked as favorite (indeterminate state to not use this option) will be downloaded
 - `Ready for download` - users marked as `Ready for download` will be downloaded
 - `Ignore ready for download` - this option tells the program to ignore the `Ready for download` user option and download the user anyway
+- `Subscriptions` - include subscriptions in the download queue (read about subscriptions [here](https://github.com/AAndyProgram/SCrawler/wiki#subscriptions)).
+- `Subscriptions only` - include **only** subscriptions in the download queue (only works with `Subscriptions`).
+- `Users` - the number of users that to be downloaded. The number is 0 = all users. Number greater than 0 = number of users from the beginning to the end of the list. Number less than 0 = number of users from end to the beginning of the list.
 - `Labels` - You can select labels.
   - `Pencil` button for selected labels. Only users who have one or more of these labels will be downloaded.
   - `Red X` button for excluded labels. Users who have one or more of these labels will be excluded from the download.
@@ -530,7 +590,12 @@ You can set up automatic downloads. You can find these settings in `Settings-Aut
 - `Add`, `Edit`, `Delete` - operations with the selected plan;
 - `Update` - refresh list;
 - `Start` - run the created (stopped) plan;
-- `Skip` - skip next run.
+- `Start (force)` - force start of the current task;
+- `Skip` - skip next run:
+  - `Skip` - delay for the number of minutes configured in the task;
+  - `Delay for minutes` - delay for a specific number of minutes;
+  - `Delay by date/time`
+  - `Delay reset` - reset the delay you set earlier.
 
 ![Scheduler](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsScheduler.png)
 

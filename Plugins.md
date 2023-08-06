@@ -154,6 +154,7 @@ interface ISiteSettings
     Icon Icon {get;};
     Image Image {get;};
     string Site {get;};
+    bool SubscriptionsAllowed {get;};
     ILogProvider Logger {get; set;};
     string GetUserUrl(IPluginContentProvider User);
     ExchangeOptions IsMyUser(string UserURL);
@@ -182,6 +183,8 @@ interface ISiteSettings
 ```
 
 `Site`, `Icon` and `Image` are properties that provide the site name and site icon (in `Icon` and `Image` formats).
+
+`SubscriptionsAllowed` indicates that the plugin allows users to be created in subscription mode.
 
 `IsMyUser` and `IsMyImageVideo` are URLs validators. These functions should return a value (`ExchangeOptions` with `Exists` set to `true`) indicating whether the user or media belongs to your plugin.
 
@@ -275,6 +278,7 @@ interface IPluginContentProvider : IDisposable
     ISiteSettings Settings {get; set;};
     string Name {get; set;};
     string ID {get; set;};
+    string Options {get; set;};
     bool ParseUserMediaOnly {get; set;};
     string UserDescription {get; set;};
     List<IUserMedia> ExistingContentList {get; set;};
@@ -283,6 +287,7 @@ interface IPluginContentProvider : IDisposable
     bool UserExists {get; set;};
     bool UserSuspended {get; set;};
     bool IsSavedPosts {get; set;};
+    string IsSubscription {get; set;};
     bool SeparateVideoFolder {get; set;};
     string DataPath {get; set;};
     Nullable<int> PostsNumberLimit {get; set;};
@@ -308,7 +313,9 @@ See the [Thrower](#IThrower) , [LogProvider](#ILogProvider) and [Settings](#ISit
 `Name` is the username returned from the settings class when a new user is created.
 `ID` is the user ID on the site.
 `UserDescription` is the user description.
-`UserExists` and `UserSuspended` are properties indicating that the user is exists/suspended on the site
+`UserExists` and `UserSuspended` are properties indicating that the user is exists/suspended on the site.
+`Options` are the options that can be sent from the [`ISiteSettings`](#isitesettings).
+`IsSubscription` indicates that the you must set the URL of the [`IUserMedia`](#iusermedia) structure to the URL of the video preview image (screenshot), not to the URL of the video file.
 
 `ExchangeOptionsGet` and `ExchangeOptionsSet` are the functions for exchanging additional user options when the user is being edited by the user.
 
@@ -324,6 +331,10 @@ See the [Thrower](#IThrower) , [LogProvider](#ILogProvider) and [Settings](#ISit
 
 `GetMedia`: collect posts from the site and add then to the `TempMediaList` list.
 `Download`: download posts provided by the `TempMediaList` list.
+
+## IUserMedia
+
+This is a interface to create a class or structure to exchange data (to be downloaded) between your plugin and SCrawler. There is already a `PluginUserMedia` structure that implements this interface, but you can create your own.
 
 ## IPropertyProvider
 
@@ -341,21 +352,21 @@ If your `IFormatProvider` class implements this interface, the `PropertyName` pr
 This is an exception thrower. If the user has requested to cancel the operation or delete the user instance, an exception will be thrown. Use the `IThrower.ThrowAny` method in your code to stop execution when requested!
 
 Exceptions:
-  - ```OperationCanceledException``` - when user requested to cancel the operation
-  - ```ObjectDisposedException``` - when user deletes the user instance
+  - `OperationCanceledException` - when user requested to cancel the operation
+  - `ObjectDisposedException` - when user deletes the user instance
 
 ## ILogProvider
 
 This is an interface for sending exceptions and messages to the program log.
 
 Functions:
-  - ```Add(ByVal Message As String)``` - add ```Message``` to the program log
-  - ```Add```
-      - ```ex``` - your exception
-      - ```Message``` - additional message
-      - ```ShowMainMsg``` - show main message
-      - ```ShowErrorMsg``` - show error message
-      - ```SendInLog``` - message and error message will be sent to the program log
+  - `Add(ByVal Message As String)` - add `Message` to the program log
+  - `Add`
+      - `ex` - your exception
+      - `Message` - additional message
+      - `ShowMainMsg` - show main message
+      - `ShowErrorMsg` - show error message
+      - `SendInLog` - message and error message will be sent to the program log
 
 # Objects
 
@@ -364,9 +375,9 @@ Functions:
 This is the base object for interacting with SCrawler and bi-directional communication.
 
 There are three initialization constructors:
-- By initial ```value```. **If the value is ```null```, this constructor will throw an error!** Otherwise, the type will be extracted from the value.
-- By ```value``` and ```type```.
-- By ```value```, ```type``` and ```function```. If you want, you can delegate a function to be called when the value changes. You can see an example in the Instagram ```SiteSettings``` class
+- By initial `value`. **If the value is `null`, this constructor will throw an error!** Otherwise, the type will be extracted from the value.
+- By `value` and `type`.
+- By `value`, `type` and `function`. If you want, you can delegate a function to be called when the value changes. You can see an example in the Instagram `SiteSettings` class
 
 If your initial value is null, you **MUST** set the type. 
 
@@ -374,82 +385,94 @@ If your initial value is null, you **MUST** set the type.
 
 ## IPropertyValue
 
-**Don't use this interface. This interface is only compatible with SCrawler. Always use the ```PropertyValue``` class!**
+**Don't use this interface. This interface is only compatible with SCrawler. Always use the `PropertyValue` class!**
 
 ## PropertyData
 
-This is a structure for exchanging properties between classes without saving. It is currently used for [```PropertiesDataChecker```](#propertiesdatachecker) attribute.
+This is a structure for exchanging properties between classes without saving. It is currently used for [`PropertiesDataChecker`](#propertiesdatachecker) attribute.
 
-- ```Name``` - property name
-- ```Value``` - property value
+- `Name` - property name
+- `Value` - property value
 
 ## ExchangeOptions
 
 For your convenience, this structure provides two default initializers. Use them so you don't forget the fields.
 
-Currently used in [```IsMyUser```](#ismyuser) and [```IsMyImageVideo```](#ismyimagevideo)
+Currently used in [`IsMyUser`](#ismyuser) and [`IsMyImageVideo`](#ismyimagevideo)
 
-- ```UserName``` - user name or any other data (if specified in the method description)
-- ```SiteName``` - site name
-- ```HostKey``` - set automatically via ```SettingsHost```
+- `UserName` - user name or any other data (if specified in the method description)
+- `SiteName` - site name
+- `HostKey` - set automatically via `SettingsHost`
+- `Options` - are the options you want to send to the created user.
 - `Exists`
+
+## ExitException
+
+Represents errors that occur during downloading to be thrown to the root downloading function.
+
+- `SimpleLogLine` - add only the message to the log, without adding a `StackTrace`. Default: `True`.
+- `Silent` - don't add a message to the log. Default: `False`.
 
 # Attributes
 
 ## PropertyOption
 
-This attribute allows you to add your property to the Scrawler site settings form. Only works with ```PropertyValue``` [object](#propertyvalue).
+This attribute allows you to add your property to the Scrawler site settings form. Only works with `PropertyValue` [object](#propertyvalue).
 
 Options:
-- ```PropertyName``` - automatically set when attribute is initialized. Corresponds to the property name.
-- ```Type``` - property value type. Can be obtained automatically from ```PropertyValue```.
-- ```ControlText``` - this text will be displayed on the control in the settings form.
-- ```ControlToolTip``` - Control ToolTip.
-- ```ThreeStates``` - CheckBox option. If ```true```, then the CheckBox will be displayed in three states: ```Checked```, ```Unchecked```, ```Indeterminate```. Default: ```false```.
-- ```AllowNull``` - If ```false```, then the settings form will display an error message when trying to save the property value if the property value is ```null```. Default: ```true```.
-- ```LeftOffset``` - Just a design option. This is just a control offset from the left border of the form (just for beauty).
-- ```IsAuth``` - Default: ```false```. If at least one property has a ```PropertyOption``` with this parameter, then the controls in the settings form will be divided into two blocks: ```Authorization``` and ```Other```. Just a design option.
-- ```IsInformationLabel``` - Just a design option. Specifies that this property is just information.
-- ```LabelTextAlign``` - The alignment of the control (label) text, if ```IsInformationLabel```.
+- `PropertyName` - automatically set when attribute is initialized. Corresponds to the property name.
+- `Type` - property value type. Can be obtained automatically from `PropertyValue`.
+- `ControlText` - this text will be displayed on the control in the settings form.
+- `ControlToolTip` - Control ToolTip.
+- `ThreeStates` - CheckBox option. If `true`, then the CheckBox will be displayed in three states: `Checked`, `Unchecked`, `Indeterminate`. Default: `false`.
+- `AllowNull` - If `false`, then the settings form will display an error message when trying to save the property value if the property value is `null`. Default: `true`.
+- `LeftOffset` - Just a design option. This is just a control offset from the left border of the form (just for beauty).
+- `IsAuth` - Default: `false`. If at least one property has a `PropertyOption` with this parameter, then the controls in the settings form will be divided into two blocks: `Authorization` and `Other`. Just a design option.
+- `IsInformationLabel` - Just a design option. Specifies that this property is just information.
+- `LabelTextAlign` - The alignment of the control (label) text, if `IsInformationLabel`.
+
+## DependentFields
+
+This attribute specifies which properties should be updated in the settings form when the property to which this attribute belongs is updated. Only works with `PropertyValue` [object](#propertyvalue) and `PropertyUpdater` [attribute](#propertyupdater).
 
 ## PXML
 
 This attribute specifies that your property should be added to the SCrawler settings XML file. When launched, SCrawler will replace the value of your property with the value from the XML settings file.
 
-Again. Only works with ```PropertyValue``` [object](#propertyvalue).
+Again. Only works with `PropertyValue` [object](#propertyvalue).
 
 ## PropertyUpdater
 
-This attribute provides a mechanism for updating a specific property. Attributed can only be applied to a method. Allows multiple definitions. Function **MUST** return a ```Boolean``` (```bool``` in C#) with ```true``` indicating that the value has been updated and ```false``` otherwise.
+This attribute provides a mechanism for updating a specific property. Attributed can only be applied to a method. Allows multiple definitions. Function **MUST** return a `Boolean` (`bool` in C#) with `true` indicating that the value has been updated and `false` otherwise.
 
-- ```UpdatingPropertyName``` - the name of the property to be updated
-- ```Dependent``` - array of the property names on which update depends
+- `UpdatingPropertyName` - the name of the property to be updated
+- `Arguments` - an array of arguments to be sent to your function. The argument is a name of a property in your class. The length of the array must match the number of function arguments.
 
 ## Manifest
 
-This attribute provides the plugin key to associate users with the plugin. I recommend using the pattern: ```DeveloperName_Site```.
+This attribute provides the plugin key to associate users with the plugin. I recommend using the pattern: `DeveloperName_Site`.
 
 ## SpecialForm
 
-I have developed a fully integrated plugin environment. This means that any of your class property can be displayed in the SCrawler internal forms (for example, ```SettingsForm```, ```UserCreatorForm```). But if your plugin requires authorization or you want to manipulate your settings in a separate form, you can use the **```SpecialForm```** class attribute. This attribute allows multiple definitions for the same class and two working modes.
+I have developed a fully integrated plugin environment. This means that any of your class property can be displayed in the SCrawler internal forms (for example, `SettingsForm`, `UserCreatorForm`). But if your plugin requires authorization or you want to manipulate your settings in a separate form, you can use the **`SpecialForm`** class attribute. This attribute allows multiple definitions for the same class and two working modes.
 
-**```SpecialForm(True)```**, for class settings. This means that an additional button will be added to the site settings form to opening your settings form. In this case, it is necessary to develop an additional form that must be opened (using the ```ShowDialog``` method) by the ```OpenSettingsForm``` [class function](#opensettingsform).
+**`SpecialForm(True)`**, for class settings. This means that an additional button will be added to the site settings form to opening your settings form. In this case, it is necessary to develop an additional form that must be opened (using the `ShowDialog` method) by the `OpenSettingsForm` [class function](#opensettingsform).
 
-**```SpecialForm(False)```**, for user settings. This means that the ```Options``` button will be enabled on the user creator form. In this case, you must develop an additional exchange class and form. This works with the ```UserOptions``` class function. This [function](#useroptions) has two arguments: ```Options``` (reference) and ```OpenForm```.
+**`SpecialForm(False)`**, for user settings. This means that the `Options` button will be enabled on the user creator form. In this case, you must develop an additional exchange class and form. This works with the `UserOptions` class function. This [function](#useroptions) has two arguments: `Options` (reference) and `OpenForm`.
 
 ## Provider
 
 Options:
-- ```FieldsChecker``` - Read below for this option.
-- ```Interaction``` - If ```True```, the value in the text field will be changed via the provider when the text changes. The default value is ```False```.
+- `FieldsChecker` - Read below for this option.
+- `Interaction` - If `True`, the value in the text field will be changed via the provider when the text changes. The default value is `False`.
 
-This attribute indicates that the property is a provider. The provider must be an ```IFormatProvider```.
+This attribute indicates that the property is a provider. The provider must be an `IFormatProvider`.
 
-There are two working ways: check fields (```FieldsChecker```) and not.
+There are two working ways: check fields (`FieldsChecker`) and not.
 
-```FieldsChecker``` = ```true```. Convert text from TextBox in settings form to value
+`FieldsChecker` = `true`. Convert text from TextBox in settings form to value
 
-```FieldsChecker``` = ```false```. Converting a value by a specific converter. Also used to convert a value from XML to an object.
+`FieldsChecker` = `false`. Converting a value by a specific converter. Also used to convert a value from XML to an object.
 
 ## ControlNumber
 
@@ -457,19 +480,19 @@ Just a design attribute. Allows you to place controls on the settings form in a 
 
 ## PropertiesDataChecker
 
-An attribute for the validation method. ```Names``` is an array of property names to check values. The method **must** be a function with an ```IEnumerable``` argument of [```PropertyData```](#propertydata) and ```boolean``` return.
+An attribute for the validation method. `Names` is an array of property names to check values. The method **must** be a function with an `IEnumerable` argument of [`PropertyData`](#propertydata) and `boolean` return.
 
-Returning ```true``` means the values are OK.
+Returning `true` means the values are OK.
 
 If you need to check the values of some properties before saving the settings, use this attribute.
 
 ## SeparatedTasks
 
-If your plugin needs to run on a separate thread add the ```SeparatedTasks``` class attribute. If you want to limit download tasks per your plugin, you can set number of tasks for this attribute.  For example: ```SeparatedTasks(1)``` means that only one user will be downloaded per task; ```SeparatedTasks(2)``` means that two users will be downloaded at the same time for each task. The number argument is optional. This means that if you don't specify a tasks number, the global tasks number will be used instead. In additional, the ```TaskCounter``` property [attribute](#taskcounter) has the highest priority. This means that if you make a property (to allow users to change the number of tasks) with a ```TaskCounter``` [attribute](#taskcounter), the number of ```SeparatedTasks``` will be ignored. But the ```SeparatedTasks``` attribute **MUST** be added to the class anyway if you want to run your plugin on the separate thread.
+If your plugin needs to run on a separate thread add the `SeparatedTasks` class attribute. If you want to limit download tasks per your plugin, you can set number of tasks for this attribute.  For example: `SeparatedTasks(1)` means that only one user will be downloaded per task; `SeparatedTasks(2)` means that two users will be downloaded at the same time for each task. The number argument is optional. This means that if you don't specify a tasks number, the global tasks number will be used instead. In additional, the `TaskCounter` property [attribute](#taskcounter) has the highest priority. This means that if you make a property (to allow users to change the number of tasks) with a `TaskCounter` [attribute](#taskcounter), the number of `SeparatedTasks` will be ignored. But the `SeparatedTasks` attribute **MUST** be added to the class anyway if you want to run your plugin on the separate thread.
 
 ## TaskCounter
 
-If you want users to be able to control the number of download tasks in a thread, use this attribute. Only works with [```SeparatedTasks```](#separatedtasks)
+If you want users to be able to control the number of download tasks in a thread, use this attribute. Only works with [`SeparatedTasks`](#separatedtasks)
 
 ## TaskGroup
 
@@ -477,18 +500,18 @@ Group this plugin into a specific download group. Look at the code to see how to
 
 ## SavedPosts
 
-If your plugin provides downloading of saved posts, add the ```SavedPosts``` class attribute.
+If your plugin provides downloading of saved posts, add the `SavedPosts` class attribute.
 
 ## UseInternalDownloader
 
-User data instance attribute (for [```IPluginContentProvider```](#iplugincontentprovider)). Means that after parsing, SCrawler should use the internal downloader. 
+User data instance attribute (for [`IPluginContentProvider`](#iplugincontentprovider)). Means that after parsing, SCrawler should use the internal downloader. 
 
 ## Github
 
 Assembly attribute. Not used yet, but in future versions will allow SCrawler to check for updates to your plugin.
 
-- ```Name``` - your GitHub username
-- ```RepoName``` - your repository name
+- `Name` - your GitHub username
+- `RepoName` - your repository name
 
 # PropertyValue value types
 

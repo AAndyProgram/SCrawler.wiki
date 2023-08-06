@@ -35,6 +35,8 @@ You can change the setting of the video you want to download.
 7. You can also choose the destination of the output file.
 8. Click `Download` to confirm your choices, or `Cancel` to cancel the download.
 
+*Right-click the `Browse` button to select a new location and add the new location to the list.*
+
 ![YouTube video](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/AppYouTubeVideo.png)
 
 # Playlist
@@ -45,6 +47,8 @@ When you add a playlist, the following form will open. This form is similar to t
 - All parameters will apply to all videos. The resolution value is the limit. If you set the resolution to `1080` and the video is only available in lower resolutions, the maximum resolution will be selected.
 - Audio codec, video format and additional subtitles/audio will be applied to all videos.
 - The list of available subtitles will be populated from the collected subtitles from all videos in the playlist. They will be downloaded if they are actually available for video.
+
+*Right-click the `Browse` button to select a new location and add the new location to the list.*
 
 ![YouTube playlists](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/AppYouTubePlaylist.png)
 
