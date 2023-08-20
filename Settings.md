@@ -181,7 +181,7 @@ You can modify an existing query if you need to. This can be suitable when the s
 
 The Reddit parser can parse data without cookies, but you can add it if you like.
 
-**You don't need to set up [credentials](#how-to-get-credentials) like `Login`, `Password`, `Client ID`, `Client Secret` and `Bearer token`. The OAuth authorization ability has been added for future purposes. You can configure them if you want, but Reddit allows you to download without them. On the other hand, if you use cookies to download timelines, you need to set up credentials.**
+**You don't need to set up [credentials](#how-to-get-reddit-credentials) like `Login`, `Password`, `Client ID`, `Client Secret` and `Bearer token`. The OAuth authorization ability has been added for future purposes. You can configure them if you want, but Reddit allows you to download without them. On the other hand, if you use cookies to download timelines, you need to set up credentials.**
 
 - Authorization
   - `Login` - your authorization username ([how to get](#how-to-get-credentials))
