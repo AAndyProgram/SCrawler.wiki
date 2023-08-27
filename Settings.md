@@ -7,17 +7,22 @@
 - `Maximum download tasks of users` - the number of simultaneously downloading profiles.
 - `Maximum download tasks of channels` - the number of simultaneously downloading channels.
 - `Check new version at start`
-- `Program title` - change the title of the main window if you need to.
-- `Program description` - add some additional info to the program info if you need.
 - `UserAgent` - default UserAgent to use in requests ([how to find](#how-to-find-useragent)). This is not a required field. Use it if you need to replace the UserAgent for all sites. A restart of SCrawler is required to take effect.
 - `Imgur Client ID` - Imgur client ID to Bypass NSFW protection and download galleries
-- `Userlist image` - customize the image that will be displayed at the background of the main window
-- `Userlist color` -  set the background color and font color of the main window (`F` button to select font color; `C` button to select background color)
-- `Subscriptions color` - set the background color and font color of subscriptions (`F` button to select font color; `C` button to select background color)
 - `Show groups` - show user site groups
 - `Use user grouping` - Group users by groups and/or labels. If disabled, users will not be grouped by site or label.
 
 ![Basis settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalBasis.png)
+
+## Design
+- `Program title` - change the title of the main window if you need to.
+- `Program description` - add some additional info to the program info if you need.
+- `Userlist image` - customize the image that will be displayed at the background of the main window
+- `Userlist color` -  set the background color and font color of the main window (`F` button to select font color; `C` button to select background color)
+- `Subscriptions` - set the background color and font color of subscriptions (`F` button to select font color; `C` button to select background color)
+- `Subscriptions users` - set the background color and font color of users added as subscriptions (not search queries) (`F` button to select font color; `C` button to select background color)
+
+![Design settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalDesign.png)
 
 ## Environment
 - `ffmpeg` - path to ffmpeg.exe file
@@ -133,6 +138,7 @@ Red highlight means that the field is required or you have entered an incorrect 
 - [OnlyFans](#onlyfans-requirements)
 - [Mastodon](#mastodon-requirements)
 - [Instagram](#instagram-requirements)
+- [JustForFans](#justforfans-requirements)
 - [RedGifs](#reddit-requirements)
 - [YouTube](#youtube-requirements)
 - [Pinterest](#pinterest-requirements)
@@ -417,6 +423,23 @@ btt2_4-->result_cancel
 result_continue-->[*]
 result_cancel-->[*]
 ```
+
+## JustForFans
+- `User ID` - read below
+- `UserHash4` - read below
+- `Accept` - read below
+- `UserAgent` - read below
+
+The `Accept` and `UserAgent` headers must be obtained from the page `https://justfor.fans/<USERNAME>`.
+The `User ID` and `UserAgent` values must be obtained from the page `https://justfor.fans/ajax/getPosts.php?Type=One&UserID=1234567&PosterID=123456&StartAt=0&Page=Profile&UserHash4=1234567890abcdef1234567890abcdef&SplitTest=0`.
+
+**How to find [headers and values](#how-to-find-headers)**
+
+![JustForFans settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteJustForFans.png)
+
+### JustForFans requirements
+- [`Cookies`](#how-to-set-up-cookies)
+- [`headers`](#how-to-find-headers)
 
 ## RedGifs
 - `Token refresh interval` - Interval (in minutes) to refresh the token

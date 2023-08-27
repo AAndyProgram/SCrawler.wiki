@@ -162,6 +162,7 @@ You may see a message like `Host [Site] is not ready` or `Host [Site] is unavail
   - `Download all site users` - Download all users marked `Ready for download` from specific sites.
   - `Download all FULL` - Download all users from all sites. **The `Ready for download` option will be ignored.**
   - `Download all site users FULL` - Download all users from specific sites. **The `Ready for download` option will be ignored.**
+- `Download (advanced)` - Filter the users you want to download and download them.
 - `Standalone downloader` - Just a [downloader](#download-separate-video) for single videos.
 - `Add a new download group` - Create a new download group (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#download-groups)).
 - `Silent mode` - Temporarily disabling notifications.
@@ -212,6 +213,7 @@ This allows you to pause the automation for a while. The pause will remain in ef
     - `Excluded labels` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
     - `Ignore excluded labels` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
     - `Show groups instead of labels` - show sites groups instead of labels (when filtering users by labels)
+	- `Advanced filter` - advanced filter of users you want to display
   - The fifth block specifies the **date range** of the last download, whose users will be displayed in the form.
     - `Limit dates (not in range)` - filter users whose last download date is not in the selected date range
     - `Limit dates (in range)` - filter users whose last download date is in the selected date range
