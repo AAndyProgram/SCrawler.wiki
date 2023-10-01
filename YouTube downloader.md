@@ -87,6 +87,7 @@ Here you can configure the default settings. I won't describe all the settings, 
 
 ![YouTube settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/AppYouTubeSettings.png)
 
+<!--
 # Dependencies
 
 If you want to install the YouTube downloader in a separate directory, you can create a new folder and copy the following files there:
@@ -104,3 +105,4 @@ If you want to install the YouTube downloader in a separate directory, you can c
 - ffplay.exe
 - ffprobe.exe
 - yt-dlp.exe
+-->

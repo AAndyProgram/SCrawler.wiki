@@ -366,7 +366,7 @@ Functions:
       - `Message` - additional message
       - `ShowMainMsg` - show main message
       - `ShowErrorMsg` - show error message
-      - `SendInLog` - message and error message will be sent to the program log
+      - `SendtoLog` - message and error message will be sent to the program log
 
 # Objects
 

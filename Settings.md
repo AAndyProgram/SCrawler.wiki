@@ -138,6 +138,7 @@ Red highlight means that the field is required or you have entered an incorrect 
 - [OnlyFans](#onlyfans-requirements)
 - [Mastodon](#mastodon-requirements)
 - [Instagram](#instagram-requirements)
+- [Threads](#threads-requirements)
 - [JustForFans](#justforfans-requirements)
 - [RedGifs](#reddit-requirements)
 - [YouTube](#youtube-requirements)
@@ -425,6 +426,16 @@ btt2_4-->result_cancel
 result_continue-->[*]
 result_cancel-->[*]
 ```
+
+## Threads
+- `x-csrftoken` - [how to find](#how-to-find-headers)
+- `x-ig-app-id`, `x-asbd-id`, `sec-ch-ua`, `sec-ch-ua-full-version-list`, `sec-ch-ua-platform-version`, `UserAgent` - [how to find](#how-to-find-headers)
+
+![Threads settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteThreads.png)
+
+### Threads requirements
+- [`Cookies`](#how-to-set-up-cookies)
+- [`headers`](#how-to-find-headers)
 
 ## JustForFans
 - `User ID` - read below
