@@ -80,6 +80,7 @@
 - `Clear YouTube videos when clearing the list` - if checked, YouTube videos will also be removed from the list. This action will also affect the standalone [`YouTubeDownloader`](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader) app.
 - `Output path: ask for a name` - ask for a name when adding a new output path to the list.
 - `Output path: auto add` - add new paths to the list automatically.
+- `Create URL files` - create local URL files to link to the original page.
 - `Reset download locations` - all saved download locations will be deleted.
 
 ![Downloader settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalDownloader.png)
@@ -119,7 +120,7 @@
 - `Endless feed` - go to the next page when you reach the end
 - `Add the session number to the post title` - The session number will be displayed to the left of the post title. A session is every time when you (or [AutoDownloader](#automation)) download data.
 - `Add the date to the post title` - The download date and time will be displayed to the right of the post title.
-- `Store session data` - If checked, session data will be stored in an xml file.
+- `Store session data` - If checked, session data will be stored in an xml file. The number indicates the number of sessions to be saved.
 - `Open last mode (users or subscriptions)` - if disabled, the user mode will be used when initializing the feed.
 - `Show friendly names instead of usernames`
 
