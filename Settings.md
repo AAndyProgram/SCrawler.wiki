@@ -102,6 +102,7 @@
 - `Add missing information to log` - Text will be added to the log stating that the [missing posts](https://github.com/AAndyProgram/SCrawler/wiki/#missing-posts) exist.
 - `Add missing errors to log` - Each error that prevents SCrawler from downloading a file will be added to the log.
 - `Trying to download missing posts using regular download` - If missing posts exist, the missing posts will attempt to be downloaded via user download.
+- `Use the default account if the selected account does not exist` - Use the default account if you deleted an account that you used for some users.
 
 ![Downloading settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalDownloading.png)
 
@@ -123,6 +124,7 @@
 - `Store session data` - If checked, session data will be stored in an xml file. The number indicates the number of sessions to be saved.
 - `Open last mode (users or subscriptions)` - if disabled, the user mode will be used when initializing the feed.
 - `Show friendly names instead of usernames`
+- `Show special feeds in media items` - if you have one or more special feeds, they will appear in the additional post context menu. Disabled by default. **Enabling this setting may increase memory consumption.**
 
 ![Feed settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalFeed.png)
 
@@ -132,6 +134,10 @@ If you see something like `Jobs <number>` in the progress bar, it means that SCr
 
 Red highlight means that the field is required or you have entered an incorrect value. White highlight means the field is optional.
 
+**You can add an additional account by clicking the `Add new account` button in the main window.**
+
+**ALL SETTINGS NOT MARKED IN RED ARE OPTIONAL**
+
 ## Sites requirements
 
 - [Reddit](#reddit-requirements)
@@ -140,6 +146,7 @@ Red highlight means that the field is required or you have entered an incorrect 
 - [Mastodon](#mastodon-requirements)
 - [Instagram](#instagram-requirements)
 - [Threads](#threads-requirements)
+- [Facebook](#facebook-requirements)
 - [JustForFans](#justforfans-requirements)
 - [RedGifs](#reddit-requirements)
 - [YouTube](#youtube-requirements)
@@ -156,6 +163,7 @@ Red highlight means that the field is required or you have entered an incorrect 
 - `Saved posts path` - if you wish, you can specify a special path for saved posts. Leave it blank to use the default path. *Saved Twitter posts are posts that you have bookmarked.*
 - `Cookies` add [cookies](#how-to-set-up-cookies) from your browser (click the pencil button to open the cookies editor).
 - `Download site data` - You can disable downloading data from the site if you need it. If disabled, this site's data will not be downloaded.
+- `Download saved posts` - You can enable/disable downloading of saved posts for the editing account (if this site supports downloading of saved posts).
 - `Get user media only` - the default for creating new users
 - `Temporary`, `Download images/videos` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the `Defaults` tab. If the checkbox is in an intermediate state, then the same name setting of the `Defaults` tab will be used instead. Otherwise, this setting will be applied.
 
@@ -223,6 +231,8 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 ### Reddit user settings
 - `View` - works the same as Reddit view modes (`new`, `hot`, `top`)
 - `Period` - only works with `Top` view mode and the same as Reddit periods
+- `Reddit account` - select the Reddit account that will be used to download the data
+- `RedGifs account` - select the RedGifs account that will be used to download the data
 
 ![Reddit user settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsRedditView.png)
 
@@ -295,9 +305,8 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - [`Authorization`](#how-to-find-headers) and [`Token`](#how-to-find-headers) for each domain you want to download from (see [additional settings](#Mastodon-additional-setting))
 
 ### Mastodon additional setting
-- `Domains` - select or add a new domain for which you want to add authorization
-- `Auth` - Bearer token. Must start with `Bearer ` word followed by a space.
-- `Token` - in this field you need to put `x-csrf-token`.
+
+To support the downloading of this site you should add the Mastodon domain to this list.
 
 ![Mastodon additional settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteMastodonAdditional.png)
 
@@ -438,6 +447,17 @@ result_cancel-->[*]
 - [`Cookies`](#how-to-set-up-cookies)
 - [`headers`](#how-to-find-headers)
 
+## Facebook
+- `x-ig-app-id`, `x-asbd-id`, `Accept`, `sec-ch-ua`, `sec-ch-ua-full-version-list`, `sec-ch-ua-platform`, `sec-ch-ua-platform-version`, `UserAgent` - [how to find](#how-to-find-headers)
+
+The `Accept` and `UserAgent` headers must be obtained from the page `https://facebook.com/<USERNAME>`.
+
+![Facebook settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteFacebook.png)
+
+### Facebook requirements
+- [`Cookies`](#how-to-set-up-cookies)
+- [`headers`](#how-to-find-headers)
+
 ## JustForFans
 - `User ID` - read below
 - `UserHash4` - read below
@@ -496,7 +516,7 @@ See additional settings [here](https://github.com/AAndyProgram/SCrawler/wiki/You
 
 ### Pinterest requirements
 - [`Cookies`](#how-to-set-up-cookies) for private data
-- [*gallery-dl*](#Gallery-dl)
+- [**gallery-dl**](#Gallery-dl)
 
 ## TikTok
 - `Remove tags from title` - if the title contains tags, they will be removed (only works with `Use native title`)
@@ -664,7 +684,7 @@ This command can be a batch command or any script file (bat, ps1 or whatever you
 # How to set up cookies
 
 ## First method
-1. Using a browser extension to receive site cookies, copy the cookies (or save them to a file).
+1. Using a browser extension to receive site cookies, copy the cookies (or save them to a file) (I use this to get cookies: [Official site](https://www.editthiscookie.com/blog/2014/03/install-editthiscookie/), [Chrome Web Store](https://chrome.google.com/webstore/detail/editthiscookie/fngmhnnpilhplaeedifhccceomclgfbg)).
 1. Open the settings of the site you want to configure (for example, `Main window` - `Settings` - `Instagram`).
 1. Find the `Cookies` field.
 1. Click on the `Pencil` button.

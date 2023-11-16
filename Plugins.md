@@ -149,32 +149,38 @@ Exit-->[*]
 ## ISiteSettings
 
 ``` CSharp
-interface ISiteSettings
+interface ISiteSettings: IDisposable
 {
     Icon Icon {get;};
     Image Image {get;};
     string Site {get;};
+    string AccountName {get; set;};
+    bool Temporary {get; set;};
+    ISiteSettings DefaultInstance {get; set;};
     bool SubscriptionsAllowed {get;};
     ILogProvider Logger {get; set;};
     string GetUserUrl(IPluginContentProvider User);
     ExchangeOptions IsMyUser(string UserURL);
     ExchangeOptions IsMyImageVideo(string URL);
     IPluginContentProvider GetInstance(Download What);
-    void Load(IEnumerable<KeyValuePair<string, string>> XMLValues);
     IEnumerable<KeyValuePair<string, string>> XMLFields();
     void BeginInit();
     void EndInit();
+    string AvailableText {get; set;};
     bool Available();
     bool ReadyToDownload();
     void DownloadStarted(Download What);
     void BeforeStartDownload(object User, Download What);
     void AfterDownload(object User, Download What);
     void DownloadDone(Download What);
+    ISiteSettings Clone(bool Full);
+    void Delete();
     void BeginEdit();
     void EndEdit();
     void BeginUpdate();
     void EndUpdate();
     void Update();
+    void Update(ISiteSettings Source);
     void Reset();
     void OpenSettingsForm();
     void UserOptions(ref object Options, bool OpenForm);
@@ -184,7 +190,19 @@ interface ISiteSettings
 
 `Site`, `Icon` and `Image` are properties that provide the site name and site icon (in `Icon` and `Image` formats).
 
+`AccountName` property set before calling the `BeginInit` function.
+
+`Temporary` property means that this instance is temporary. Use when cloning an existing instance or create a new one (before saving data).
+
+The `DefaultInstance` property will set to default instance for an instances that are not default. In the default instance, this value is `Nothing` (`null` in c#).
+
+`AvailableText` property must store the notification text (if it exists) when the `Available` function is called with the argument `Silent = True`.
+
 `SubscriptionsAllowed` indicates that the plugin allows users to be created in subscription mode.
+
+The `Clone` function must return a clone of the current instance in order to create a new one (based on the current one).
+
+The `Delete` function is called when the user deletes the current profile.
 
 `IsMyUser` and `IsMyImageVideo` are URLs validators. These functions should return a value (`ExchangeOptions` with `Exists` set to `true`) indicating whether the user or media belongs to your plugin.
 
@@ -195,6 +213,8 @@ interface ISiteSettings
 `BeginEdit` and `EndEdit` are functions that are called when the plugin settings are being edited by the SCrawler site editor form.
 
 `BeginUpdate`, `EndUpdate` and `Update` are function that are called by the site editor form (when the plugin settings have changed and need to be saved) and by the settings class.
+
+The `Update(Source)` function is called when the user has created a new instance and added it to SCrawler. The `Source` argument stores the data that must be copied to the current instance.
 
 `Available` function must return a value indicating that the site is available. If false is returned, users will not be downloaded. **Called when jobs the pool is created.**
 
@@ -221,6 +241,7 @@ interface IDownloadableMedia : IUserMedia, IDisposable
     Icon SiteIcon {get;};
     string Site {get;};
     string SiteKey {get;};
+    string AccountName {get; set;};
     string ThumbnailUrl {get; set;};
     string ThumbnailFile {get; set;};
     string Title {get; set;};
@@ -276,6 +297,7 @@ interface IPluginContentProvider : IDisposable
     IThrower Thrower {get; set;};
     ILogProvider LogProvider {get; set;};
     ISiteSettings Settings {get; set;};
+    string AccountName {get; set;};
     string Name {get; set;};
     string ID {get; set;};
     string Options {get; set;};
@@ -366,7 +388,7 @@ Functions:
       - `Message` - additional message
       - `ShowMainMsg` - show main message
       - `ShowErrorMsg` - show error message
-      - `SendtoLog` - message and error message will be sent to the program log
+      - `SendToLog` - message and error message will be sent to the program log
 
 # Objects
 
@@ -380,6 +402,8 @@ There are three initialization constructors:
 - By `value`, `type` and `function`. If you want, you can delegate a function to be called when the value changes. You can see an example in the Instagram `SiteSettings` class
 
 If your initial value is null, you **MUST** set the type. 
+
+Use `BeginInit` and `EndInit` to pause handlers. Use `Clone` to properly clone a property using the `ISiteSettings` `Clone` and `Update` functions.
 
 **[Only these types are available](#propertyvalue-value-types)**
 
@@ -440,6 +464,14 @@ This attribute specifies which properties should be updated in the settings form
 This attribute specifies that your property should be added to the SCrawler settings XML file. When launched, SCrawler will replace the value of your property with the value from the XML settings file.
 
 Again. Only works with `PropertyValue` [object](#propertyvalue).
+
+## DoNotUse
+
+This attribute allows you to exclude a property from the setting environment. Suitable for overrides.
+
+- `Value` - a value that indicates whether this field should be used or not. `True` = don't use; `False` = Use.
+
+Only works with `PropertyValue` [object](#propertyvalue).
 
 ## PropertyUpdater
 

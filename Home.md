@@ -92,6 +92,8 @@ This form will show the recently downloaded data (images and videos). Each image
 
 Double-clicking on an image will open the original image in an external viewer.
 
+**You can also add posts to your Favorite feed and/or special feed(s) that you can create.**
+
 ![Feed window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindow.png)
 
 Buttons:
@@ -104,6 +106,10 @@ Context menu:
 - `Open user` (with folder image) - open user folder
 - `Open user` (with globe) - open user site
 - `Open post` - open post in browser
+- `Add to Favorite` - this post will be added to your favorite feed
+- `Add to special feed...`- this post will be added to the feed(s) you select (a selection form will open)
+- `Remove from Favorite` - this post will be removed from your favorite feed
+- `Remove from special feed...` - this post will be removed from the feed(s) you select (a selection form will open)
 - `Find user` - find user in the main window
 - `Information` - show post information
 - `Delete picture/video` - delete picture/video
@@ -111,8 +117,20 @@ Context menu:
 ![Feed context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindowItemContext.png)
 
 Load sessions:
+- `Load current session`
 - `Load last session` - load last saved session data
 - `Select loading session` - load the data of the session you have chosen (the session selection form will open)
+- `Load Favorite` - load your Favorite feed
+- `Load special feed` - load one or more of your special feeds
+- `Add checked to Favorite` - add checked posts to your Favorite feed
+- `Remove checked from Favorite` - remove checked posts from your Favorite feed
+- `Add checked to special feed...` - add checked posts to one or more of your feeds
+- `Remove checked from special feed...` - remove checked posts from one or more of your feeds
+- `Clear Favorite` - remove all posts from your Favorite feed (just clearing the feed; **files will not be deleted**)
+- `Clear special feed...` - remove all posts from one or more of your feeds (just clearing the feeds; **files will not be deleted**)
+- `Delete special feed...`- delete one or more of your feeds (**files will not be deleted**)
+- `Delete daily feed (by list)` - delete one or more session feeds (a selection form will open; **files will not be deleted**)
+- `Delete daily feed (by date)` - delete session feeds by the date (the date selection form will open; **files will not be deleted**)
 
 Change view:
 - `Downloads` - show downloaded regular users
@@ -300,6 +318,7 @@ If you want to add a folder as a user, you need to use the following pattern: `D
 - `Subscription` - read about subscriptions [here](#subscriptions)
 - `Sites combo box` - site pointers.
 - `Options` - additional user options.
+- `Account` - if you've configured more than one account for the selected site, this field will be active. You can select the account through which the user will be downloaded.
 - `Temporary` - mark user as `Temporary`.
 - `Favorite` - mark user as `Favorite`.
 - `Download images/videos` - for the created user, only the selected media types will be downloaded.
