@@ -667,6 +667,7 @@ You can set up automatic downloads. You can find these settings in `Settings-Aut
 - `Simple` - Show a simple notification instead of a user notification. This means that if any user data has been downloaded with the plan, a simple notification will be shown with the number of users downloaded. The 'Image' and 'User icon' parameters will be ignored.
 - `Image` - Show downloaded image in notification.
 - `User icon` - Show user icon in notification.
+- `Run this task manually` - If this checkbox is selected, this task can only be started manually (using the 'Start (force)' button).
 - `Timer` - Download timer (in minutes).
 - `Delay` - Plan launch delay when SCrawler starts.
 
