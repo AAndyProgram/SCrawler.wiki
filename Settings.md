@@ -138,6 +138,10 @@ Red highlight means that the field is required or you have entered an incorrect 
 
 **ALL SETTINGS NOT MARKED IN RED ARE OPTIONAL**
 
+## Video on how to configure
+
+[![How to configure](https://img.youtube.com/vi/XDn7zG4I700/0.jpg)](https://www.youtube.com/watch?v=XDn7zG4I700)
+
 ## Sites requirements
 
 - [Reddit](#reddit-requirements)
