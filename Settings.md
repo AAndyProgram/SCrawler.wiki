@@ -501,6 +501,8 @@ The `User ID` and `UserAgent` values must be obtained from the page `https://jus
 - `Download user videos`
 - `Download user shorts`
 - `Download user playlists`
+- `Download user community: images`
+- `Download user community: videos`
 - `Use cookies` - default value for new users. Use cookies to download the user.
 
 See additional settings [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader#Settings).
