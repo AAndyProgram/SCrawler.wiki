@@ -180,7 +180,7 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 
 ## Gallery-dl
 
-Version **1.25.8** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.25.8); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.25.8/gallery-dl.exe))
+Version **1.26.4** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.26.4); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.26.4/gallery-dl.exe))
 
 ## YT-DLP
 
@@ -572,6 +572,7 @@ About photos. Photo download problems have the lowest priority. You can still cr
 
 ## XHamster
 - `Download UHD` - Download UHD (4K) content
+- `Re-encode downloaded videos if necessary` - If enabled and the video is downloaded in a non-native format, the video will be re-encoded. **Attention! Enabling this setting results in maximum CPU usage.**
 
 ![XHamster settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteXHamster.png)
 

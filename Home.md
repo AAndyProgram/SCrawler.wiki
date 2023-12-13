@@ -273,6 +273,8 @@ You can submit a bug report anonymously, or prepare it for GitHub or email. You 
 - `F6`, `Ctrl+F6` - start downloading all your users marked as `Ready for download` (pressing with `Ctrl` excludes this data from the feed)
 - `Ctrl+F` - open search form
 - `Ctrl+NumericKey` - download group with this number
+- `Alt+A` - open scheduler
+- `Alt+P` - open progress form
 
 Double-click the user to open the content folder.
 
