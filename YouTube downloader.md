@@ -2,9 +2,7 @@ This is a standalone application. It works separately from SCrawler.
 - `Settings`
 - `Add`
 	- `Add`
-	- `Add playlist array`
-	- `Add (without shorts)` - download all videos except `Shorts`
-	- `Add (shorts only)` - download only `Shorts` videos.
+	- `Add URL array`
 - `Download` - start download
 - `Stop` - stop download
 - `Delete` - delete selected items (with files)
