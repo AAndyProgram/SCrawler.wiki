@@ -98,7 +98,6 @@ Double-clicking on an image will open the original image in an external viewer.
 
 Buttons:
 - `Refresh` - the feed will be updated to receive new downloaded items and/or remove missing items
-- `Clear` - clear list of recent downloads
 - `Delete selected` - delete marked items from the disk
 
 Context menu:
@@ -131,6 +130,7 @@ Load sessions:
 - `Delete special feed...`- delete one or more of your feeds (**files will not be deleted**)
 - `Delete daily feed (by list)` - delete one or more session feeds (a selection form will open; **files will not be deleted**)
 - `Delete daily feed (by date)` - delete session feeds by the date (the date selection form will open; **files will not be deleted**)
+- `Clear session` - clear list of recent downloads
 
 Change view:
 - `Downloads` - show downloaded regular users
