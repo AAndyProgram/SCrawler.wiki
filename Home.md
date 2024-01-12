@@ -130,6 +130,7 @@ Load sessions:
 - `Delete special feed...`- delete one or more of your feeds (**files will not be deleted**)
 - `Delete daily feed (by list)` - delete one or more session feeds (a selection form will open; **files will not be deleted**)
 - `Delete daily feed (by date)` - delete session feeds by the date (the date selection form will open; **files will not be deleted**)
+- `Merge sessions` - merge multiple session feeds into one
 - `Clear session` - clear list of recent downloads
 
 Change view:
