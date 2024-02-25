@@ -126,6 +126,7 @@
 - `Open last mode (users or subscriptions)` - if disabled, the user mode will be used when initializing the feed.
 - `Show friendly names instead of usernames`
 - `Show special feeds in media items` - if you have one or more special feeds, they will appear in the additional post context menu. Disabled by default. **Enabling this setting may increase memory consumption.**
+- `Update file location when moved` - the file location will be updated in the session data and in the feeds data.
 
 ![Feed settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalFeed.png)
 
@@ -172,23 +173,46 @@ Red highlight means that the field is required or you have entered an incorrect 
 - `Get user media only` - the default for creating new users
 - `Temporary`, `Download images/videos` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the `Defaults` tab. If the checkbox is in an intermediate state, then the same name setting of the `Defaults` tab will be used instead. Otherwise, this setting will be applied.
 
-## ffmpeg
+## Environment
+
+### ffmpeg
 
 ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, etc. **It is included in the SCrawler release, but you can download ffmpeg from:**
 
 - x64 version - [release](https://github.com/GyanD/codexffmpeg/releases/tag/5.1.2); [zip](https://github.com/GyanD/codexffmpeg/releases/download/5.1.2/ffmpeg-5.1.2-full_build.zip); **version `5.1.2-full_build-www.gyan.dev`**
 - x86 version - [release](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2022-11-30-12-57); [zip](https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2022-11-30-12-57/ffmpeg-N-109274-gd7a5f068c2-win32-gpl.zip); **version `N-109457-geeb280f351-20221226`**
 
-## Gallery-dl
+### Gallery-dl
 
 Version **1.26.4** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.26.4); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.26.4/gallery-dl.exe))
 
-## YT-DLP
+**The following sites use gallery-dl:**
+- [Pinterest](#pinterest)
+- [Twitter](#twitter)
+
+### YT-DLP
 
 Version **2023.11.16** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2023.11.16))
 
 - x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2023.11.16/yt-dlp.exe)
 - x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2023.11.16/yt-dlp_x86.exe)
+
+**The following sites use yt-dlp:**
+- [YouTube](#youtube)
+- [ThisVid](#thisvid)
+- [TikTok](#tiktok) (using [plugin](https://github.com/bashonly/yt-dlp-TTUser))
+
+### OF-Scraper
+
+Version **2023.12.25_485586_main_d584b2b_package** ([release](https://github.com/datawhores/OF-Scraper/releases/tag/d584b2b))
+
+**Don't download the `exe` file. Always download `zip`.**
+
+**Don't put the program in the SCrawler's `Environment` folder because if you use the updater to update SCrawer, you'll lose 'OF-Scraper'. I recommend creating an `Environment2` folder and placing 'OF-Scraper' there.**
+
+**Don't rush to update 'OF-Scraper'. Users using 'OF-Scraper' report that minor releases contain many bugs.**
+
+*Go to the [OnlyFans OF-Scraper chapter](#of-scraper-support).*
 
 ## User query options
 
@@ -299,6 +323,8 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 
 **To download DRM protected videos, you need to download [OF-Scraper](https://github.com/datawhores/OF-Scraper) and add it to the site settings in SCrawler.**
 
+**Don't forget to read [THIS](#of-scraper)!**
+
 1. Go to the [latest release](https://github.com/datawhores/OF-Scraper/releases/latest)
 1. Download zip file for Windows
 1. Extract it to any folder you want
@@ -338,11 +364,12 @@ To support the downloading of this site you should add the Mastodon domain to th
 
 ## Instagram
 - Authorization
-  - `x-csrftoken` - [how to find](#how-to-find-headers)
+  - `x-csrftoken` - [how to find](#how-to-find-headers) *(can be automatically extracted from cookies)*
   - `x-ig-app-id`, `ix-ig-www-claim`, `sec-ch-ua`, `sec-ch-ua-full-version-list`, `sec-ch-ua-platform-version`, `UserAgent` - [how to find](#how-to-find-headers)
   - `Saved posts user` - your personal Instagram username to download your saved posts
 - Other parameters
   - `Download timeline` - Download timeline *(with this setting, you can simply enable/disable the downloading of some Instagram blocks)*
+  - `Download reels` - Download reels *(with this setting, you can simply enable/disable the downloading of some Instagram blocks)*
   - `Download stories` - Download stories *(with this setting, you can simply enable/disable the downloading of some Instagram blocks)*
   - `Download stories: user` - Download active (non-pinned) user stories *(with this setting, you can simply enable/disable the downloading of some Instagram blocks)*
   - `Download tagged` - Download tagged posts *(with this setting, you can simply enable/disable the downloading of some Instagram blocks)*
@@ -350,6 +377,7 @@ To support the downloading of this site you should add the Mastodon domain to th
   - `Request time counter` - how many requests will be sent to Instagram before the program waits `Request timer` milliseconds (**it is highly recommended not to change this default value**)
   - `Post limit timer` - this is the time value (in milliseconds) the program will wait before processing the next request after 195 requests (**it is highly recommended not to change this default value**)
 - `Get timeline` - default value for new users
+- `Get reels` - default value for new users
 - `Get stories` - default value for new users
 - `Get stories: user` - default value for new users
 - `Get tagged photos` - default value for new users
@@ -358,6 +386,15 @@ To support the downloading of this site you should add the Mastodon domain to th
 **If an error occurred and the log told you that you need to update your credentials, you also need to enable the disabled functions (`Download timeline`, `Download stories`) back.**
 
 ![Instagram settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteInstagram.png)
+
+### Instagram data means
+1. Avatar *(download only for the first time)*
+2. `Reels`
+3. `Tagged posts`
+4. `Stories`
+5. `Stories: user`
+
+![Instagram site blocks](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteInstagramData.png)
 
 ### Instagram requirements
 - **[COOKIES](#how-to-set-up-cookies) ARE REQUIRED ANYWAY**
@@ -459,6 +496,8 @@ result_cancel-->[*]
 
 The `Accept` and `UserAgent` headers must be obtained from the page `https://facebook.com/<USERNAME>`.
 
+If you can't find `x-ig-app-id` or `x-asbd-id`, you can get them from Instagram.
+
 ![Facebook settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteFacebook.png)
 
 ### Facebook requirements
@@ -506,6 +545,7 @@ The `User ID` and `UserAgent` values must be obtained from the page `https://jus
 - `Download user playlists`
 - `Download user community: images`
 - `Download user community: videos`
+- `Ignore community errors` - if true, community errors will not be added to the log.
 - `Use cookies` - default value for new users. Use cookies to download the user.
 
 See additional settings [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader#Settings).
@@ -532,6 +572,8 @@ See additional settings [here](https://github.com/AAndyProgram/SCrawler/wiki/You
 - `Use native title` - use a user-created video title for the filename instead of the video ID
 - `Use native title in standalone downloader` - use a user-created video title for the filename instead of the video ID
 - `Add video ID to video title` - the video ID will be added to the file name
+- `Use regex to clean video title`
+- `Title regex` - regex to clean video title (only works with checked `Use regex to clean video title`)
 - `Use video date as file date` - set the file date to the date the video was added (website) (if available)
 
 ![TikTok settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteTikTok.png)
@@ -724,6 +766,8 @@ This command can be a batch command or any script file (bat, ps1 or whatever you
 1. Click on request.
 1. Scroll down to `Request Headers`.
 1. Find the headers you need, copy and paste them into the corresponding fields.
+
+**You can also use `Ctrl+F` to find the header you need**
 
 # How to find Imgur client ID
 1. Open browser developer tools

@@ -105,8 +105,12 @@ Context menu:
 - `Open user` (with folder image) - open user folder
 - `Open user` (with globe) - open user site
 - `Open post` - open post in browser
+- `Copy to...` - copy item to another location
+- `Move to...` - move item to another location
 - `Add to Favorite` - this post will be added to your favorite feed
+- `Add to Favorite (remove from current)` - this post will be added to your favorite feed and removed from the current feed/session
 - `Add to special feed...`- this post will be added to the feed(s) you select (a selection form will open)
+- `Add to special feed (remove from current)...`- this post will be added to the feed(s) you select (a selection form will open) and removed from the current feed/session
 - `Remove from Favorite` - this post will be removed from your favorite feed
 - `Remove from special feed...` - this post will be removed from the feed(s) you select (a selection form will open)
 - `Find user` - find user in the main window
@@ -119,11 +123,15 @@ Load sessions:
 - `Load current session`
 - `Load last session` - load last saved session data
 - `Select loading session` - load the data of the session you have chosen (the session selection form will open)
+- `Copy checked to...` - copy checked items to another location
+- `Move checked to...` - move checked items to another location
 - `Load Favorite` - load your Favorite feed
 - `Load special feed` - load one or more of your special feeds
 - `Add checked to Favorite` - add checked posts to your Favorite feed
+- `Add checked to Favorite (remove from current)` - add checked posts to your Favorite feed and remove them from the current feed/session
 - `Remove checked from Favorite` - remove checked posts from your Favorite feed
 - `Add checked to special feed...` - add checked posts to one or more of your feeds
+- `Add checked to special feed (remove from current)...` - add checked posts to one or more of your feeds and remove them from the current feed/session
 - `Remove checked from special feed...` - remove checked posts from one or more of your feeds
 - `Clear Favorite` - remove all posts from your Favorite feed (just clearing the feed; **files will not be deleted**)
 - `Clear special feed...` - remove all posts from one or more of your feeds (just clearing the feeds; **files will not be deleted**)
@@ -132,16 +140,26 @@ Load sessions:
 - `Delete daily feed (by date)` - delete session feeds by the date (the date selection form will open; **files will not be deleted**)
 - `Merge sessions` - merge multiple session feeds into one
 - `Clear session` - clear list of recent downloads
+- `Merge special feeds` - merge multiple special feeds into one
+- `Select all/none`
 
 Change view:
 - `Downloads` - show downloaded regular users
 - `Subscriptions` - show downloaded [subscriptions](#subscriptions)
 
+**Move/Copy media:**
+- `Destination` - The destination folder for the media you want to move/copy. *If checked, the profile path will be ignored when changing profiles.*
+- `Place videos in a separate video folder` - The videos will be placed in a separate folder (`Video`) at the destination.
+- `Replace user profile` - The user profile will be replaced with the selected one. This may be suitable for cases where you're deleting a user profile. Feeds' media are associated with the user's profile. If you delete a profile, all of that profile's media will disappear from all of your feeds. If you change the user profile, this won't happen! **Only works when moving media!**
+- `Create path profile` - Create a path profile if it doesn't exist. This means that if you checked `Replace user profile` and didn't select a replacement profile, a new `Path` profile (path plugin) will be created and added to SCrawler. **Only works when moving media!**
+- `Profile` - List of user profiles (without path plugin). **Only works when moving media!**
+- `Profile (path)` - List of user profiles (path plugin only). **Only works when moving media!**
+
+![Feed move copy media](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedMoveCopyTo.png)
+
 Hot-keys:
 - `F5` - refresh
 - `Ctrl+G` - go to a specific page
-
-*The buttons are only displayed if the `Store session data` option is [enabled](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed)*
 
 ![Feed session context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindowSessionContext.png)
 
@@ -210,32 +228,36 @@ This allows you to pause the automation for a while. The pause will remain in ef
 ![Pause context](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindowPause.png)
 
 ### View
-- `View` - users view modes.
-  - The first block specifies **how** users will be displayed in the form.
-    - `Large/Small images` - with icons.
-    - `List` / `Details` - simple, without icons.
-  - The second block specifies what **types of user** will be displayed in the form.
-    - `Show users` - show regular users in user list.
-    - `Show subscriptions` - show [subscriptions](#subscriptions) in user list.
-  - The third block specifies the user **sites** that will be displayed in the form.
-    - `All` - default
-    - `Specific sites` - select sites to be displayed
-  - The fourth block specifies **which** users will be displayed in the form.
-    - `All` - default.
-    - `Regular` - only show users who are not marked as `Favorite` or `Temporary`.
-    - `Temporary` - only show users marked as temporary.
-    - `Favorite` - only show users marked as favorite.
-    - `Deleted` - only show users whose profiles have been deleted
-    - `Suspended` - only show users whose profiles have been suspended
-    - `Labels` - show users labeled with one or more selected label
-    - `No Labels` - only show users without a label
-    - `Excluded labels` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
-    - `Ignore excluded labels` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
-    - `Show groups instead of labels` - show sites groups instead of labels (when filtering users by labels)
-	- `Advanced filter` - advanced filter of users you want to display
-  - The fifth block specifies the **date range** of the last download, whose users will be displayed in the form.
-    - `Limit dates (not in range)` - filter users whose last download date is not in the selected date range
-    - `Limit dates (in range)` - filter users whose last download date is in the selected date range
+
+Users view modes.
+
+- The first block specifies **how** users will be displayed in the form.
+  - `Large/Small images` - with icons.
+  - `List` / `Details` - simple, without icons.
+- The second block specifies what **types of user** will be displayed in the form.
+  - `Show users` - show regular users in user list.
+  - `Show subscriptions` - show [subscriptions](#subscriptions) in user list.
+- The third block specifies the user **sites** that will be displayed in the form.
+  - `All` - default
+  - `Specific sites` - select sites to be displayed
+- The fourth block specifies **which** users will be displayed in the form.
+  - `All` - default.
+  - `Regular` - only show users who are not marked as `Favorite` or `Temporary`.
+  - `Temporary` - only show users marked as temporary.
+  - `Favorite` - only show users marked as favorite.
+  - `Deleted` - only show users whose profiles have been deleted
+  - `Suspended` - only show users whose profiles have been suspended
+  - `Labels` - show users labeled with one or more selected label
+  - `No Labels` - only show users without a label
+  - `Excluded labels` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
+  - `Ignore excluded labels` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
+  - `Show groups instead of labels` - show sites groups instead of labels (when filtering users by labels)
+  - `Advanced filter` - advanced filter of users you want to display
+- The fifth block specifies the **date range** of the last download, whose users will be displayed in the form.
+  - `Limit dates (not in range)` - filter users whose last download date is not in the selected date range
+  - `Limit dates (in range)` - filter users whose last download date is in the selected date range
+
+**You can also change the view by (un)grouping by site using the `Show groups` and `Use user grouping` [options in the settings](https://github.com/AAndyProgram/SCrawler/wiki/Settings#basis).**
 
 ![Main window view context](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindowView.png)
 
@@ -281,6 +303,8 @@ Double-click the user to open the content folder.
 
 ## Download separate video
 
+`Download` - `Standalone downloader`
+
 Read [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader)
 
 ![Separate video downloader window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/AppYouTube.png)
@@ -291,6 +315,7 @@ Read [here](https://github.com/AAndyProgram/SCrawler/wiki/YouTube-downloader)
 - [`Channels`](https://github.com/AAndyProgram/SCrawler/wiki/Channels)
 - [`Feed`](#feed)
 - [`Downloader`](#download-separate-video)
+- [`Scheduler`](https://github.com/AAndyProgram/SCrawler/wiki/Settings#automation) - show scheduler
 - `Show/Hide` - show/hide SCrawler
 - `Close` - close the program
 - `Close (no script)` - close the program ignore the script (if you configured the script in the settings)
@@ -312,6 +337,9 @@ In the main window, click the `Add` button to open the user creation form.
 Paste the copied URL into the `User name` field. **Ignore if the username is set to something other than the actual `User name`.** For some sites, this is necessary for internal purposes. If the site is identified, don't change the `User name` manually.
 
 If you want to add a folder as a user, you need to use the following pattern: `D:\Data\`.
+
+**ATTENTION!**
+<br/>**ALWAYS PASTE THE USER PROFILE URL**
 
 ![Add user](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/CreateUserClear.png)
 
@@ -510,5 +538,3 @@ The program implements two ways to add users to this list:
     1. Check the `SpecialPath` values to make sure they still point to the correct locations. If not, replace these values with the correct ones. To find all non-empty `SpecialPath` values, you can use a simple regular expression: `SpecialPath="[^"]+"`.
     1. Save this file and close.
 1. Open SCrawler.
-
-

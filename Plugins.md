@@ -545,6 +545,10 @@ Assembly attribute. Not used yet, but in future versions will allow SCrawler to 
 - `Name` - your GitHub username
 - `RepoName` - your repository name
 
+## ReplaceInternalPluginAttribute
+
+If you want your plugin to overwrite the internal one, use this attribute.
+
 # PropertyValue value types
 
 | vb.net | C# | NET |
