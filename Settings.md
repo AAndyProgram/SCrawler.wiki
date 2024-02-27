@@ -173,7 +173,7 @@ Red highlight means that the field is required or you have entered an incorrect 
 - `Get user media only` - the default for creating new users
 - `Temporary`, `Download images/videos` - personal site settings by default for creating new users. Means the same as the parameters of the same name on the `Defaults` tab. If the checkbox is in an intermediate state, then the same name setting of the `Defaults` tab will be used instead. Otherwise, this setting will be applied.
 
-## Environment
+## Program environment
 
 ### ffmpeg
 
@@ -400,7 +400,6 @@ To support the downloading of this site you should add the Mastodon domain to th
 - **[COOKIES](#how-to-set-up-cookies) ARE REQUIRED ANYWAY**
 - [`x-csrftoken`](#how-to-find-headers)
 - [`x-ig-app-id`](#how-to-find-headers)
-- [`ix-ig-www-claim`](#how-to-find-headers)
 
 ### Instagram limits
 
