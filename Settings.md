@@ -214,6 +214,10 @@ Version **2023.12.25_485586_main_d584b2b_package** ([release](https://github.com
 
 *Go to the [OnlyFans OF-Scraper chapter](#of-scraper-support).*
 
+## Paid sites partial support
+
+Partial support means that I don't have personal accounts on paid porn sites because I don't pay for porn. If this site has stopped downloading and you want me to fix it, please be ready to give me access to an account with at least one active subscription. Otherwise, the download from this site will not be fixed.
+
 ## User query options
 
 **Available for search queries only. Not used when creating users.**
@@ -302,6 +306,9 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 ![Twitter user settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsTwitterUser.png)
 
 ## OnlyFans
+
+**[Partial support](#paid-sites-partial-support)**
+
 - `Download highlights` - download profile highlights if they exists
 - `Download chat` - download unlocked chat media
 - `user-id`, `x-bc`, `app-token`, `sec-sc-ua`, `UserAgent` - required headers ([how to find](#how-to-find-headers) (the request you need must start with `posts?limit=.....`))
@@ -504,6 +511,9 @@ If you can't find `x-ig-app-id` or `x-asbd-id`, you can get them from Instagram.
 - [`headers`](#how-to-find-headers)
 
 ## JustForFans
+
+**[Partial support](#paid-sites-partial-support)**
+
 - `User ID` - read below
 - `UserHash4` - read below
 - `Accept` - read below
