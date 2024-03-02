@@ -344,6 +344,15 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 
 *[OF-Scraper guide](https://of-scraper.gitbook.io/of-scraper/)*
 
+### OnlyFans FAQ
+
+> How to download videos?
+
+**You must pay for the profile you want to download**
+
+> Can SCrawler download videos from OnlyFans without subscription.
+
+**No! SCrawler is not a hacking program. Just a downloader.**
 
 ## Mastodon
 - `My Domain` - your account domain without `https://` (for example, `mastodon.social`)
@@ -530,6 +539,16 @@ The `User ID` and `UserAgent` values must be obtained from the page `https://jus
 - [`Cookies`](#how-to-set-up-cookies)
 - [`headers`](#how-to-find-headers)
 
+### JustForFans FAQ
+
+> How to download videos?
+
+**You must pay for the profile you want to download**
+
+> Can SCrawler download videos from JustForFans without subscription.
+
+**No! SCrawler is not a hacking program. Just a downloader.**
+
 ## RedGifs
 - `Token refresh interval` - Interval (in minutes) to refresh the token
 - `Token` - "Bearer" token ([how to find](#how-to-find-redgifs-token))
@@ -656,6 +675,16 @@ About photos. Photo download problems have the lowest priority. You can still cr
 ### ThisVid requirements
 - [`Cookies`](#how-to-set-up-cookies)
 - [**yt-dlp**](#YT-DLP)
+
+### ThisVid FAQ
+
+> How to download private videos?
+
+**Send a friend request to this user. After he accepts this, you will be able to download his private videos.**
+
+> Can SCrawler download private videos from ThisVid without adding that person as a friend?
+
+**No! SCrawler is not a hacking program. Just a downloader.**
 
 ## LPSG
 
