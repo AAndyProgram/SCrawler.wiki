@@ -766,7 +766,7 @@ For each group, SCrawler creates a new menu, which is placed in the `Download al
 
 # Automation
 
-You can set up automatic downloads. You can find these settings in `Settings-Automation` or by clicking the `Automation` button in the `Download all` drop-down list in the main window.
+You can set up automatic downloads. You can find these settings in `Settings - Automation` or by clicking the `Automation` button in the `Download` drop-down list in the main window.
 
 ![Groups context](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MainWindowGroups.png)
 
@@ -794,8 +794,6 @@ You can set up automatic downloads. You can find these settings in `Settings-Aut
 - `Run this task manually` - If this checkbox is selected, this task can only be started manually (using the 'Start (force)' button).
 - `Timer` - Download timer (in minutes).
 - `Delay` - Plan launch delay when SCrawler starts.
-
-For `All`, `Default`, and `Specified` modes, labels and sites can be configured to exclude them.
 
 ![Automation settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsAutoDownloader.png)
 
