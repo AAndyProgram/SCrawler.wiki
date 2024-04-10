@@ -154,6 +154,9 @@ interface ISiteSettings: IDisposable
     Icon Icon {get;};
     Image Image {get;};
     string Site {get;};
+    string CMDEncoding {get; set;};
+    IEnumerable<String> EnvironmentPrograms {get; set;};
+    void EnvironmentProgramsUpdated()
     string AccountName {get; set;};
     bool Temporary {get; set;};
     ISiteSettings DefaultInstance {get; set;};
@@ -163,7 +166,6 @@ interface ISiteSettings: IDisposable
     ExchangeOptions IsMyUser(string UserURL);
     ExchangeOptions IsMyImageVideo(string URL);
     IPluginContentProvider GetInstance(Download What);
-    IEnumerable<KeyValuePair<string, string>> XMLFields();
     void BeginInit();
     void EndInit();
     string AvailableText {get; set;};
@@ -189,6 +191,12 @@ interface ISiteSettings: IDisposable
 ```
 
 `Site`, `Icon` and `Image` are properties that provide the site name and site icon (in `Icon` and `Image` formats).
+
+`CMDEncoding` - user-selected the command-line encoding.
+
+`EnvironmentPrograms` - user-selected paths to programs such as yt-dlp, gallery-dl, ffmpeg, curl, etc.
+
+`EnvironmentProgramsUpdated` - this function will be called when `EnvironmentPrograms` or `CMDEncoding` changes
 
 `AccountName` property set before calling the `BeginInit` function.
 
@@ -401,6 +409,8 @@ There are three initialization constructors:
 - By `value` and `type`.
 - By `value`, `type` and `function`. If you want, you can delegate a function to be called when the value changes. You can see an example in the Instagram `SiteSettings` class
 
+The `Checked` parameter is intended to define the inheritance value and other parameters that you can use with the `OnCheckboxCheckedChange` function.
+
 If your initial value is null, you **MUST** set the type. 
 
 Use `BeginInit` and `EndInit` to pause handlers. Use `Clone` to properly clone a property using the `ISiteSettings` `Clone` and `Update` functions.
@@ -452,6 +462,8 @@ Options:
 - `AllowNull` - If `false`, then the settings form will display an error message when trying to save the property value if the property value is `null`. Default: `true`.
 - `LeftOffset` - Just a design option. This is just a control offset from the left border of the form (just for beauty).
 - `IsAuth` - Default: `false`. If at least one property has a `PropertyOption` with this parameter, then the controls in the settings form will be divided into two blocks: `Authorization` and `Other`. Just a design option.
+- `InheritanceName` - the name of a constant from global settings for value inheritance and automatic updating.
+- `Category` - category name.
 - `IsInformationLabel` - Just a design option. Specifies that this property is just information.
 - `LabelTextAlign` - The alignment of the control (label) text, if `IsInformationLabel`.
 

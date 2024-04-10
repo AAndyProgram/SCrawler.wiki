@@ -142,6 +142,8 @@ Load sessions:
 - `Clear session` - clear list of recent downloads
 - `Merge special feeds` - merge multiple special feeds into one
 - `Select all/none`
+- `Save current view`
+- `Load view (from saved)` - load one of your previously saved views
 
 Change view:
 - `Downloads` - show downloaded regular users
@@ -160,13 +162,12 @@ Change view:
 Hot-keys:
 - `F5` - refresh
 - `Ctrl+G` - go to a specific page
+- `Home` - go to first page
+- `End` - go to last page
+- `F3`, `Up`, `Page Up` - go to previous page
+- `F4`, `Down`, `Page Down` - go to next page
 
 ![Feed session context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindowSessionContext.png)
-
-Hot keys
-- `F5` - `Refresh`
-- `F3` - Previous page
-- `F4` - Next page
 
 You can read about the settings [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#feed).
 
@@ -194,11 +195,8 @@ You may see a message like `Host [Site] is not ready` or `Host [Site] is unavail
 
 ### Download
 - `Download selected (F5)` - start downloading one or more selected users.
-- `Download all`: **ATTENTION! THE BUTTONS IN THIS MENU DO NOT RESPECT VIEW MODES (SUCH AS LABELS AND/OR GROUPS), FILTERS, AND OTHER VIEW OPTIONS.!**
-  - `Download all (F6)` - Download all users marked `Ready for download` from all sites.
-  - `Download all site users` - Download all users marked `Ready for download` from specific sites.
-  - `Download all FULL` - Download all users from all sites. **The `Ready for download` option will be ignored.**
-  - `Download all site users FULL` - Download all users from specific sites. **The `Ready for download` option will be ignored.**
+- `Download all (F6)` - download all users marked `Ready for download` from all sites.
+- `Download all [FULL]` - download all users from all sites. **The `Ready for download` option will be ignored.**
 - `Download (advanced)` - Filter the users you want to download and download them.
 - `Standalone downloader` - Just a [downloader](#download-separate-video) for single videos.
 - `Add a new download group` - Create a new download group (read more [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#download-groups)).
@@ -234,28 +232,15 @@ Users view modes.
 - The first block specifies **how** users will be displayed in the form.
   - `Large/Small images` - with icons.
   - `List` / `Details` - simple, without icons.
-- The second block specifies what **types of user** will be displayed in the form.
-  - `Show users` - show regular users in user list.
-  - `Show subscriptions` - show [subscriptions](#subscriptions) in user list.
-- The third block specifies the user **sites** that will be displayed in the form.
-  - `All` - default
-  - `Specific sites` - select sites to be displayed
-- The fourth block specifies **which** users will be displayed in the form.
-  - `All` - default.
-  - `Regular` - only show users who are not marked as `Favorite` or `Temporary`.
-  - `Temporary` - only show users marked as temporary.
-  - `Favorite` - only show users marked as favorite.
-  - `Deleted` - only show users whose profiles have been deleted
-  - `Suspended` - only show users whose profiles have been suspended
-  - `Labels` - show users labeled with one or more selected label
-  - `No Labels` - only show users without a label
-  - `Excluded labels` - exclude from displaying users with the selected labels (this is suitable for situations where you want to hide a user but don't want to delete)
-  - `Ignore excluded labels` - Ignore excluding labels. This allows you to show users that should be excluded from display without resetting the current selection of excluded labels.
+- The second block specifies **which** users will be displayed in the form.
+  - `All` - sgow all users
   - `Show groups instead of labels` - show sites groups instead of labels (when filtering users by labels)
-  - `Advanced filter` - advanced filter of users you want to display
-- The fifth block specifies the **date range** of the last download, whose users will be displayed in the form.
-  - `Limit dates (not in range)` - filter users whose last download date is not in the selected date range
-  - `Limit dates (in range)` - filter users whose last download date is in the selected date range
+  - `Group users` - group users by site or labels
+  - `Filter` - filter the users you want to display
+- View third (read [here](https://github.com/AAndyProgram/SCrawler/wiki/Settings#download-groups) about filter settings)
+  - `Save current view`
+  - `Save current view as download group`
+  - `Load view (from saved)` - load one of your previously saved views (filters, download groups, scheduler plans)
 
 **You can also change the view by (un)grouping by site using the `Show groups` and `Use user grouping` [options in the settings](https://github.com/AAndyProgram/SCrawler/wiki/Settings#basis).**
 

@@ -31,7 +31,8 @@ You can change the setting of the video you want to download.
 5. You can also change the subtitles output format in the `Format` combo box.
 6. You can also select additional subtitles/audio formats in the corresponding fields. This means that all subtitles/audio will be extracted from the video, converted to the format you choose, and saved as a separate file.
 7. You can also choose the destination of the output file.
-8. Click `Download` to confirm your choices, or `Cancel` to cancel the download.
+8. You can also add downloaded item(s) to a playlist, change video FPS, audio bitrate.
+9. Click `Download` to confirm your choices, or `Cancel` to cancel the download.
 
 *Right-click the `Browse` button to select a new location and add the new location to the list.*
 
