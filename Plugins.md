@@ -329,6 +329,7 @@ interface IPluginContentProvider : IDisposable
     List<KeyValuePair<string, string>> XmlFieldsGet();
     void GetMedia(Threading.CancellationToken Token);
     void Download(Threading.CancellationToken Token);
+	void ResetHistoryData();
 }
 ```
 
@@ -361,6 +362,8 @@ See the [Thrower](#IThrower) , [LogProvider](#ILogProvider) and [Settings](#ISit
 
 `GetMedia`: collect posts from the site and add then to the `TempMediaList` list.
 `Download`: download posts provided by the `TempMediaList` list.
+
+`ResetHistoryData` is a function that will be called when the user resets the downloaded history.
 
 ## IUserMedia
 
