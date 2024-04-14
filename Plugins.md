@@ -329,7 +329,7 @@ interface IPluginContentProvider : IDisposable
     List<KeyValuePair<string, string>> XmlFieldsGet();
     void GetMedia(Threading.CancellationToken Token);
     void Download(Threading.CancellationToken Token);
-	void ResetHistoryData();
+    void ResetHistoryData();
 }
 ```
 
