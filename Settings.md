@@ -587,6 +587,10 @@ The `User ID` and `UserAgent` values must be obtained from the page `https://jus
 
 **You don't need cookies for RedGifs**
 
+**You don't need to configure RedGifs settings at all!**
+
+**But if you are using a VPN and your IP address is changed, you should open the settings and refresh the token (using the curved arrows).**
+
 <!--
 - [`Token`](#How-to-find-RedGifs-token) - click on the curved arrows to refresh the token. Updated automatically. *You don't need to set it manually.*
 
