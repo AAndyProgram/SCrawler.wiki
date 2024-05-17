@@ -156,6 +156,7 @@ interface ISiteSettings: IDisposable
     string Site {get;};
     string CMDEncoding {get; set;};
     IEnumerable<String> EnvironmentPrograms {get; set;};
+    string UserAgentDefault {get; set;};
     void EnvironmentProgramsUpdated()
     string AccountName {get; set;};
     bool Temporary {get; set;};
@@ -195,6 +196,8 @@ interface ISiteSettings: IDisposable
 `CMDEncoding` - user-selected the command-line encoding.
 
 `EnvironmentPrograms` - user-selected paths to programs such as yt-dlp, gallery-dl, ffmpeg, curl, etc.
+
+`UserAgentDefault` - UserAgent that the user has configured in the global settings form
 
 `EnvironmentProgramsUpdated` - this function will be called when `EnvironmentPrograms` or `CMDEncoding` changes
 
