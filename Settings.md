@@ -223,7 +223,10 @@ Version **2024.05.27** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/
 
 ### OF-Scraper
 
+Version **3.10** ([release](https://github.com/datawhores/OF-Scraper/releases/tag/3.10))
+<!--
 Version **2023.12.25_485586_main_d584b2b_package** ([release](https://github.com/datawhores/OF-Scraper/releases/tag/d584b2b))
+-->
 
 **Don't download the `exe` file. Always download `zip`.**
 
@@ -347,6 +350,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
   - `OF-Scraper path` - the path to the `ofscraper.exe`
   - `mp4decrypt path` - the path to the `mp4decrypt.exe`
   - `key-mode-default` - change the key-mode. Default: `cdrm`. **Change this value only if you know what you are doing.**
+  - `keydb_api` - change the keydb_api. **Change this value only if you know what you are doing.**
 
 ![OnlyFans settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteOnlyFans.png)
 
