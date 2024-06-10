@@ -125,6 +125,8 @@ Load sessions:
 - `Select loading session` - load the data of the session you have chosen (the session selection form will open)
 - `Copy checked to...` - copy checked items to another location
 - `Move checked to...` - move checked items to another location
+- `Copy feed/session files to...` - copy all the files of the loaded feed/session to another location
+- `Move feed/session files to...` - move all the files of the loaded feed/session to another location
 - `Load Favorite` - load your Favorite feed
 - `Load special feed` - load one or more of your special feeds
 - `Add checked to Favorite` - add checked posts to your Favorite feed
@@ -138,8 +140,10 @@ Load sessions:
 - `Delete special feed...`- delete one or more of your feeds (**files will not be deleted**)
 - `Delete daily feed (by list)` - delete one or more session feeds (a selection form will open; **files will not be deleted**)
 - `Delete daily feed (by date)` - delete session feeds by the date (the date selection form will open; **files will not be deleted**)
+- `Set current session...` - select one of the download sessions and set it as the current session
 - `Merge sessions` - merge multiple session feeds into one
 - `Clear session` - clear list of recent downloads
+- `Reset current session` - a new file will be created for the current session
 - `Merge special feeds` - merge multiple special feeds into one
 - `Select all/none`
 - `Save current view`
