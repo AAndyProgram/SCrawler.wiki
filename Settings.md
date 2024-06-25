@@ -351,7 +351,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 
 ![OnlyFans settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsSiteOnlyFans.png)
 
-Other settings (**change these values only if you know what you are doing.**)
+Other settings **(change these values only if you know what you are doing)**
 - `Add dynamic rules errors to the log` - OnlyFans errors will be added to a separate log. A checked checkbox means that error notification will be added to the main log.
 - `Replace rules in OF-Scraper configuration file` - If checked, the dynamic rules (in the config) will be replaced with actual values.
 - `Update rules constants file during update` - Update rules constants from the site during update.
@@ -376,8 +376,7 @@ Other settings (**change these values only if you know what you are doing.**)
 
 **Don't forget to read [THIS](#of-scraper)!**
 
-1. Go to the [latest release](https://github.com/datawhores/OF-Scraper/releases/latest)
-1. Download zip file for Windows
+1. Download OF-Scraper zip file for Windows ([release](#of-scraper))
 1. Extract it to any folder you want
 1. Download **mp4decrypt** ([how to](https://of-scraper.gitbook.io/of-scraper/config-options/binaries-options#mp4decrypt))
 1. Open SCrawler
