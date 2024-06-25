@@ -141,6 +141,7 @@ Load sessions:
 - `Delete daily feed (by list)` - delete one or more session feeds (a selection form will open; **files will not be deleted**)
 - `Delete daily feed (by date)` - delete session feeds by the date (the date selection form will open; **files will not be deleted**)
 - `Set current session...` - select one of the download sessions and set it as the current session
+- `Set last download session as current session`
 - `Merge sessions` - merge multiple session feeds into one
 - `Clear session` - clear list of recent downloads
 - `Reset current session` - a new file will be created for the current session
