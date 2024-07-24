@@ -171,6 +171,7 @@ Hot-keys:
 - `End` - go to last page
 - `F3`, `Up`, `Page Up` - go to previous page
 - `F4`, `Down`, `Page Down` - go to next page
+- `Esc`, `Ctrl+W` - close the form
 
 ![Feed session context menu](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindowSessionContext.png)
 
@@ -284,10 +285,11 @@ You can submit a bug report anonymously, or prepare it for GitHub or email. You 
 - `F3` - edit user
 - `F5`, `Ctrl+F5` - start downloading one or more selected users (pressing with `Ctrl` excludes this data from the feed)
 - `F6`, `Ctrl+F6` - start downloading all your users marked as `Ready for download` (pressing with `Ctrl` excludes this data from the feed)
-- `Ctrl+F` - open search form
+- `Alt+F` - open search form
 - `Ctrl+NumericKey` - download group with this number
 - `Alt+A` - open scheduler
 - `Alt+P` - open progress form
+- `Ctrl+F` - show the [feed](#feed)
 
 Double-click the user to open the content folder.
 

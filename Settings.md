@@ -50,6 +50,8 @@
 - `Use 'F6' to download all users`
 - `'F6' confirmation` - request confirmation to download all users when pressing `F6`
 - `Confirmation of downloading all` - request confirmation to download all users anyway
+- `Scheduler script` - execute the following script after the scheduler plan is completed ([example](#scrawler-script-text-examples))
+- `Disable execution of 'Scheduler script' after completion of 'Manual' scheduler plans`
 
 ![Behavior settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalBehavior.png)
 
@@ -139,6 +141,9 @@
 - `Show friendly names instead of usernames`
 - `Show special feeds in media items` - if you have one or more special feeds, they will appear in the additional post context menu. Disabled by default. **Enabling this setting may increase memory consumption.**
 - `Update file location when moved` - the file location will be updated in the session data and in the feeds data.
+- `Use the 'Esc' key to close the form`
+- `Search missing files (special feeds)` - search for missing file in the entire user folder
+- `Search missing files (special feeds): deep search` - deep search means that the missing file will be searched in other users' locations as well.
 
 ![Feed settings](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SettingsGlobalFeed.png)
 
@@ -213,10 +218,10 @@ Version **1.27.1** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 
 ### YT-DLP
 
-Version **2024.05.27** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.05.27))
+Version **2024.07.16** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.07.16))
 
-- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.05.27/yt-dlp.exe)
-- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.05.27/yt-dlp_x86.exe)
+- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.16/yt-dlp.exe)
+- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.16/yt-dlp_x86.exe)
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
