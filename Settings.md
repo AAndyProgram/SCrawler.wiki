@@ -218,10 +218,10 @@ Version **1.27.1** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 
 ### YT-DLP
 
-Version **2024.07.16** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.07.16))
+Version **2024.08.01** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.08.01))
 
-- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.16/yt-dlp.exe)
-- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.07.16/yt-dlp_x86.exe)
+- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.01/yt-dlp.exe)
+- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.01/yt-dlp_x86.exe)
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
@@ -895,6 +895,8 @@ This command can be a batch command or any script file (bat, ps1 or whatever you
 1. In the cookies editor that opens, click the `Import cookies from Netscape file` button or the `Import cookies from JSON file` button if your cookies are in JSON format.
 1. Paste the copied cookies text into the window that opens (or press `Ctrl+O` to load cookies from a saved file (if you saved cookies to a file)) and click `OK`.
 1. Click OK to close the cookies editor and save the cookies.
+
+Another similar extension: [Official site](https://cookie-editor.com/), [Chrome Web Store](https://chromewebstore.google.com/detail/cookie-editor/hlkenndednhfkekhgcdicdfddnkalmdm)
 
 ## Second method
 1. Open Google Chrome, Microsoft Edge or FireFox.
