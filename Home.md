@@ -103,6 +103,7 @@ Buttons:
 Context menu:
 - `Open picture/video` - open picture/video in external viewer
 - `Open user` (with folder image) - open user folder
+- `Open file folder` - open the folder containing this file
 - `Open user` (with globe) - open user site
 - `Open post` - open post in browser
 - `Copy to...` - copy item to another location

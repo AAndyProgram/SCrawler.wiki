@@ -210,7 +210,7 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 
 ### Gallery-dl
 
-Version **1.27.1** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.27.1); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.27.1/gallery-dl.exe))
+Version **1.27.2** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.27.2); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.27.2/gallery-dl.exe))
 
 **The following sites use gallery-dl:**
 - [Pinterest](#pinterest)
@@ -218,10 +218,10 @@ Version **1.27.1** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 
 ### YT-DLP
 
-Version **2024.08.01** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.08.01))
+Version **2024.08.06** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.08.06))
 
-- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.01/yt-dlp.exe)
-- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.01/yt-dlp_x86.exe)
+- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/yt-dlp.exe)
+- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/yt-dlp_x86.exe)
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
