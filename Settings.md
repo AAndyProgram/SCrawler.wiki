@@ -193,7 +193,7 @@ Red highlight means that the field is required or you have entered an incorrect 
 ## Basic rules for sites settings
 - **Always add cookies first** *(if required)*. Some fields can be extracted and filled from cookies.
 - When updating cookies, I recommend updating headers as well *(if required)*
-- If your browser has been updated, it's highly recommended to update headers and cookies (**especially for Instagram and OnlyFans**) *(if required)
+- If your browser has been updated, it's highly recommended to update headers and cookies (**especially for Instagram and OnlyFans**) *(if required)*
 
 ## Program environment
 
