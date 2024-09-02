@@ -286,7 +286,7 @@ You can submit a bug report anonymously, or prepare it for GitHub or email. You 
 - `F3` - edit user
 - `F5`, `Ctrl+F5` - start downloading one or more selected users (pressing with `Ctrl` excludes this data from the feed)
 - `F6`, `Ctrl+F6` - start downloading all your users marked as `Ready for download` (pressing with `Ctrl` excludes this data from the feed)
-- `Alt+F` - open search form
+- `Alt+F`, `Alt+U`, `Ctrl+U` - open search form
 - `Ctrl+NumericKey` - download group with this number
 - `Alt+A` - open scheduler
 - `Alt+P` - open progress form
