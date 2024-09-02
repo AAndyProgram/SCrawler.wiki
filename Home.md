@@ -281,6 +281,7 @@ You can submit a bug report anonymously, or prepare it for GitHub or email. You 
 ## Hot keys
 - `F1` - program information and checking for a new version
 - `Insert` - add user
+- `Ctrl+Insert` - add a user by URL copied to the clipboard, without opening the form
 - `Del` - delete one or more selected users
 - `Enter` - open user folder
 - `F3` - edit user
