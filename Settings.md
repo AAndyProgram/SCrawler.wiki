@@ -216,7 +216,7 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 
 ### Gallery-dl
 
-Version **1.27.3** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.27.3); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.27.3/gallery-dl.exe))
+Version **1.27.6** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.27.6); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.27.6/gallery-dl.exe))
 
 **The following sites use gallery-dl:**
 - [Pinterest](#pinterest)
@@ -224,10 +224,10 @@ Version **1.27.3** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 
 ### YT-DLP
 
-Version **2024.08.06** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.08.06))
+Version **2024.10.22** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2024.10.22))
 
-- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/yt-dlp.exe)
-- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.08.06/yt-dlp_x86.exe)
+- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.10.22/yt-dlp.exe)
+- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2024.10.22/yt-dlp_x86.exe)
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
@@ -343,6 +343,7 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - `Download model 'Search'` - Download the data using the `https://twitter.com/search?q=from:UserName+include:nativeretweets` command.
 - `Download model 'Likes'` - Download the data using the `https://twitter.com/UserName/likes` command.
 - `Force apply` - force overrides the default parameters (download model) for the first download (applies to first download only).
+- `UserName` - if the user has changed their UserName, you can set a new name here. **Not required for new users.**
 
 **You don't need to change the `Download model` parameters. During the first download SCrawler will determine the optimal parameters. These are the command parameters for gallery-dl. Change them only if you know what you are doing.**
 
