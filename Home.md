@@ -524,11 +524,7 @@ The program implements two ways to add users to this list:
 # Move the SCrawler data to a new location.
 1. Close SCrawler.
 1. Move the data to a new location.
-1. In the SCrawler settings folder, find the `Settings.xml` file.
-    1. Change the value of the `GlobalPath` node.
-    1. For each site in this file (under the `Sites` node) where it exists, change the value of the `Path` node to the new location. Example: `Sites` - `Instagram` - `Path`.
-    1. Save this file and close.
-1. Open the `Users.xml` file (in the SCrawler settings folder).
-    1. Check the `SpecialPath` values to make sure they still point to the correct locations. If not, replace these values with the correct ones. To find all non-empty `SpecialPath` values, you can use a simple regular expression: `SpecialPath="[^"]+"`.
-    1. Save this file and close.
+1. In the SCrawler settings folder, find the `Settings.xml` file. Change the value of the `GlobalPath` node.
+1. Open each `Host_..._..._Name.xml` and `Responser_..._Settings.xml` file and update the `Path` and `SavedPostsPath` values to the new locations. 
+1. Open the `Users.xml` file (in the SCrawler settings folder). Check the `SpecialPath` and `SpecialCollectionPath` values to make sure they still point to the correct locations. If not, replace these values with the correct ones. To find all non-empty `SpecialPath` and `SpecialCollectionPath` values, you can use a simple regular expressions: `SpecialPath="[^"]+"`, `SpecialCollectionPath="[^"]+"`.
 1. Open SCrawler.
