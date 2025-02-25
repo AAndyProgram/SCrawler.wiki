@@ -310,6 +310,7 @@ interface IPluginContentProvider : IDisposable
     ISiteSettings Settings {get; set;};
     string AccountName {get; set;};
     string Name {get; set;};
+    string NameTrue {get; set;};
     string ID {get; set;};
     string Options {get; set;};
     bool ParseUserMediaOnly {get; set;};
@@ -344,7 +345,8 @@ Raise the `ProgressPreMaximumChanged` event when the amount of parse content has
 
 See the [Thrower](#IThrower) , [LogProvider](#ILogProvider) and [Settings](#ISiteSettings) property environments in their respective chapters. **Don't set these properties manually.** They will be set by SCrawler.
 
-`Name` is the username returned from the settings class when a new user is created.
+`Name` is the username returned from the settings class when a new user is created. **This property cannot be changed. To change the user name, use the `NameTrue` property.**
+`NameTrue` is a compatible property. It's used when a user changes their name.
 `ID` is the user ID on the site.
 `UserDescription` is the user description.
 `UserExists` and `UserSuspended` are properties indicating that the user is exists/suspended on the site.

@@ -148,6 +148,7 @@ Load sessions:
 - `Reset current session` - a new file will be created for the current session
 - `Merge special feeds` - merge multiple special feeds into one
 - `Select all/none`
+- `Invert selection`
 - `Save current view`
 - `Load view (from saved)` - load one of your previously saved views
 

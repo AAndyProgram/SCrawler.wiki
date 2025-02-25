@@ -62,7 +62,7 @@ I want to download this artist: https://music.youtube.com/channel/UC25tCnonOu_M3
 2. Go to the following URL: https://music.youtube.com/channel/UC25tCnonOu_M3ojPEi57nWA
 3. To the right of the albums, click on the `More` button.
 4. Scroll down to the bottom of the page.
-5. In the dev tools, look for the last page that starts with `https://music.youtube.com/youtubei/v1/browse?key=..........`.
+5. In the dev tools, look for the last page that starts with `https://music.youtube.com/youtubei/v1/browse?key=..........` or `https://music.youtube.com/youtubei/v1/browse?prettyPrint=false`.
 6. Open the `Response` tab.
 7. Copy all text.
 8. Open the YouTube app.
