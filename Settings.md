@@ -217,18 +217,16 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 
 ### Gallery-dl
 
-Version **1.28.5** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.28.5); [exe](https://github.com/mikf/gallery-dl/releases/download/v1.28.5/gallery-dl.exe))
+Version **1.29.2** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.29.2); [x64](https://github.com/mikf/gallery-dl/releases/download/v1.29.2/gallery-dl.exe); [x86](https://github.com/mikf/gallery-dl/releases/download/v1.29.2/gallery-dl_x86.exe))
 
 **The following sites use gallery-dl:**
 - [Pinterest](#pinterest)
 - [Twitter](#twitter)
+- [TikTok](#tiktok)
 
 ### YT-DLP
 
-Version **2025.02.19** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.02.19))
-
-- x64 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2025.02.19/yt-dlp.exe)
-- x86 version - [exe](https://github.com/yt-dlp/yt-dlp/releases/download/2025.02.19/yt-dlp_x86.exe)
+Version **2025.02.19** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.02.19); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.02.19/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.02.19/yt-dlp_x86.exe))
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
@@ -791,6 +789,7 @@ git pull https://github.com/Benjamin-Loison/YouTube-operational-API
 
 ### TikTok requirements
 - **[yt-dlp](#YT-DLP)**
+- [`gallery-dl`](#gallery-dl) for downloading photos
 <!--
 - **[`yt-dlp-TTUser`](https://github.com/bashonly/yt-dlp-TTUser) plugin for yt-dlp**
 
