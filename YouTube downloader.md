@@ -3,6 +3,7 @@ This is a standalone application. It works separately from SCrawler.
 - `Add`
 	- `Add`
 	- `Add URL array`
+- `Filter` - filter downloaded data
 - `Download` - start download
 - `Stop` - stop download
 - `Delete` - delete selected items (with files)

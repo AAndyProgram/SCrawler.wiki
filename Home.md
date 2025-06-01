@@ -128,6 +128,11 @@ Load sessions:
 - `Move checked to...` - move checked items to another location
 - `Copy feed/session files to...` - copy all the files of the loaded feed/session to another location
 - `Move feed/session files to...` - move all the files of the loaded feed/session to another location
+- `Filter`
+  - `Simple filter` - apply filter to current feed/session
+  - `Disable filter`
+  - `Save current filter`
+  - `Managing saved filters`
 - `Load Favorite` - load your Favorite feed
 - `Load special feed` - load one or more of your special feeds
 - `Add checked to Favorite` - add checked posts to your Favorite feed
