@@ -231,7 +231,7 @@ Version **1.29.7** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 
 ### YT-DLP
 
-Version **2025.05.22** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.05.22); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.05.22/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.05.22/yt-dlp_x86.exe))
+Version **2025.06.09** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.06.09); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.06.09/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.06.09/yt-dlp_x86.exe))
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
