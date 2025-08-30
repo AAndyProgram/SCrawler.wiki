@@ -222,7 +222,7 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 
 ### Gallery-dl
 
-Version **1.30.2** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.30.2); [x64](https://github.com/mikf/gallery-dl/releases/download/v1.30.2/gallery-dl.exe); [x86](https://github.com/mikf/gallery-dl/releases/download/v1.30.2/gallery-dl_x86.exe))
+Version **1.30.5** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.30.5); [x64](https://github.com/mikf/gallery-dl/releases/download/v1.30.5/gallery-dl.exe); [x86](https://github.com/mikf/gallery-dl/releases/download/v1.30.5/gallery-dl_x86.exe))
 
 **The following sites use gallery-dl:**
 - [Pinterest](#pinterest)
@@ -231,7 +231,7 @@ Version **1.30.2** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 
 ### YT-DLP
 
-Version **2025.07.21** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.07.21); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.07.21/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.07.21/yt-dlp_x86.exe))
+Version **2025.08.27** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.08.27); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.08.27/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.08.27/yt-dlp_x86.exe))
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
