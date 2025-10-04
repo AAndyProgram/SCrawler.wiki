@@ -202,13 +202,15 @@ Red highlight means that the field is required or you have entered an incorrect 
 - If your browser has been updated, it's highly recommended to update headers and cookies (**especially for Instagram and OnlyFans**) *(if required)*
 
 ## Program environment
+**Use the correct version (`x64`/`x86`). The latest version can be found in the [changelog](https://github.com/AAndyProgram/SCrawler/blob/main/Changelog.md#program-versions). Download only `exe` files.**
 
 ### ffmpeg
 
 ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, etc. **It is included in the SCrawler release, but you can download ffmpeg from:**
-
+<!--
 - x64 version - [release](https://github.com/GyanD/codexffmpeg/releases/tag/5.1.2); [zip](https://github.com/GyanD/codexffmpeg/releases/download/5.1.2/ffmpeg-5.1.2-full_build.zip); **version `5.1.2-full_build-www.gyan.dev`**
 - x86 version - [release](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2022-11-30-12-57); [zip](https://github.com/yt-dlp/FFmpeg-Builds/releases/download/autobuild-2022-11-30-12-57/ffmpeg-N-109274-gd7a5f068c2-win32-gpl.zip); **version `N-109457-geeb280f351-20221226`**
+-->
 
 **The following sites use ffmpeg:**
 - [Reddit](#reddit)
@@ -221,8 +223,10 @@ ffmpeg is required for several sites like Reddit, PornHub, XHamster, XVIDEOS, et
 - [XVIDEOS](#xvideos)
 
 ### Gallery-dl
-
-Version **1.30.5** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.30.5); [x64](https://github.com/mikf/gallery-dl/releases/download/v1.30.5/gallery-dl.exe); [x86](https://github.com/mikf/gallery-dl/releases/download/v1.30.5/gallery-dl_x86.exe))
+**[Releases](https://github.com/mikf/gallery-dl/releases)**
+<!--
+Version **1.30.6** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1.30.6); [x64](https://github.com/mikf/gallery-dl/releases/download/v1.30.6/gallery-dl.exe); [x86](https://github.com/mikf/gallery-dl/releases/download/v1.30.6/gallery-dl_x86.exe))
+-->
 
 **The following sites use gallery-dl:**
 - [Pinterest](#pinterest)
@@ -230,8 +234,10 @@ Version **1.30.5** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 - [TikTok](#tiktok)
 
 ### YT-DLP
-
-Version **2025.08.27** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.08.27); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.08.27/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.08.27/yt-dlp_x86.exe))
+**[Releases](https://github.com/yt-dlp/yt-dlp/releases)**
+<!--
+Version **2025.09.05** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/2025.09.05); [x64](https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.05/yt-dlp.exe); [x86](https://github.com/yt-dlp/yt-dlp/releases/download/2025.09.05/yt-dlp_x86.exe))
+-->
 
 **The following sites use yt-dlp:**
 - [YouTube](#youtube)
@@ -239,8 +245,9 @@ Version **2025.08.27** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/
 - [TikTok](#tiktok)
 
 ### OF-Scraper
-
+<!--
 Version **3.12.9** ([release](https://github.com/datawhores/OF-Scraper/releases/tag/3.12.9))
+-->
 
 **Don't download the `exe` file. Always download `zip`.**
 
