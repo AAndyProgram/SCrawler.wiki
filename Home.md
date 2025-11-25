@@ -204,6 +204,9 @@ This button looks like a bookmark. When you click on this button, a form for dow
 
 You may see a message like `Host [Site] is not ready` or `Host [Site] is unavailable`. This means that your credentials have expired, or some of your credentials are missing, or a saved posts for a particular site cannot be downloaded at this time.
 
+Hot-keys:
+- `Esc` - close the form
+
 ![Saved posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/SavedPosts.png)
 
 ### Download
