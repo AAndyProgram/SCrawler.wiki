@@ -999,6 +999,7 @@ It is very easy to create a new group. Just click the `Add a new download group`
   - `Red X` button for excluded sites. Users from the sites you have selected will be excluded from the download.
 - `Groups` - You can select groups/
   - `Pencil` edit groups. The groups you selected will **also** be downloaded
+  - `Red X` button for excluded groups. Users from the groups you have selected will be excluded from the download.
   - `Left checkbox` - If checked, only the selected groups will be downloaded. All other options will be ignored. If unchecked: all the options of the new group will be used to filter the users to be downloaded; the selected groups will be also downloaded "as is", using their options.
 
 You can set both selected and excluded options for each selection.
