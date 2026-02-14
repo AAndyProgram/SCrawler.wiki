@@ -229,8 +229,8 @@ Version **1.30.6** ([release](https://github.com/mikf/gallery-dl/releases/tag/v1
 -->
 
 **The following sites use gallery-dl:**
-- [Pinterest](#pinterest)
 - [Twitter](#twitter)
+- [Pinterest](#pinterest)
 - [TikTok](#tiktok)
 
 ### YT-DLP
@@ -240,6 +240,7 @@ Version **2025.09.05** ([release](https://github.com/yt-dlp/yt-dlp/releases/tag/
 -->
 
 **The following sites use yt-dlp:**
+- [Twitter](#twitter)
 - [YouTube](#youtube)
 - [ThisVid](#thisvid)
 - [TikTok](#tiktok)
