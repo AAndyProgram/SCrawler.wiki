@@ -542,7 +542,7 @@ To support the downloading of this site you should add the Mastodon domain to th
 ### Instagram requirements
 - **[COOKIES](#how-to-set-up-cookies) ARE REQUIRED ANYWAY**
 - [`x-csrftoken`](#how-to-find-headers)
-- [`x-ig-app-id`](#how-to-find-headers)
+- [**all authorization headers** *(`x-ig-app-id`, `x-absd-id`, `sec-ch-ua`, `sec-ch-ua-full-version-list`, `sec-ch-ua-platform-version`, `UserAgent`)*](#how-to-find-headers)
 
 ### Instagram tips
 
