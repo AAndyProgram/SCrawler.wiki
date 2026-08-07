@@ -306,6 +306,9 @@ The Reddit parser can parse data without cookies, but you can add it if you like
 - [Imgur client ID](#how-to-find-imgur-client-id) to download Imgur content posted on Reddit
 
 ### How to get Reddit credentials
+
+**This doesn't work at the moment. A new way to get Reddit credentials is in development**
+
 1. Read this: https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example
 1. Create an app (script) here (use [this](https://github.com/reddit-archive/reddit/wiki/OAuth2-Quick-Start-Example#first-steps) guide): https://www.reddit.com/prefs/apps
 1. When your app is created, you need to go to the following URL (replace the `<FIELD_NAME>` fields with the values from the app you registered) and click `Allow`: `https://www.reddit.com/api/v1/authorize?client_id=<CLIENT_ID>&response_type=code&state=SSS&redirect_uri=<REDIRECT_URL>&duration=permanent&scope=adsread,adsconversions,history`

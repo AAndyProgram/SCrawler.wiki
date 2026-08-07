@@ -94,7 +94,13 @@ Double-clicking on an image will open the original image in an external viewer.
 
 **You can also add posts to your Favorite feed and/or special feed(s) that you can create.**
 
+*Feed window: 10 rows & 1 column*
+
 ![Feed window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindow.png)
+
+*Feed window: 3 rows & 3 columns*
+
+![Feed window 3x3](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/FeedWindow9.png)
 
 Buttons:
 - `Refresh` - the feed will be updated to receive new downloaded items and/or remove missing items
