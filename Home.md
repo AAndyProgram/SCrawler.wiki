@@ -71,6 +71,7 @@ Context menu:
 
 Hot keys:
 - `F1` - `Info`
+- `ESC` - close form
 
 ![Missing posts window](https://raw.githubusercontent.com/AAndyProgram/SCrawler/main/ProgramScreenshots/MissingPosts.png)
 
